@@ -98,8 +98,8 @@ section{padding:110px 0;position:relative}
 .step{border-top:2px solid var(--line);padding-top:22px}
 .step::before{counter-increment:step;content:"0" counter(step);font-family:Sora;font-weight:800;font-size:2.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:10px}
 .step h3{font-size:1.1rem;margin-bottom:8px}.step p{color:var(--muted);font-size:.94rem}
-.price-card.pop{border-color:var(--lime);background:linear-gradient(180deg,rgba(200,255,61,.1),var(--card) 55%)}
-.pop-badge{position:absolute;top:18px;right:18px;background:var(--lime);color:#0a0a0f;font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase}
+.price-card.pop{border:2px solid var(--lime);background:linear-gradient(180deg,rgba(200,255,61,.16),var(--card) 58%);box-shadow:0 0 0 1px rgba(200,255,61,.35),0 24px 60px rgba(200,255,61,.14)}
+.pop-badge{position:absolute;top:16px;right:16px;z-index:2;background:var(--lime);color:#0a0a0f;font-family:Sora,Inter,sans-serif;font-size:.78rem;font-weight:800;padding:8px 14px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 28px rgba(200,255,61,.45)}
 .amount{font-family:Sora;font-size:2.1rem;font-weight:800;margin:14px 0 4px}.amount small{font-size:.9rem;color:var(--muted);font-family:Inter;font-weight:500}
 .price-card .btn{width:100%;justify-content:center;margin-top:22px}
 .faq-item{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);overflow:hidden}
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 110px;color:var(--muted);
       <p class="amount">₹2,999<small> onwards</small></p><p>Perfect first website for a local business.</p>
       <ul><li>1-page website</li><li>Call &amp; WhatsApp buttons</li><li>Google Maps</li><li>Delivery in ~5 days</li></ul>
       <a class="btn btn-ghost" href="contact.html?plan=Starter%20(₹2,999)">Choose Starter</a></article>
-    <article class="card price-card pop tilt reveal" data-delay="1"><span class="pop-badge">Popular</span><h3>Business</h3>
+    <article class="card price-card pop tilt reveal" data-delay="1"><span class="pop-badge">★ Most Popular</span><h3>Business</h3>
       <p class="amount">₹6,999<small> onwards</small></p><p>The complete website most businesses need.</p>
       <ul><li>4–5 pages</li><li>Enquiry form to WhatsApp</li><li>Gallery &amp; reviews</li><li>Delivery in ~7 days</li></ul>
       <a class="btn" href="contact.html?plan=Business%20(₹6,999)">Choose Business</a></article>
