@@ -173,9 +173,30 @@ h2.title em{font-style:italic;color:var(--gold2)}
 .menu-panel{display:none}.menu-panel.active{display:grid;animation:fadeUp .55s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:820px){.menu-grid{grid-template-columns:1fr}}
+
+/* ===== v2 shocking ===== */
+#loader{position:fixed;inset:0;z-index:999;background:#0a0605;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:Sora;letter-spacing:.45em;color:var(--gold2)}#loader small{color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.cup-load{width:84px;height:58px;border:3px solid var(--gold);border-top:0;border-radius:0 0 38px 38px;position:relative}
+.cup-load:after{content:"";position:absolute;right:-28px;top:6px;width:28px;height:28px;border:3px solid var(--gold);border-left:0;border-radius:0 20px 20px 0}
+.cup-load span{position:absolute;bottom:66px;width:8px;height:34px;border-radius:99px;background:linear-gradient(transparent,var(--gold2));filter:blur(3px);animation:rise 1.4s infinite}
+.cup-load span:nth-child(1){left:16px}.cup-load span:nth-child(2){left:38px;animation-delay:.3s}.cup-load span:nth-child(3){left:60px;animation-delay:.6s}
+#threeHero{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
+.hero .wrap{z-index:3}.scroll-hint{z-index:4}
+.btn,.add-btn,.wa-float{will-change:transform}
+.dish{transform-style:preserve-3d}
+.dish .flip-inner{transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;position:relative}
+.dish.flipped .flip-inner{transform:rotateY(180deg)}
+.dish .face{backface-visibility:hidden}.dish .back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:10px}
+.dish .back b{font-family:"Playfair Display",serif;font-size:24px;color:var(--gold2)}
+.parallax{will-change:transform}
+@media(max-width:900px){#threeHero{opacity:.55}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
+<div id="loader"><div class="cup-load"><span></span><span></span><span></span></div><b>CAFE AROMA</b><small>brewing your experience…</small></div>
 <div id="cursorGlow"></div>
 
 <nav><div class="wrap">
@@ -188,11 +209,11 @@ h2.title em{font-style:italic;color:var(--gold2)}
 </div></nav>
 
 <header class="hero">
-  <canvas id="steamCanvas"></canvas>
+  <canvas id="steamCanvas"></canvas><canvas id="threeHero" aria-hidden="true"></canvas>
   <div class="wrap"><div class="hero-grid">
     <div>
       <span class="badge"><i></i> Now Open · Badarpur, Delhi</span>
-      <h1>Taste the<br><span class="shine">Extraordinary.</span></h1>
+      <h1><span class="scramble" data-text="Taste the">Taste the</span><br><span class="shine scramble" data-text="Extraordinary.">Extraordinary.</span></h1>
       <p class="lead">Slow-brewed coffee, wood-fired flavours and desserts worth travelling for — in the heart of Badarpur. Walk in for a cup, stay for the evening.</p>
       <div class="hero-cta">
         <a class="btn" href="#reserve">Reserve Your Table →</a>
@@ -222,7 +243,7 @@ h2.title em{font-style:italic;color:var(--gold2)}
   <span>FRESHLY BREWED ✦ WOOD-FIRED PIZZA ✦ HANDMADE PASTA ✦ CRAFT DESSERTS ✦ ROOFTOP SEATING ✦ LIVE MUSIC FRIDAYS ✦</span>
 </div></div>
 
-<section id="signature"><div class="wrap">
+<section id="signature" class="parallax" data-speed="0.04"><div class="wrap">
   <div class="reveal"><span class="eyebrow">Chef's Pride</span>
   <h2 class="title">Signature dishes, <em>made to remember</em></h2>
   <p class="sub">Drag sideways — every plate below is a guest favourite. Prices include all taxes, happiness guaranteed.</p></div>
@@ -326,7 +347,7 @@ footer a:hover{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 
-<section id="gallery"><div class="wrap">
+<section id="gallery" class="parallax" data-speed="-0.03"><div class="wrap">
   <div class="reveal"><span class="eyebrow">Gallery</span>
   <h2 class="title">Moments at <em>Cafe Aroma</em></h2>
   <p class="sub">Your cafe's real photos will shine here — food, ambience, happy guests.</p></div>
@@ -340,7 +361,7 @@ footer a:hover{color:var(--gold2)}
   </div>
 </div></section>
 
-<section id="story" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="story" class="parallax" data-speed="0.03" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
   <div class="story-grid">
     <div class="story-art reveal" id="storyArt">
       <div class="ring" style="width:300px;height:300px"></div>
@@ -452,13 +473,15 @@ const MENUS={
 
 /* render dishes */
 document.getElementById('dishScroll').innerHTML=DISHES.map(d=>`
- <article class="dish tilt" data-tilt="7">
+ <article class="dish" title="Tap to flip">
+   <div class="flip-inner"><div class="face">
    <div class="art ${d.art}"><span class="veg ${d.v?'':'nonveg'}"><i></i>${d.v?'VEG':'NON-VEG'}</span>
    <span class="rate">★ ${d.r}</span></div>
    <h3>${d.n}</h3><p>${d.d}</p>
    <div class="row"><span class="price">₹${d.p}<s>₹${d.o}</s></span>
    <a class="add-btn" style="text-decoration:none" target="_blank" rel="noopener"
-      href="https://wa.me/918882721136?text=${encodeURIComponent('Hi Cafe Aroma! I want to order: '+d.n+' (₹'+d.p+')')}">Order +</a></div>
+      href="https://wa.me/918882721136?text=${encodeURIComponent('Hi Cafe Aroma! I want to order: '+d.n+' (₹'+d.p+')')}">Order +</a></div></div>
+   <div class="face back"><b>${d.n}</b><p>${d.d}</p><span class="price">₹${d.p}</span><small style="color:var(--muted)">Tap again to flip back · Order on WhatsApp from the front</small></div></div>
  </article>`).join('');
 
 /* render menus */
@@ -566,6 +589,74 @@ for(let i=0;i<70;i++)parts.push(spawn(true));
   }
   requestAnimationFrame(draw);
 })(0);
+
+/* ===== v2: loader, scramble, magnetic, flip, parallax, three.js ===== */
+addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),650));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),2600);
+/* text scramble */
+(function(){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ✦☕';document.querySelectorAll('.scramble').forEach((el,idx)=>{
+ const target=el.dataset.text;let frame=0;const delay=700+idx*350;
+ setTimeout(()=>{const iv=setInterval(()=>{frame++;el.textContent=target.split('').map((c,i)=>c===' '||c==='.'?c:(i<frame/2?c:chars[Math.floor(Math.random()*chars.length)])).join('');
+ if(frame/2>=target.length){el.textContent=target;clearInterval(iv)}},34)},delay);});})();
+/* magnetic buttons */
+if(fine)document.querySelectorAll('.btn,.wa-float,.add-btn').forEach(el=>{
+ el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+  el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.38}px) scale(1.04)`});
+ el.addEventListener('mouseleave',()=>el.style.transform='');});
+/* dish flip (ignore order link clicks) */
+document.querySelectorAll('.dish').forEach(d=>d.addEventListener('click',e=>{
+ if(e.target.closest('a'))return;d.classList.toggle('flipped');}));
+/* scroll parallax + inertia feel (velocity-based, no scroll hijack) */
+(function(){let lastY=scrollY,vel=0;
+ (function loop(){const y=scrollY;vel+=(y-lastY-vel)*.08;lastY=y;
+  document.querySelectorAll('.parallax').forEach(el=>{
+   const r=el.getBoundingClientRect(),off=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.speed||0);
+   el.style.transform=`translateY(${off}px)`;});
+  const hero=document.querySelector('.hero-grid');
+  if(hero&&y<innerHeight)hero.style.transform=`translateY(${y*.14}px)`;hero&&(hero.style.opacity=1-y/(innerHeight*1.15));
+  requestAnimationFrame(loop)})();})();
+/* Three.js: rotating coffee cup + floating beans */
+(function(){if(!window.THREE)return;const c=document.getElementById('threeHero');
+ const renderer=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,1.2,9);
+ scene.add(new THREE.AmbientLight(0xffe6bb,.75));
+ const key=new THREE.PointLight(0xffb35c,2.2,30);key.position.set(4,5,5);scene.add(key);
+ const rim=new THREE.PointLight(0xff7a3d,1.4,30);rim.position.set(-5,-2,3);scene.add(rim);
+ const group=new THREE.Group();scene.add(group);
+ const gold=new THREE.MeshStandardMaterial({color:0xd4a24e,metalness:.85,roughness:.25});
+ const cream=new THREE.MeshStandardMaterial({color:0xf5ead9,metalness:.15,roughness:.35});
+ const coffee=new THREE.MeshStandardMaterial({color:0x3a1c08,metalness:.3,roughness:.2});
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(1.25,.92,1.5,48,1,true),cream);group.add(cup);
+ const bottom=new THREE.Mesh(new THREE.CylinderGeometry(.94,.94,.12,48),gold);bottom.position.y=-.78;group.add(bottom);
+ const surface=new THREE.Mesh(new THREE.CircleGeometry(1.18,48),coffee);surface.rotation.x=-Math.PI/2;surface.position.y=.68;group.add(surface);
+ const heart=new THREE.Mesh(new THREE.TorusGeometry(.34,.07,12,40),new THREE.MeshStandardMaterial({color:0xf0c97a,emissive:0x8a5a14}));
+ heart.rotation.x=Math.PI/2;heart.position.y=.72;group.add(heart);
+ const handle=new THREE.Mesh(new THREE.TorusGeometry(.55,.11,14,40,Math.PI),gold);
+ handle.position.set(1.28,0,0);handle.rotation.z=-Math.PI/2;group.add(handle);
+ const saucer=new THREE.Mesh(new THREE.CylinderGeometry(1.85,1.25,.14,56),gold);saucer.position.y=-1.02;group.add(saucer);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.25,.035,10,90),gold);ring.rotation.x=Math.PI/2.25;group.add(ring);
+ const beans=[];const beanGeo=new THREE.SphereGeometry(.17,18,14);
+ const beanMat=new THREE.MeshStandardMaterial({color:0x5a2d10,metalness:.35,roughness:.35});
+ for(let i=0;i<42;i++){const b=new THREE.Mesh(beanGeo,beanMat);const a=Math.random()*Math.PI*2,r=2.6+Math.random()*2.6;
+  b.position.set(Math.cos(a)*r,(Math.random()-.5)*4.4,Math.sin(a)*r-1);b.scale.set(1,.72,1.35);
+  b.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);b.userData={a,r,s:.25+Math.random()*.6,o:Math.random()*6};
+  group.add(b);beans.push(b);}
+ group.position.set(2.55,.1,0);
+ let mx2=0,my2=0;addEventListener('mousemove',e=>{mx2=e.clientX/innerWidth-.5;my2=e.clientY/innerHeight-.5});
+ function resize(){const w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));cam.aspect=w/h;cam.updateProjectionMatrix();
+  group.position.x=w<900?0:2.55;group.position.y=w<900?-1.7:.1;const sc=w<900?.72:1;group.scale.set(sc,sc,sc);}
+ resize();addEventListener('resize',resize);
+ const clock=new THREE.Clock();
+ (function anim(){requestAnimationFrame(anim);const t=clock.getElapsedTime();
+  group.rotation.y=t*.55+mx2*1.1;group.rotation.x=my2*.45+Math.sin(t*.7)*.06;
+  group.position.y=(innerWidth<900?-1.7:.1)+Math.sin(t*1.25)*.16;
+  ring.rotation.z=t*.8;heart.scale.setScalar(1+Math.sin(t*2.4)*.12);
+  beans.forEach(b=>{b.userData.a+=.0035*b.userData.s;
+   b.position.x=Math.cos(b.userData.a)*b.userData.r;b.position.z=Math.sin(b.userData.a)*b.userData.r-1;
+   b.position.y+=Math.sin(t*1.6+b.userData.o)*.0035;b.rotation.x+=.012;b.rotation.y+=.016;});
+  cam.position.x=mx2*1.2;cam.position.y=1.2-my2*.8;cam.lookAt(0,0,0);
+  renderer.render(scene,cam);})();})();
 </script>
 </body>
 </html>
