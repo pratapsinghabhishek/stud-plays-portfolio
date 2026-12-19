@@ -236,16 +236,6 @@ h2.title em{font-style:italic;color:var(--gold2)}
         <div><b data-count="15">0</b><span>k+ Happy Guests</span></div>
       </div>
     </div>
-    <div class="dish-stage">
-      <div class="dish-card tilt" data-tilt="10">
-        <div class="chip a">★ <span>4.9</span> · 2,300+ reviews</div>
-        <div class="chip b">Today's Special <span>−20%</span></div>
-        <div class="plate"><div class="plate-photo" role="img" aria-label="Truffle Butter Pasta"></div><div class="steam"><i></i><i></i><i></i></div></div>
-        <h3>Truffle Butter Pasta</h3>
-        <p class="sub">Handmade pasta · truffle cream · parmesan snow</p>
-        <div class="dish-price"><b>₹349</b><s>₹449</s><a class="add-btn" href="#reserve" style="text-decoration:none">Order Now</a></div>
-      </div>
-    </div>
   </div></div>
   <div class="scroll-hint">Scroll to taste ↓</div>
 </header>
@@ -656,7 +646,7 @@ document.querySelectorAll('.dish').forEach(d=>d.addEventListener('click',e=>{
  let mx2=0,my2=0;addEventListener('mousemove',e=>{mx2=e.clientX/innerWidth-.5;my2=e.clientY/innerHeight-.5});
  function resize(){const w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;
   renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));cam.aspect=w/h;cam.updateProjectionMatrix();
-  group.position.x=w<900?0:2.55;group.position.y=w<900?-1.7:.1;const sc=w<900?.72:1;group.scale.set(sc,sc,sc);}
+  group.position.x=w<900?0:2.55;group.position.y=w<900?-1.7:.1;const sc=w<900?.72:1.18;group.scale.set(sc,sc,sc);}
  resize();addEventListener('resize',resize);
  const clock=new THREE.Clock();
  (function anim(){requestAnimationFrame(anim);const t=clock.getElapsedTime();
