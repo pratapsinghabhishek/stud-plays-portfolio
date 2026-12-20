@@ -119,7 +119,8 @@ section{padding:110px 0;position:relative}
 footer{border-top:1px solid var(--line);padding:38px 0 110px;color:var(--muted);font-size:.9rem}
 .foot-in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:120;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.4);transition:transform .3s;animation:bob 3s ease-in-out infinite}
-.wa-float:hover{transform:scale(1.1)}@keyframes bob{50%{translate:0 -6px}}
+.wa-float:hover{transform:scale(1.1)}
+@media(max-width:640px){.wa-float{width:50px;height:50px;right:14px;bottom:14px}}@keyframes bob{50%{translate:0 -6px}}
 .big-word{font-family:Sora;font-weight:800;text-transform:uppercase;font-size:clamp(4rem,14vw,12rem);line-height:.95;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none;user-select:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal,.fade-up{opacity:1;transform:none}.word>span{transform:none}.scroll-cue{display:none}}
 .offer{padding:70px 0 10px}.offer-box{border:1px solid rgba(200,255,61,.45);background:linear-gradient(120deg,rgba(200,255,61,.14),rgba(94,234,212,.08),rgba(139,92,255,.14));border-radius:26px;padding:clamp(28px,5vw,48px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}.offer-box .eyebrow{color:var(--lime);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}.offer-box h2{font-size:clamp(1.8rem,5vw,3rem);margin:14px 0 12px}.offer-box p{color:var(--muted);max-width:62ch;margin:0 auto 24px;font-size:1.05rem}.offer-box .free{color:var(--lime)}
@@ -257,23 +258,23 @@ footer{border-top:1px solid var(--line);padding:38px 0 110px;color:var(--muted);
   <div class="sec-head reveal"><span class="eyebrow">Pricing</span>
     <h2>Honest prices, <span class="grad">no surprises</span></h2>
     <p>🎄 Christmas launch season is here! Launch prices below are for our <strong>first 5 clients only</strong> — after that, regular prices apply. One-time payment. Domain &amp; hosting are charged at actuals, in your own name — you always own your website.</p>
-    <button id="claimBtn" class="btn" style="margin-top:18px;font-size:1.05rem;padding:14px 28px;cursor:pointer">🎄 Claim Launch Offer — First 5 Clients</button>
-    <p id="claimMsg" style="display:none;color:var(--lime,#b6f09c);font-weight:700;margin-top:10px">✅ Launch offer claimed — first-5-client prices unlocked! Regular prices apply after the first 5 clients.</p></div>
+    <a class="btn" href="contact.html" style="margin-top:18px;font-size:1.05rem;padding:14px 28px;display:inline-block">🎄 Claim Launch Offer — First 5 Clients</a>
+    </div>
   <div class="grid grid-4">
     <article class="card price-card tilt reveal"><h3>Starter</h3>
-      <p class="amount"><span class="price-val" data-before="₹4,999" data-after="₹2,999">₹4,999</span><small> onwards</small> <span class="off-badge" style="display:none;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:none;opacity:.65;font-size:.85rem">Regular ₹4,999 after first 5 clients</span></p><p>Perfect first website for a local business.</p>
+      <p class="amount"><span class="price-val">₹2,999</span><small> onwards</small> <span class="off-badge" style="display:inline-block;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:inline-block;opacity:.65;font-size:.85rem">Regular <s>₹4,999</s> after first 5 clients</span></p><p>Perfect first website for a local business.</p>
       <ul><li>1-page website</li><li>Call &amp; WhatsApp buttons</li><li>Google Maps</li><li>Delivery in ~5 days</li></ul>
       <a class="btn btn-ghost" href="contact.html?plan=Starter%20(₹2,999)">Choose Starter</a></article>
     <article class="card price-card pop tilt reveal" data-delay="1"><span class="pop-badge">★ Most Popular</span><h3>Business</h3>
-      <p class="amount"><span class="price-val" data-before="₹9,999" data-after="₹6,999">₹9,999</span><small> onwards</small> <span class="off-badge" style="display:none;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:none;opacity:.65;font-size:.85rem">Regular ₹9,999 after first 5 clients</span></p><p>The complete website most businesses need.</p>
+      <p class="amount"><span class="price-val">₹6,999</span><small> onwards</small> <span class="off-badge" style="display:inline-block;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:inline-block;opacity:.65;font-size:.85rem">Regular <s>₹9,999</s> after first 5 clients</span></p><p>The complete website most businesses need.</p>
       <ul><li>4–5 pages</li><li>Enquiry form to WhatsApp</li><li>Gallery &amp; reviews</li><li>Delivery in ~7 days</li></ul>
       <a class="btn" href="contact.html?plan=Business%20(₹6,999)">Choose Business</a></article>
     <article class="card price-card tilt reveal" data-delay="2"><h3>Catalogue</h3>
-      <p class="amount"><span class="price-val" data-before="₹14,999" data-after="₹9,999">₹14,999</span><small> onwards</small> <span class="off-badge" style="display:none;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:none;opacity:.65;font-size:.85rem">Regular ₹14,999 after first 5 clients</span></p><p>Sell products with WhatsApp ordering.</p>
+      <p class="amount"><span class="price-val">₹9,999</span><small> onwards</small> <span class="off-badge" style="display:inline-block;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:inline-block;opacity:.65;font-size:.85rem">Regular <s>₹14,999</s> after first 5 clients</span></p><p>Sell products with WhatsApp ordering.</p>
       <ul><li>Product catalogue</li><li>Categories &amp; prices</li><li>WhatsApp orders</li><li>Delivery in ~10 days</li></ul>
       <a class="btn btn-ghost" href="contact.html?plan=Catalogue%20(₹9,999)">Choose Catalogue</a></article>
     <article class="card price-card tilt reveal" data-delay="3"><h3>Care Plan</h3>
-      <p class="amount"><span class="price-val" data-before="₹499" data-after="₹499">₹499</span><small>/month</small> <span class="off-badge" style="display:none;background:#b6f09c;color:#111;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle">LAUNCH PRICE</span><br><span class="was-price" style="display:none;opacity:.65;font-size:.85rem">Launch-season care pricing</span></p><p>We keep your website fresh and safe.</p>
+      <p class="amount"><span class="price-val">₹499</span><small>/month</small></p><p>We keep your website fresh and safe.</p>
       <ul><li>Monthly content updates</li><li>Hosting management</li><li>Backups</li><li>Priority support</li></ul>
       <a class="btn btn-ghost" href="contact.html?plan=Care%20Plan%20(₹499%2Fmonth)">Add Care Plan</a></article>
   </div>
@@ -522,8 +523,6 @@ if(window.THREE&&mount){
 })();
 </script>
 <script>
-document.getElementById('claimBtn').addEventListener('click',function(){
-  document.querySelectorAll('.price-val').forEach(function(el){el.textContent=el.dataset.after;el.style.transition='all .4s';el.style.transform='scale(1.15)';setTimeout(()=>el.style.transform='scale(1)',400);});
   document.querySelectorAll('.off-badge,.was-price').forEach(function(el){el.style.display='inline-block';});
   this.style.display='none';document.getElementById('claimMsg').style.display='block';
   for(var i=0;i<60;i++){var c=document.createElement('div');c.textContent=['🎉','✨','🎊'][i%3];c.style.cssText='position:fixed;top:-30px;left:'+(Math.random()*100)+'vw;font-size:'+(14+Math.random()*16)+'px;z-index:9999;pointer-events:none;transition:all '+(1.2+Math.random())+'s ease-in';document.body.appendChild(c);requestAnimationFrame(()=>{c.style.top='105vh';c.style.transform='rotate('+(Math.random()*540-270)+'deg)';c.style.opacity='0';});setTimeout(()=>c.remove(),2600);}
