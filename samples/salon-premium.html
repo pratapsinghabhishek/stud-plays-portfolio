@@ -115,14 +115,14 @@ footer{padding:46px 0 110px;text-align:center;color:var(--muted);border-top:1px 
 <section id="gallery"><div class="wrap">
 <div class="reveal"><span class="tag">Inside Lumière</span><h2>A space made to <em>slow down.</em></h2><p class="sub">Drag sideways to look around the studio.</p></div>
 <div class="gallery" id="galleryTrack">
-<div class="gcard"><img src="__DUP_salon-hero.jpg__" alt="Salon interior"><span>The Studio</span></div>
-<div class="gcard"><img src="__DUP_salon-hair.jpg__" alt="Hair styling"><span>Hair Atelier</span></div>
-<div class="gcard"><img src="__DUP_salon-bridal.jpg__" alt="Bridal makeup"><span>Bridal Suite</span></div>
-<div class="gcard"><img src="__DUP_salon-nails.jpg__" alt="Nail spa"><span>Nail & Spa Corner</span></div>
+<div class="gcard"><img src="" data-dup="1" alt="Salon interior"><span>The Studio</span></div>
+<div class="gcard"><img src="" data-dup="1" alt="Hair styling"><span>Hair Atelier</span></div>
+<div class="gcard"><img src="" data-dup="1" alt="Bridal makeup"><span>Bridal Suite</span></div>
+<div class="gcard"><img src="" data-dup="1" alt="Nail spa"><span>Nail & Spa Corner</span></div>
 </div></div></section>
 
 <section style="padding-top:20px"><div class="wrap split">
-<div class="arch reveal"><img src="__DUP_salon-hair.jpg__" alt="Stylist at work"></div>
+<div class="arch reveal"><img src="" data-dup="1" alt="Stylist at work"></div>
 <div class="reveal"><span class="tag">Why Lumière</span><h2>Beauty, without the <em>rush.</em></h2>
 <p class="sub" style="margin-bottom:6px">We book fewer chairs on purpose — so your stylist is never hurrying to the next client.</p>
 <ul class="checks">
@@ -233,5 +233,5 @@ requestAnimationFrame(draw)})(0)})();
 // fill duplicate gallery images from already-embedded copies
 (()=>{const seen={};document.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('src');if(s&&s.startsWith('data:')){seen[im.alt.split(' ')[0]]=s}});
 const map={'Salon':'Lumière','Hair':'Balayage','Bridal':'Bridal','Nail':'Luxury','Stylist':'Balayage'};
-document.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('src');if(s&&s.startsWith('__DUP_')){const key=map[im.alt.split(' ')[0]];if(seen[key])im.src=seen[key]}})})();
+document.querySelectorAll('img').forEach(im=>{const s=im.getAttribute('src');if(im.dataset.dup){const key=map[im.alt.split(' ')[0]];if(seen[key])im.src=seen[key]}})})();
 </script></body></html>
