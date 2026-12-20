@@ -94,10 +94,29 @@ footer{border-top:1px solid var(--line);padding:36px 0 90px;color:var(--muted);t
 #liftFill{height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:9px;box-shadow:0 0 18px rgba(200,255,61,.8)}
 .shake{animation:shake .12s infinite}@keyframes shake{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
 @media(max-width:760px){.lift-copy{top:34%;left:20px;right:20px}.lift-copy h1{font-size:58px}#liftSub{font-size:15px;max-width:88%}.weightbox{bottom:92px;right:16px;min-width:168px;padding:12px 16px}.lift-img{object-position:62% 24%}.hero-cta .ghost{display:none}}
+
+/* GYVA-inspired, improvised: quiet luxury black/white, one accent */
+body{background:#08090b}.card{background:#0e1013;border-radius:18px}section{padding:96px 0}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.step{padding:38px 30px;background:#0b0d10;position:relative;transition:.35s}.step+.step{border-left:1px solid var(--line)}
+.step:hover{background:#12150d}.step .no{font-family:Anton;font-size:72px;color:transparent;-webkit-text-stroke:1.5px rgba(200,255,61,.75);line-height:1}
+.step h3{font-size:30px;margin:18px 0 10px}.step p{color:var(--muted);font-size:14px}.step .bar{height:3px;background:rgba(255,255,255,.12);margin-top:24px;overflow:hidden}.step .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width 1s}
+.step.in .bar i{width:100%}
+.floor-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+.floor{position:relative;min-height:460px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#15181d,#090b0e);overflow:hidden;transform:perspective(900px) rotateX(4deg)}
+.floor:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px;transform:skewY(-4deg) scale(1.15)}
+.zone{position:absolute;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.045);color:#fff;border-radius:16px;padding:16px;text-align:left;cursor:pointer;font-family:Inter;transition:.3s;backdrop-filter:blur(4px)}
+.zone b{font-family:Anton;font-size:20px;letter-spacing:.04em;display:block}.zone span{color:var(--muted);font-size:12px}
+.zone:hover,.zone.on{border-color:var(--lime);background:rgba(200,255,61,.14);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.z1{left:5%;top:8%;width:42%;height:34%}.z2{right:5%;top:8%;width:38%;height:28%}.z3{left:5%;bottom:8%;width:36%;height:36%}.z4{right:5%;bottom:8%;width:48%;height:42%}
+.floor-info{background:#0e1013;border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.floor-info h3{font-size:38px;margin:8px 0}.floor-info p{color:var(--muted)}
+.kpi{display:flex;gap:26px;margin-top:24px}.kpi b{font-family:Anton;font-size:30px;color:var(--lime);display:block}.kpi span{color:var(--muted);font-size:12px}
+@media(max-width:860px){.method,.floor-wrap{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}.floor{min-height:520px}}
 </style></head><body>
 <div id="progress"></div>
 <nav><div class="wrap"><div class="logo">IRON<span>FORGE</span><small>GYM · BADARPUR</small></div>
-<div class="links"><a href="#programs">Programs</a><a href="#plans">Membership</a><a href="#trainers">Trainers</a><a href="#gallery">Gallery</a><a href="#trial">Free Trial</a></div>
+<div class="links"><a href="#programs">Method</a><a href="#floor">The Floor</a><a href="#programs">Programs</a><a href="#plans">Membership</a><a href="#trainers">Trainers</a><a href="#gallery">Gallery</a><a href="#trial">Free Trial</a></div>
 <a class="btn small" href="#trial">Book Free Trial</a></div></nav>
 
 <header class="lift" id="lift">
@@ -121,6 +140,20 @@ footer{border-top:1px solid var(--line);padding:36px 0 90px;color:var(--muted);t
 
 <div class="marquee"><div><span>Strength ✦ Cardio ✦ CrossFit ✦ Personal Training ✦ Diet Plans ✦ Steam ✦&nbsp;</span><span>Strength ✦ Cardio ✦ CrossFit ✦ Personal Training ✦ Diet Plans ✦ Steam ✦&nbsp;</span></div></div>
 
+
+<section id="method"><div class="wrap"><div class="tag reveal">The IronForge Method</div><h2 class="reveal">Assess. Load. <em>Repeat.</em></h2><p class="sub reveal">No random workouts. Your body is measured, your load is planned, and every week the bar moves a little further.</p>
+<div class="method">
+<article class="step reveal"><div class="no">01</div><h3>Assess</h3><p>Mobility, strength, body composition and goal check on day one — so the plan fits your body, not a template.</p><div class="bar"><i></i></div></article>
+<article class="step reveal"><div class="no">02</div><h3>Load</h3><p>Progressive loading with coach eyes on every heavy set. Small jumps, perfect form, zero guesswork.</p><div class="bar"><i></i></div></article>
+<article class="step reveal"><div class="no">03</div><h3>Repeat</h3><p>Track, recover, repeat. Your numbers go on the board — and next month, you beat them.</p><div class="bar"><i></i></div></article>
+</div></div></section>
+<section id="floor" style="padding-top:10px"><div class="wrap"><div class="tag reveal">Inside the gym</div><h2 class="reveal">The floor, <em>mapped.</em></h2><p class="sub reveal">Tap a zone. This is how a real gym floor becomes an experience before a member even walks in.</p>
+<div class="floor-wrap"><div class="floor reveal" role="tablist" aria-label="Gym floor zones">
+<button class="zone z1 on" data-zone="0"><b>Strength Hall</b><span>6 squat racks · deadlift platforms</span></button>
+<button class="zone z2" data-zone="1"><b>Cardio Deck</b><span>Treadmills · rowers · assault bikes</span></button>
+<button class="zone z3" data-zone="2"><b>Combat Corner</b><span>Boxing bags · battle ropes · sled track</span></button>
+<button class="zone z4" data-zone="3"><b>Coaching Studio</b><span>1-to-1 PT · mobility · recovery zone</span></button>
+</div><aside class="floor-info reveal"><div class="tag" id="zoneTag">Zone 01</div><h3 id="zoneTitle">Strength Hall</h3><p id="zoneText">Six racks, calibrated plates and deadlift platforms built for heavy days — with a coach always within arm's reach.</p><div class="kpi"><div><b id="zoneKpi1">6</b><span id="zoneKpi1L">Squat racks</span></div><div><b id="zoneKpi2">220kg</b><span id="zoneKpi2L">Top deadlift</span></div></div><p style="margin-top:24px"><a class="btn" href="#trial">Book free trial</a></p></aside></div></div></section>
 <section id="programs"><div class="wrap">
 <div class="reveal"><span class="tag">Programs</span><h2>Train for <em>your goal</em></h2><p class="sub">Every program includes trainer guidance on the floor. Pick a goal — we build the plan.</p></div>
 <div class="tabs reveal">
@@ -191,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 90px;color:var(--muted);t
 <label>Phone (WhatsApp)</label><input id="fPhone" required inputmode="tel" maxlength="13" placeholder="98XXXXXXXX">
 <label>Your goal</label><select id="fGoal"><option>Muscle gain</option><option>Fat loss</option><option>General fitness</option><option>Athletic performance</option></select>
 <label>Preferred time</label><select id="fTime"><option>Morning 5–9 AM</option><option>Afternoon 12–4 PM</option><option>Evening 5–10 PM</option></select>
-<button class="btn" type="submit" style="width:100%">Book My Free Trial on WhatsApp →</button>
+<label>Experience level</label><select id="fExp"><option>Complete beginner</option><option>Trained before</option><option>Regular lifter</option><option>Athlete / competitor</option></select><button class="btn" type="submit" style="width:100%">Book My Free Trial on WhatsApp →</button>
 </form></div></section>
 
 <section><div class="wrap" style="max-width:820px">
@@ -238,6 +271,9 @@ function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;parts=Arra
 size();addEventListener('resize',size);
 (function draw(){ctx.clearRect(0,0,W,H);parts.forEach(q=>{q.y-=q.v*(0.6+cur*1.8);q.x+=Math.sin(q.y*.02)*.4;if(q.y<-5){q.y=H+5;q.x=Math.random()*W}ctx.globalAlpha=q.o*(0.35+cur);ctx.fillStyle=cur>.65?'#ffb03a':'#c8ff3d';ctx.beginPath();ctx.arc(q.x,q.y,q.s,0,7);ctx.fill();});requestAnimationFrame(draw);})();
 })();
+
+const zones=[['Zone 01','Strength Hall',"Six racks, calibrated plates and deadlift platforms built for heavy days — with a coach always within arm's reach.",'6','Squat racks','220kg','Top deadlift'],['Zone 02','Cardio Deck','Sunrise cardio with a view — treadmills, rowers and assault bikes for fat-loss engines that never feel boring.','18','Machines','5 AM','First slot'],['Zone 03','Combat Corner','Boxing bags, battle ropes and a sled track. Conditioning that builds lungs, grip and grit in twenty minutes.','12','Bags & ropes','20 min','Finisher'],['Zone 04','Coaching Studio','Private 1-to-1 coaching, mobility work and recovery — where form is fixed and plateaus are broken.','1-to-1','Personal training','9 yrs','Head coach']];
+document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{document.querySelectorAll('.zone').forEach(x=>x.classList.remove('on'));z.classList.add('on');const d=zones[+z.dataset.zone];zoneTag.textContent=d[0];zoneTitle.textContent=d[1];zoneText.textContent=d[2];zoneKpi1.textContent=d[3];zoneKpi1L.textContent=d[4];zoneKpi2.textContent=d[5];zoneKpi2L.textContent=d[6];});
 </script>
 <script>
 // ---------- UI ----------
@@ -255,7 +291,7 @@ const bmi=()=>{const h=+document.getElementById('bmiH').value/100,w=+document.ge
  document.getElementById('bmiMsg').textContent=v<18.5?'Underweight — muscle-gain plan will fix this.':v<25?'Healthy range. Time to build muscle on it.':v<30?'Overweight — fat-loss program is built for you.':'Obese range — start gently with a coach beside you.';};
 ['bmiH','bmiW'].forEach(id=>document.getElementById(id).addEventListener('input',bmi));bmi();
 document.getElementById('trialForm').onsubmit=e=>{e.preventDefault();
- const msg=`Hi IronForge! I want my FREE trial.%0AName: ${encodeURIComponent(fName.value)}%0APhone: ${encodeURIComponent(fPhone.value)}%0AGoal: ${encodeURIComponent(fGoal.value)}%0ATime: ${encodeURIComponent(fTime.value)}`;
+ const msg=`Hi IronForge! I want my FREE trial.%0AName: ${encodeURIComponent(fName.value)}%0APhone: ${encodeURIComponent(fPhone.value)}%0AGoal: ${encodeURIComponent(fGoal.value)}%0AExperience: ${encodeURIComponent(fExp.value)}%0ATime: ${encodeURIComponent(fTime.value)}`;
  window.open('https://wa.me/918882721136?text='+msg,'_blank');};
 const hr=new Date().getHours();
 document.getElementById('openStatus').textContent=(hr>=5&&hr<22)?'Open now · closes 10 PM':'Closed now · opens 5 AM';
