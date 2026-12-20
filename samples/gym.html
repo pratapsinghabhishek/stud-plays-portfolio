@@ -71,7 +71,7 @@ footer a{color:var(--red);font-weight:700}
 <div class="links"><a href="#method">Method</a><a href="#programs">Programs</a><a href="#plans">Membership</a><a href="#coaches">Coaches</a><a href="#trial">Free Trial</a></div>
 <a class="btn small" href="#trial">Book Free Trial</a></nav>
 <div id="rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div id="hud"><div><small>ON THE BAR</small><div id="kg">20<span> KG</span></div></div><div id="hudStage">Day 1 — just the bar</div><button id="snd" title="Plate sound on/off" aria-label="Toggle plate sound">🔊</button></div><div id="flash"></div>
+<div id="hud"><div><small>ON THE BAR</small><div id="kg">20<span> KG</span></div></div><div id="hudStage">Day 1 — just the bar</div><button id="snd" title="Plate sound ON — tap to mute" aria-label="Toggle plate sound">🔊</button></div><div id="flash"></div>
 <main>
 <section data-stage="0"><div class="bignum" style="right:2vw;top:8vh">01</div><div class="panel">
 <div class="tag reveal">IronForge Gym · Badarpur, Delhi · Open 5 AM – 10 PM</div>
@@ -275,9 +275,11 @@ let AC=null,soundOn=true;
 const sndBtn=document.getElementById('snd');
 function initAudio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
   if(AC&&AC.state==='suspended')AC.resume();}
-sndBtn.addEventListener('click',()=>{initAudio();soundOn=!soundOn;sndBtn.textContent=soundOn?'🔊':'🔇';if(soundOn)clank(2);});
-addEventListener('pointerdown',initAudio,{once:true});addEventListener('keydown',initAudio,{once:true});
-function clank(power){if(!soundOn)return;try{const a=new Audio(CLANK_SRC);a.volume=Math.min(1,.55+power*.11);a.playbackRate=.9+power*.035;const pr=a.play();if(pr)pr.catch(()=>clankSynth(power));return;}catch(e){clankSynth(power);}}
+const clankAudio=new Audio(CLANK_SRC);clankAudio.preload='auto';let audioUnlocked=false;
+function unlockAudio(){initAudio();if(audioUnlocked)return;audioUnlocked=true;try{clankAudio.muted=true;const pr=clankAudio.play();if(pr)pr.then(()=>{clankAudio.pause();clankAudio.currentTime=0;clankAudio.muted=false;}).catch(()=>{clankAudio.muted=false;audioUnlocked=false;});}catch(e){clankAudio.muted=false;}}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true}));
+sndBtn.addEventListener('click',()=>{initAudio();audioUnlocked=true;soundOn=!soundOn;sndBtn.textContent=soundOn?'🔊':'🔇';sndBtn.title=soundOn?'Plate sound ON — tap to mute':'Plate sound OFF — tap to unmute';if(soundOn)clank(2);else{clankAudio.pause();}});
+function clank(power){if(!soundOn)return;try{const a=clankAudio;a.muted=false;a.pause();a.currentTime=0;a.volume=Math.min(1,.55+power*.11);a.playbackRate=.9+power*.035;const pr=a.play();if(pr)pr.catch(()=>clankSynth(power));return;}catch(e){clankSynth(power);}}
 function clankSynth(power){if(!AC)return;const t0=AC.currentTime;
   const master=AC.createGain();master.gain.setValueAtTime(.5,t0);master.gain.exponentialRampToValueAtTime(.001,t0+.85);
   master.connect(AC.destination);
