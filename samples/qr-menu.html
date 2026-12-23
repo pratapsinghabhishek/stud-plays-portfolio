@@ -17,8 +17,8 @@ h2{font-family:Georgia,serif;font-weight:normal;color:#7A4A21;text-align:center;
 <header><small>WELCOME</small><h1>Our Menu</h1><span id="table">Table</span></header>
 <div class="scrolltop"></div><div class="wrap" id="menu"></div><div class="scrollbot"></div>
 <style>.scrolltop,.scrollbot{max-width:680px;height:44px;margin:auto;border-radius:22px;background:linear-gradient(180deg,#8A5A2B,#C89B5A 45%,#6E451F);box-shadow:0 10px 24px rgba(0,0,0,.5);position:relative;z-index:2}
-.scrollbot{margin-top:-8px}.wrap{transform-origin:top center;animation:unroll 1.6s cubic-bezier(.6,0,.25,1)}
-@keyframes unroll{from{transform:scaleY(.04) rotate(-.4deg);opacity:.4}to{transform:scaleY(1) rotate(-.4deg);opacity:1}}
+.scrollbot{margin-top:-8px}.wrap{transform-origin:top center;animation:unroll 2.2s cubic-bezier(.55,0,.3,1) both}
+@keyframes unroll{0%{clip-path:inset(0 0 96% 0);transform:rotate(-.4deg)}60%{clip-path:inset(0 0 30% 0)}100%{clip-path:inset(0 0 0 0);transform:rotate(-.4deg)}}
 .chips{text-align:center;margin:6px 0 4px}.chips button{margin:4px;padding:9px 18px;border-radius:99px;border:1px solid #7A4A21;background:transparent;color:#7A4A21;font-family:Georgia,serif;cursor:pointer}
 .chips button.on{background:#7A4A21;color:#F3E5C3}</style>
 <button id="bar" onclick="order()">Order on WhatsApp · ₹0</button>
@@ -46,4 +46,13 @@ function order(){var lines=[],total=0;for(var k in cart){if(cart[k].qty>0){lines
 if(!lines.length){alert('Please add at least one item.');return;}
 var msg='New order from Table '+table+':\n'+lines.join('\n')+'\nTotal: ₹'+total;
 location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);}
+</script><div id="hist" style="max-width:640px;margin:18px auto;padding:0 18px;color:#F3E5C3"></div>
+<script>
+function showHist(){var h=JSON.parse(localStorage.getItem('orders')||'[]');if(!h.length)return;
+document.getElementById('hist').innerHTML='<h3 style="font-family:Georgia,serif;color:#D9A441;margin-bottom:10px">Your previous orders (this phone)</h3>'+h.slice(-5).reverse().map(function(o){return '<div style="background:#241A13;border:1px solid #3A2B1E;border-radius:14px;padding:14px;margin-bottom:10px;white-space:pre-line;font-size:14px">'+o+'</div>'}).join('');}
+showHist();
+var _order=order;order=function(){var lines=[],total=0;for(var k in cart){if(cart[k].qty>0){lines.push(cart[k].qty+' x '+k+' — ₹'+(cart[k].price*cart[k].qty));total+=cart[k].price*cart[k].qty;}}
+if(lines.length){var h=JSON.parse(localStorage.getItem('orders')||'[]');h.push('Table '+table+'\n'+lines.join('\n')+'\nTotal: ₹'+total);localStorage.setItem('orders',JSON.stringify(h));}
+_order();};
+document.addEventListener('click',function once(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var buf=ctx.createBuffer(1,ctx.sampleRate*0.7,ctx.sampleRate);var d=buf.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*0.25;}var src=ctx.createBufferSource();src.buffer=buf;var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;src.connect(f);f.connect(ctx.destination);src.start();}catch(e){}document.removeEventListener('click',once);});
 </script></body></html>
