@@ -35,7 +35,9 @@ details summary:hover{color:var(--blue)}
 .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#EAF3FE 0%,#F7FBFF 55%,#fff 100%);padding:80px 0 64px;text-align:center}
 .hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(420px 240px at 22% 30%,rgba(30,130,230,.20),transparent 70%),radial-gradient(460px 260px at 80% 18%,rgba(20,99,200,.16),transparent 70%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{from{transform:translateY(0) scale(1)}to{transform:translateY(26px) scale(1.06)}}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative;z-index:1}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card{transform-style:preserve-3d;will-change:transform}
 .eyebrow{display:inline-block;background:var(--light);color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:20px}
 h1{font-size:clamp(32px,6vw,56px);line-height:1.12;color:var(--navy);letter-spacing:-.02em;max-width:820px;margin:0 auto 18px}
 h1 .hl{color:var(--blue)}
@@ -116,7 +118,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <a class="btn btn-sm" href="contact.html?v=skyvyra2">Free Preview</a>
 </div></header>
 
-<div class="hero"><div class="wrap">
+<div class="hero"><canvas id="sky"></canvas><div class="wrap">
 <span class="eyebrow">Website Design Studio · Delhi</span>
 <h1>Your business deserves a website that <span class="hl">brings inquiries</span></h1>
 <p>We design fast, professional websites for cafes, gyms, salons and local businesses. See your first design preview completely free — pay only when you love it.</p>
@@ -208,6 +210,22 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,end=parseInt(el.dataset.count,10),t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);el.textContent='₹'+Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+var cv=document.getElementById('sky'),ctx=cv.getContext('2d'),W,H,pts=[],mx=-999,my=-999;
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+size();addEventListener('resize',size);
+for(var i=0;i<55;i++)pts.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.0006+Math.random()*.0014,o:.25+Math.random()*.5});
+cv.parentElement.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',function(){mx=my=-999});
+(function loop(){ctx.clearRect(0,0,W,H);
+if(mx>0){var g=ctx.createRadialGradient(mx,my,0,mx,my,190);g.addColorStop(0,'rgba(30,130,230,.20)');g.addColorStop(1,'rgba(30,130,230,0)');ctx.fillStyle=g;ctx.fillRect(mx-190,my-190,380,380)}
+pts.forEach(function(p){p.y-=p.s;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+var x=p.x*W,y=p.y*H,dx=x-mx,dy=y-my,d=Math.sqrt(dx*dx+dy*dy);
+if(d<110&&d>0){x+=dx/d*14;y+=dy/d*14}
+ctx.beginPath();ctx.arc(x,y,p.r,0,7);ctx.fillStyle='rgba(20,99,200,'+p.o+')';ctx.fill()});
+requestAnimationFrame(loop)})();
+document.querySelectorAll('.card,.plan').forEach(function(el){
+el.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-4px)'});
+el.addEventListener('pointerleave',function(){el.style.transform=''});});
 </script>
 </body>
 </html>
