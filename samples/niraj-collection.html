@@ -1,55 +1,56 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Niraj Collection — Sarees & Dress Material, Loni Bk.</title>
+<title>Niraj Collection — Loni Bk.</title>
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#FBF7F0;color:#3E2428;overflow-x:hidden}
-.top{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(62,28,34,.88);color:#F3E8C8;backdrop-filter:blur(8px);font-family:sans-serif}
-.top b{font-family:Georgia,serif;font-size:19px;letter-spacing:1px}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#F7EDD8;padding:110px 20px 70px;background:linear-gradient(rgba(62,28,34,.55),rgba(62,28,34,.78)),url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1400&q=80') center/cover}
-.hero small{letter-spacing:4px;font-family:sans-serif;font-size:13px;color:#D4A59A}
-.hero h1{font-size:clamp(42px,9vw,72px);margin:14px 0;font-weight:normal}
-.hero p{font-size:19px;max-width:560px}
-.btn{display:inline-block;margin-top:30px;background:linear-gradient(120deg,#D4A59A,#C98A7A);color:#3E1C22;padding:16px 36px;border-radius:99px;font-weight:bold;text-decoration:none;font-family:sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .25s}
-.btn:hover{transform:translateY(-3px)}
-.sec{max-width:1020px;margin:auto;padding:64px 20px;text-align:center}
-.sec small{letter-spacing:3px;color:#B76E79;font-family:sans-serif;font-size:12px}
-.sec h2{color:#6B3037;font-size:36px;margin:10px 0 14px;font-weight:normal}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
-.gcard{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(107,48,55,.16);transition:transform .35s}
-.gcard:hover{transform:translateY(-7px)}
-.gcard img{width:100%;height:260px;object-fit:cover;display:block}
-.gcard div{padding:18px;font-family:sans-serif}
-.gcard b{color:#6B3037;font-size:18px}
-.story{background:linear-gradient(150deg,#6B3037,#4E2128);color:#F3E8C8}
-.story h2{color:#F3E8C8}
-.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-family:sans-serif}
-.stats div{border:1px solid rgba(212,165,154,.6);border-radius:16px;padding:18px 26px}
-.stats b{font-size:26px;display:block}
-.reveal{opacity:0;transform:translateY(30px);transition:all .85s ease}
+*{box-sizing:border-box;margin:0}body{font-family:'Helvetica Neue',Arial,sans-serif;background:#FDFBF8;color:#2E2226}
+h1,h2{font-family:Georgia,serif;font-weight:normal}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 26px;z-index:9;color:#fff;font-size:14px;letter-spacing:2px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 72px;color:#fff;background:linear-gradient(rgba(30,16,20,.18),rgba(30,16,20,.72)),url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1600&q=85') center/cover}
+.hero small{letter-spacing:5px;font-size:12px;color:#E8CFC2}
+.hero h1{font-size:clamp(46px,10vw,84px);line-height:1.02;margin:14px 0}
+.hero p{font-size:18px;max-width:520px;line-height:1.6;color:#F3E8C8}
+.btn{align-self:flex-start;margin-top:30px;background:#fff;color:#6B3037;padding:15px 34px;border-radius:99px;font-weight:700;text-decoration:none}
+.sec{max-width:1080px;margin:auto;padding:84px 24px}
+.sec small{letter-spacing:4px;color:#B76E79;font-size:12px}
+.sec h2{font-size:clamp(30px,5vw,44px);color:#6B3037;margin:12px 0 18px}
+.sec p.lead{color:#7A6458;line-height:1.75;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:38px}
+.card{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 16px 40px rgba(80,40,48,.13)}
+.card img{width:100%;height:320px;object-fit:cover;display:block;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card div{padding:22px}.card b{font-family:Georgia,serif;font-size:21px;color:#6B3037}
+.card p{color:#7A6458;margin-top:6px;line-height:1.6}
+.story{background:#6B3037;color:#F3E8C8;text-align:center}
+.story h2{color:#fff}.story p{max-width:640px;margin:auto;line-height:1.8}
+.stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:36px}
+.stats b{font-family:Georgia,serif;font-size:34px;display:block}
+.stats span{font-size:13px;letter-spacing:2px;color:#D4A59A}
+.reveal{opacity:0;transform:translateY(34px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.note{background:#F3E8C8;padding:15px;border-radius:12px;font-family:sans-serif;font-size:14px;margin-top:26px}
-iframe{width:100%;height:340px;border:0;border-radius:20px;margin-top:22px}
-footer{background:#3E1C22;color:#D4A59A;text-align:center;padding:30px;font-family:sans-serif;font-size:14px}
+.note{background:#F3E8C8;padding:15px 18px;border-radius:12px;font-size:14px;margin-top:28px;color:#6B4A3A}
+iframe{width:100%;height:360px;border:0;border-radius:22px;margin-top:26px}
+footer{background:#2E1A1F;color:#D4A59A;text-align:center;padding:34px;font-size:14px}
 </style></head><body>
-<div class="top"><b>Niraj Collection</b><span>Since 1989</span></div>
-<div class="hero"><small>LONI BK. · MAHARASHTRA</small><h1>Niraj Collection</h1>
+<nav><span>NIRAJ COLLECTION</span><span>SINCE 1989</span></nav>
+<header class="hero"><small>LONI BK. · MAHARASHTRA</small><h1>Niraj<br>Collection</h1>
 <p>Silk saree, dress material aur readymade — 1989 se har ghar ka bharosa.</p>
-<a class="btn" href="#">WhatsApp par baat karein</a></div>
+<a class="btn" href="#">WhatsApp par baat karein</a></header>
 
-<div class="sec reveal"><small>HAMARA COLLECTION</small><h2>Har Mauke Ke Liye</h2>
-<div class="gallery">
-<div class="gcard"><img src="https://images.unsplash.com/photo-1610189844806-e37t0c3c1a3d?w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80'"><div><b>Silk Sarees</b><p>Shaadi-tyohar ke liye khaas</p></div></div>
-<div class="gcard"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&q=80"><div><b>Dress Material</b><p>Naye design, sahi daam</p></div></div>
-<div class="gcard"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80"><div><b>Readymade</b><p>Poori family ke liye</p></div></div>
+<section class="sec reveal"><small>COLLECTION</small><h2>Har Mauke Ke Liye</h2>
+<p class="lead">Shaadi ki silk saree ho ya roz ka dress material — sahi chunav, sahi daam, aur wohi purana bharosa.</p>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=80"><div><b>Silk Sarees</b><p>Shaadi aur tyohar ke liye khaas collection</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=900&q=80"><div><b>Dress Material</b><p>Naye design, har season ke rang</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=900&q=80"><div><b>Readymade</b><p>Poori family ke liye taiyaar kapde</p></div></div>
 </div>
-<p class="note">Ye design preview hai — photo sirf dikhane ke liye hain, aapki dukaan ki asal photo yahan lagegi.</p></div>
+<p class="note">Ye design preview hai — photo sirf dikhane ke liye hain, aapki dukaan ki asal photo yahan lagegi.</p></section>
 
-<div class="sec story reveal"><small>HAMARI KAHANI</small><h2>1989 Se Bharosa</h2>
-<p style="max-width:640px;margin:auto">Teen dashak se zyada samay se Loni ke parivaar shaadi, tyohar aur roz ke kapdon ke liye Niraj Collection par bharosa karte aaye hain.</p>
-<div class="stats"><div><b>1989</b>Se shuruaat</div><div><b>4.5★</b>Graahak rating</div><div><b>Har din</b>10:30 — 8:00</div></div></div>
+<section class="sec story reveal"><small style="color:#D4A59A">HAMARI KAHANI</small><h2>1989 Se Bharosa</h2>
+<p>Teen dashak se zyada samay se Loni ke parivaar shaadi, tyohar aur roz ke kapdon ke liye Niraj Collection par bharosa karte aaye hain.</p>
+<div class="stats"><div><b>1989</b><span>SHURUAAT</span></div><div><b>4.5★</b><span>GRAAHAK RATING</span></div><div><b>10:30–8</b><span>HAR DIN</span></div></div></section>
 
-<div class="sec reveal"><small>DUKAAN PAR AAIYE</small><h2>Milne Aaiye</h2>
-<p>Loni-Sangamner Road, Loni Bk., Maharashtra</p>
-<iframe loading="lazy" src="https://www.google.com/maps?q=Niraj+Collection+Loni+Budruk+Maharashtra&output=embed"></iframe></div>
+<section class="sec reveal"><small>DUKAAN</small><h2>Milne Aaiye</h2>
+<p class="lead">Loni-Sangamner Road, Loni Bk., Maharashtra · Har din subah 10:30 — raat 8:00</p>
+<iframe loading="lazy" src="https://www.google.com/maps?q=Niraj+Collection+Loni+Budruk+Maharashtra&output=embed"></iframe></section>
 <footer>Niraj Collection · Since 1989 · Design preview by Skyvyra</footer>
 <script>var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})</script>
 </body></html>
