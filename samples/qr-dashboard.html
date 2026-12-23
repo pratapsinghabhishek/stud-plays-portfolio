@@ -277,7 +277,7 @@ else if(h>=11&&h<16)sky='linear-gradient(176deg,#5db9ec 0%,#9fd8f5 40%,#dff3fb 1
 else if(h>=16&&h<19)sky='linear-gradient(176deg,#f7b267 0%,#f4845f 45%,#c86b7a 100%)';
 else sky='linear-gradient(176deg,#0b1220 0%,#16233f 45%,#1b2a4a 100%)';
 var st=document.createElement('style');
-st.textContent='body{background:'+sky+'!important}';
+st.textContent=':root{--sky:'+sky+'}body{background:'+sky+'!important}';
 document.head.appendChild(st);})();
 </script></head>
 <body>
