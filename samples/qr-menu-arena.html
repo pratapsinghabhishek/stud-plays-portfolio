@@ -943,5 +943,20 @@ location.href='https://wa.me/919325700814?text='+encodeURIComponent('Table '+t+'
 <script>
 document.getElementById('reviewBtn').onclick=function(){window.open('https://www.google.com/maps/search/?api=1&query=restaurant','_blank');};
 document.getElementById('payBtn').onclick=function(){alert('UPI payment will open here with your order total. Demo only.');};
+</script><div id="loyalty" style="max-width:640px;margin:24px auto 130px;padding:26px;background:linear-gradient(160deg,#3B2A18,#241A13);border:2px solid #D9A441;border-radius:22px;text-align:center;color:#F3E5C3;font-family:Georgia,serif">
+<div style="letter-spacing:4px;color:#D9A441;font-size:12px">LOYALTY CARD</div>
+<h3 style="font-weight:normal;font-size:26px;margin:10px 0">7 Visits = 1 Free Thali</h3>
+<div id="stamps" style="font-size:30px;letter-spacing:8px;margin:14px 0"></div>
+<p id="loyaltyText" style="color:#C9B69A"></p>
+<button id="stampBtn" style="margin-top:14px;background:#D9A441;color:#17110D;border:0;border-radius:99px;padding:13px 26px;font-weight:800;cursor:pointer">Add Visit Stamp</button>
+</div>
+<script>
+function drawStamps(){var n=parseInt(localStorage.getItem('visits')||'0');var s='';
+for(var i=0;i<7;i++){s+=(i<n?'★':'☆');}
+document.getElementById('stamps').textContent=s;
+document.getElementById('loyaltyText').textContent=n>=7?'Congratulations! Your free thali is ready. Show this card at the counter.':(n+' of 7 visits done. '+(7-n)+' more for a free thali.');}
+drawStamps();
+document.getElementById('stampBtn').onclick=function(){var n=parseInt(localStorage.getItem('visits')||'0');
+if(n<7){localStorage.setItem('visits',n+1);}drawStamps();};
 </script></body>
 </html>
