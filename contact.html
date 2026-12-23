@@ -90,7 +90,7 @@ var p=new URLSearchParams(location.search).get('plan');
 if(p){var s=document.getElementById('plan');for(var i=0;i<s.options.length;i++){if(s.options[i].text===p){s.selectedIndex=i;break}}}
 document.getElementById('lead').addEventListener('submit',function(e){
 e.preventDefault();
-var lines=['Hi Skyvyra, I want a website for my business.','',
+var lines=['Hello Skyvyra, maine aapki website dekhi hai. Ye message website ke form se aaya hai.','',
 'Business: '+document.getElementById('biz').value,
 'Type: '+document.getElementById('type').value,
 'City/Area: '+(document.getElementById('city').value||'-'),
