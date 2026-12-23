@@ -934,5 +934,7 @@ scrollEl.addEventListener("keydown", e => {
 updateCartUI();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<button id="waiterBtn" style="position:fixed;right:16px;bottom:96px;z-index:60;background:#7A2E1F;color:#FFF3E0;border:2px solid #D9A441;border-radius:99px;padding:14px 22px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.45)">Call Waiter</button>
+<script>document.getElementById('waiterBtn').onclick=function(){var t=new URLSearchParams(location.search).get('table')||'1';
+location.href='https://wa.me/919325700814?text='+encodeURIComponent('Table '+t+' is calling the waiter. Please come.');};</script></body>
 </html>
