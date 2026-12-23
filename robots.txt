@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pratapsinghabhishek.github.io/stud-plays-portfolio/sitemap.xml
