@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu — Order from your table</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:'Helvetica Neue',Arial,sans-serif;background:#17110D;color:#F5EBDD;padding-bottom:110px}
+header{text-align:center;padding:44px 20px 10px}small{letter-spacing:5px;color:#D9A441;font-size:12px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:42px;margin:10px 0}
+#table{display:inline-block;background:#D9A441;color:#17110D;font-weight:700;padding:7px 20px;border-radius:99px}
+.wrap{max-width:640px;margin:auto;padding:24px 18px}
+h2{font-family:Georgia,serif;font-weight:normal;color:#D9A441;margin:30px 0 14px;font-size:26px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#241A13;border:1px solid #3A2B1E;border-radius:18px;padding:18px;margin-bottom:12px}
+.item b{font-size:17px}.item p{color:#C9B69A;font-size:13px;margin-top:4px}.price{color:#D9A441;font-weight:700;margin-top:6px}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid #D9A441;background:transparent;color:#D9A441;font-size:20px;cursor:pointer}
+.qty button:active{transform:scale(.9)}.qty span{font-size:18px;min-width:20px;text-align:center}
+#bar{position:fixed;left:14px;right:14px;bottom:16px;background:#D9A441;color:#17110D;border:0;border-radius:18px;padding:18px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#bar:active{transform:scale(.98)}
+</style></head><body>
+<header><small>WELCOME</small><h1>Our Menu</h1><span id="table">Table</span></header>
+<div class="wrap" id="menu"></div>
+<button id="bar" onclick="order()">Order on WhatsApp · ₹0</button>
+<script>
+var WHATSAPP_NUMBER="918882721136";
+var table=new URLSearchParams(location.search).get('table')||'1';
+document.getElementById('table').textContent='Table '+table;
+var MENU=[["Starters",[["Paneer Tikka","Smoky, mint chutney",249],["Veg Manchurian","Crisp, garlic sauce",199],["Crispy Corn","Salt and pepper",179]]],
+["Main Course",[["Dal Makhani","Slow cooked overnight",229],["Paneer Butter Masala","Rich tomato gravy",269],["Veg Biryani","With raita",219]]],
+["Breads & Rice",[["Butter Naan","Tandoor fresh",49],["Jeera Rice","",149]]],
+["Drinks & Dessert",[["Cold Coffee","",129],["Gulab Jamun (4 pc)","",99]]]];
+var cart={};
+var html='';
+MENU.forEach(function(sec){html+='<h2>'+sec[0]+'</h2>';sec[1].forEach(function(it){
+html+='<div class="item"><div><b>'+it[0]+'</b><p>'+it[1]+'</p><div class="price">₹'+it[2]+'</div></div>'+
+'<div class="qty"><button onclick="chg(\''+it[0]+'\','+it[2]+',-1)">−</button><span id="q-'+it[0]+'">0</span><button onclick="chg(\''+it[0]+'\','+it[2]+',1)">+</button></div></div>';});});
+document.getElementById('menu').innerHTML=html;
+function chg(name,price,d){cart[name]=cart[name]||{price:price,qty:0};cart[name].qty=Math.max(0,cart[name].qty+d);
+document.getElementById('q-'+name).textContent=cart[name].qty;var total=0,count=0;
+for(var k in cart){total+=cart[k].price*cart[k].qty;count+=cart[k].qty;}
+document.getElementById('bar').textContent=count?('Order '+count+' item'+(count>1?'s':'')+' on WhatsApp · ₹'+total):'Order on WhatsApp · ₹0';}
+function order(){var lines=[],total=0;for(var k in cart){if(cart[k].qty>0){lines.push(cart[k].qty+' x '+k+' — ₹'+(cart[k].price*cart[k].qty));total+=cart[k].price*cart[k].qty;}}
+if(!lines.length){alert('Please add at least one item.');return;}
+var msg='New order from Table '+table+':\n'+lines.join('\n')+'\nTotal: ₹'+total;
+location.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);}
+</script></body></html>
