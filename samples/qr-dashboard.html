@@ -378,8 +378,8 @@ let view = 'orders', editing = null, linkOpen = false, pasteOpen = false, placeE
 const hosted = /^https?:$/.test(location.protocol);
 function baseUrl() {
   if (S.menuUrl) return S.menuUrl;
-  if (hosted) return new URL('menu.html', location.href.split(/[?#]/)[0]).href;
-  return 'https://your-domain.com/menu.html';
+  if (hosted) return new URL('qr-menu-arena.html', location.href.split(/[?#]/)[0]).href;
+  return 'https://your-domain.com/qr-menu-arena.html';
 }
 function tableUrl(n) { const u = new URL(baseUrl()); u.searchParams.set('table', n); return u.href; }
 
@@ -588,7 +588,7 @@ function removeTable(n) {
 function tablesView() {
   const link = linkOpen
     ? `<form class="card box" style="margin-bottom:18px" data-form="link" novalidate><h2>${icon('link')}Menu page link</h2><p class="sub">Each code adds its table number to this link.</p>
-        ${field('murl', 'Link', 'url', S.menuUrl || (hosted ? baseUrl() : ''), 'type="url" inputmode="url" placeholder="https://your-domain.com/menu.html"')}
+        ${field('murl', 'Link', 'url', S.menuUrl || (hosted ? baseUrl() : ''), 'type="url" inputmode="url" placeholder="https://your-domain.com/qr-menu-arena.html"')}
         <div class="acts"><button class="btn btn-coral">Save</button><button class="btn btn-plain" type="button" data-do="link">Cancel</button></div></form>`
     : `<div class="note" data-in>${S.menuUrl ? '' : icon('triangle-alert')}<p>${S.menuUrl ? 'QR codes open' : 'Set your menu link first'}<span class="url">${esc(baseUrl())}</span></p><button class="btn btn-plain" type="button" data-do="link" data-k="link">${S.menuUrl ? 'Change' : 'Set link'}</button></div>`;
   return link + (S.tables.length ? `<ul class="grid">${S.tables.map(n => `<li class="card tb${fresh === 't' + n ? ' fresh' : ''}" data-flip="t${n}" data-in>
@@ -832,7 +832,7 @@ const SUBMIT = {
     const i = f.elements.url; let t = i.value.trim(), u = null;
     if (t && !/^[a-z]+:\/\//i.test(t)) t = 'https://' + t;
     try { u = new URL(t); } catch {}
-    if (!u || !/^https?:$/.test(u.protocol) || !(u.hostname.includes('.') || u.hostname === 'localhost')) { mark(i, 'Enter a full link, like https://your-domain.com/menu.html'); return i.focus(); }
+    if (!u || !/^https?:$/.test(u.protocol) || !(u.hostname.includes('.') || u.hostname === 'localhost')) { mark(i, 'Enter a full link, like https://your-domain.com/qr-menu-arena.html'); return i.focus(); }
     u.searchParams.delete('table'); u.hash = '';
     const old = S.menuUrl; S.menuUrl = u.href; save(); linkOpen = false; render(); toast('Menu link saved. QR codes updated.', () => { S.menuUrl = old; });
   }
