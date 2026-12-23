@@ -32,8 +32,8 @@ function show(btn,id){document.querySelectorAll('nav button').forEach(function(b
 document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});document.getElementById(id).classList.add('on');}
 var tables=JSON.parse(localStorage.getItem('tables')||'[1,2,3,4]');
 function drawTables(){var g=document.getElementById('tableGrid');g.innerHTML='';
-tables.forEach(function(t){var url=location.href.replace('qr-admin.html','qr-menu.html')+'?table='+t;
-g.innerHTML+='<div class="table"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url)+'"><div style="margin-top:10px;font-weight:700">Table '+t+'</div></div>';});
+tables.forEach(function(t){var url=location.href.replace('qr-admin.html','qr-menu-arena.html')+'?table='+t;
+g.innerHTML+='<div class="table"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url)+'"><div style="margin-top:10px;font-weight:700">Table '+t+'</div><button class="btn" style="margin-top:10px;padding:9px 20px" onclick="printQR('+t+')">Print</button></div>';});
 g.innerHTML+='<button class="plus" onclick="addTable()">+</button>';}
 function addTable(){tables.push(Math.max.apply(null,tables)+1);localStorage.setItem('tables',JSON.stringify(tables));drawTables();}
 drawTables();
@@ -46,4 +46,6 @@ document.getElementById('waNum').value=localStorage.getItem('waNum')||'';
 function saveNum(){localStorage.setItem('waNum',document.getElementById('waNum').value);document.getElementById('saved').textContent='Saved.';}
 var h=JSON.parse(localStorage.getItem('orders')||'[]');
 document.getElementById('orderList').innerHTML=h.length?h.slice().reverse().map(function(o){return '<div class="order">'+o+'</div>'}).join(''):'<p style="color:#C9B69A">No orders yet.</p>';
+function printQR(t){var url=location.href.replace('qr-admin.html','qr-menu-arena.html')+'?table='+t;
+var w=window.open('','_blank');w.document.write('<html><head><title>Table '+t+'</title></head><body style="text-align:center;font-family:Georgia,serif;padding:40px"><h1>Scan for Menu</h1><img src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data='+encodeURIComponent(url)+'" style="width:320px"><h2>TABLE '+t+'</h2><p>Scan, choose, order on WhatsApp</p><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();}
 </script></body></html>
