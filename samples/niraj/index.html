@@ -32,7 +32,9 @@ footer{background:#0E2A18;color:#C6A15B;text-align:center;padding:32px;font-size
 <div id="curtain"><div class="cur left"></div><div class="cur right"></div><div class="welcome"><small>WELCOME TO</small><h2>Niraj Collection</h2><span>Since 1989</span></div></div>
 <style>
 #curtain{position:fixed;inset:0;z-index:50;pointer-events:none}
-.cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#0C3520 0 26px,#123D2C 26px 52px,#1B6B3E 52px 78px);box-shadow:inset -30px 0 50px rgba(0,0,0,.45);transition:transform 1.9s cubic-bezier(.55,-0.15,.25,1.12) .9s}
+.cur{position:absolute;top:-2%;bottom:-2%;width:52%;background:repeating-linear-gradient(90deg,#08261A 0 18px,#123D2C 18px 44px,#1E5B40 44px 62px,#0C3520 62px 88px);box-shadow:inset -40px 0 60px rgba(0,0,0,.55);transform-origin:top center;animation:sway 2.6s ease-in-out infinite alternate;transition:transform 2s cubic-bezier(.6,-0.1,.25,1.08) 1s}
+@keyframes sway{from{transform:rotate(.7deg) skewX(.6deg)}to{transform:rotate(-.7deg) skewX(-.6deg)}}
+#curtain.open .cur{animation:none}
 .cur.left{left:0}.cur.right{right:0;transform:scaleX(-1)}
 #curtain.open .left{transform:translateX(-102%)}
 #curtain.open .right{transform:scaleX(-1) translateX(-102%)}
