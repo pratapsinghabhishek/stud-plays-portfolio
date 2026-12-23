@@ -29,6 +29,20 @@ nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;pad
 iframe{width:100%;height:350px;border:0;border-radius:22px;margin-top:26px}
 footer{background:#0E2A18;color:#C9A227;text-align:center;padding:32px;font-size:14px}
 </style></head><body>
+<div id="curtain"><div class="cur left"></div><div class="cur right"></div><div class="welcome"><small>WELCOME TO</small><h2>Niraj Collection</h2><span>Since 1989</span></div></div>
+<style>
+#curtain{position:fixed;inset:0;z-index:50;pointer-events:none}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#0E3D21,#14532D 70%,#1B6B3E);transition:transform 1.6s cubic-bezier(.7,0,.2,1) .9s}
+.cur.left{left:0}.cur.right{right:0;transform:scaleX(-1)}
+#curtain.open .left{transform:translateX(-102%)}
+#curtain.open .right{transform:scaleX(-1) translateX(-102%)}
+.welcome{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFF8E6;text-align:center;transition:opacity .6s ease .7s}
+.welcome small{letter-spacing:6px;color:#C9A227;font-size:13px}
+.welcome h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(38px,9vw,64px);margin:12px 0}
+.welcome span{letter-spacing:3px;color:#D4E8D8}
+#curtain.open .welcome{opacity:0}
+</style>
+<script>addEventListener('load',function(){setTimeout(function(){document.getElementById('curtain').classList.add('open')},150)})</script>
 <nav><span>NIRAJ COLLECTION</span><span>SINCE 1989</span></nav>
 <header class="hero"><small>LONI BK. · MAHARASHTRA</small><h1>Niraj<br>Collection</h1><div class="line"></div>
 <p>Silk sarees, dress material and readymade clothing.<br>Trusted by families since 1989.</p>
