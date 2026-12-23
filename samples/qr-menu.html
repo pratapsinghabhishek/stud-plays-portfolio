@@ -15,7 +15,12 @@ h2{font-family:Georgia,serif;font-weight:normal;color:#7A4A21;text-align:center;
 #bar:active{transform:scale(.98)}
 </style></head><body>
 <header><small>WELCOME</small><h1>Our Menu</h1><span id="table">Table</span></header>
-<div class="wrap" id="menu"></div>
+<div class="scrolltop"></div><div class="wrap" id="menu"></div><div class="scrollbot"></div>
+<style>.scrolltop,.scrollbot{max-width:680px;height:44px;margin:auto;border-radius:22px;background:linear-gradient(180deg,#8A5A2B,#C89B5A 45%,#6E451F);box-shadow:0 10px 24px rgba(0,0,0,.5);position:relative;z-index:2}
+.scrollbot{margin-top:-8px}.wrap{transform-origin:top center;animation:unroll 1.6s cubic-bezier(.6,0,.25,1)}
+@keyframes unroll{from{transform:scaleY(.04) rotate(-.4deg);opacity:.4}to{transform:scaleY(1) rotate(-.4deg);opacity:1}}
+.chips{text-align:center;margin:6px 0 4px}.chips button{margin:4px;padding:9px 18px;border-radius:99px;border:1px solid #7A4A21;background:transparent;color:#7A4A21;font-family:Georgia,serif;cursor:pointer}
+.chips button.on{background:#7A4A21;color:#F3E5C3}</style>
 <button id="bar" onclick="order()">Order on WhatsApp · ₹0</button>
 <script>
 var WHATSAPP_NUMBER="918882721136";
@@ -24,9 +29,11 @@ document.getElementById('table').textContent='Table '+table;
 var MENU=[["Starters",[["Paneer Tikka","Smoky, mint chutney",249],["Veg Manchurian","Crisp, garlic sauce",199],["Crispy Corn","Salt and pepper",179]]],
 ["Main Course",[["Dal Makhani","Slow cooked overnight",229],["Paneer Butter Masala","Rich tomato gravy",269],["Veg Biryani","With raita",219]]],
 ["Breads & Rice",[["Butter Naan","Tandoor fresh",49],["Jeera Rice","",149]]],
-["Drinks & Dessert",[["Cold Coffee","",129],["Gulab Jamun (4 pc)","",99]]]];
+["Drinks & Dessert",[["Cold Coffee","",129,"drink"],["Virgin Mojito","",149,"drink"],["Chicken Tikka","Charcoal grilled",299,"nonveg"],["Butter Chicken","",349,"nonveg"],["Gulab Jamun (4 pc)","",99]]]];
 var cart={};
-var html='';
+var html='<div class="chips"><button class="on" onclick="filt(this,\'all\')">All</button><button onclick="filt(this,\'veg\')">Veg</button><button onclick="filt(this,\'nonveg\')">Non-Veg</button><button onclick="filt(this,\'drink\')">Soft Drinks</button></div>';
+function filt(btn,cat){document.querySelectorAll('.chips button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
+document.querySelectorAll('.item').forEach(function(el){el.style.display=(cat=='all'||el.dataset.cat==cat)?'flex':'none'});}
 MENU.forEach(function(sec){html+='<h2>'+sec[0]+'</h2>';sec[1].forEach(function(it){
 html+='<div class="item"><div><b>'+it[0]+'</b><p>'+it[1]+'</p><div class="price">₹'+it[2]+'</div></div>'+
 '<div class="qty"><button onclick="chg(\''+it[0]+'\','+it[2]+',-1)">−</button><span id="q-'+it[0]+'">0</span><button onclick="chg(\''+it[0]+'\','+it[2]+',1)">+</button></div></div>';});});
