@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D3 Studio Salon, Faridabad | Your Signature Salon Destination</title>
+<meta name="description" content="D3 Studio Salon, a unisex salon with two branches in Faridabad. Hair, makeup, bridal, skin and nails. Book an appointment on WhatsApp.">
+<meta name="theme-color" content="#0b0b0b">
+<style>
+:root{
+  --black:#0b0b0b; --panel:#15120d; --gold:#c9a14a; --gold-2:#e8cf8e; --gold-deep:#8a6a2b;
+  --cream:#f7f1e6; --cream-2:#efe6d3; --white:#fffdf8; --text:#1d1a16; --muted:#6b6255; --line:rgba(201,161,74,.32);
+  --serif:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.6;font-size:17px;overflow-x:hidden;padding-bottom:88px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+section{padding:72px 0;scroll-margin-top:76px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:14px}
+.dark{background:var(--black);color:#efe7d6}
+.dark .kicker{color:var(--gold-2)}
+.head{margin-bottom:34px}
+.head h2{font-size:clamp(36px,6vw,52px);margin-bottom:10px}
+.head p{color:var(--muted);font-size:18px;max-width:600px}
+.dark .head p{color:#bfb5a0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Buttons: big, easy to tap */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:17px;text-align:center;line-height:1.2;transition:transform .15s,background .2s;white-space:normal}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));color:#17130b}
+.btn-dark{background:var(--black);color:var(--gold-2)}
+.btn-outline{border:2px solid var(--gold);color:var(--gold-deep);background:transparent}
+.btn-outline:hover{background:rgba(201,161,74,.1)}
+.btn-wa{background:#1f7a4d;color:#fff}
+.btn-ghost{border:2px solid var(--gold);color:var(--gold-2);background:transparent}
+.btn-sm{min-height:46px;padding:10px 18px;font-size:15px}
+.btn-block{width:100%}
+.textlink{display:inline-block;padding:14px 4px;font-weight:700;color:var(--gold-2);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Header ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.97);color:#efe7d6}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:3px;color:var(--gold-2);display:block;line-height:1;font-weight:700}
+.brand small{font-size:9.5px;letter-spacing:2.4px;color:#a89a7e;display:block;margin-top:4px}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-actions .btn{min-height:46px;padding:10px 18px;font-size:15px}
+.nav-actions .call{display:none}
+.bk-long{display:none}
+@media(min-width:600px){.bk-long{display:inline}.bk-short{display:none}.nav-actions .call{display:inline-flex}}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(700px 420px at 50% -5%,rgba(201,161,74,.25),transparent 65%),linear-gradient(180deg,#0b0b0b,#17130d);color:#f3ecdc;text-align:center;padding:64px 0 72px;scroll-margin-top:0}
+.ring{width:92px;height:92px;margin:0 auto 26px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;background:#0b0b0b}
+.ring svg{width:70px;height:70px}
+.hero h1{font-size:clamp(44px,10vw,76px);margin-bottom:18px;letter-spacing:-.4px}
+.hero h1 em{font-style:italic;color:var(--gold-2)}
+.hero .lead{color:#cfc5b0;font-size:19px;max-width:520px;margin:0 auto 34px}
+.hero .btn{width:100%;max-width:380px;font-size:19px;min-height:60px}
+.hero .textlink{display:block;margin:14px auto 0;width:max-content}
+.hero-foot{margin-top:34px;font-size:15px;color:#a89a7e;letter-spacing:.3px}
+.hero-foot b{color:#efe7d6;font-weight:600}
+@media(min-width:720px){.hero .btn{width:auto;min-width:340px}}
+
+/* ---------- Branch selector ---------- */
+.branches{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.branches{grid-template-columns:1fr 1fr}}
+.bcard{background:var(--white);border:2px solid rgba(201,161,74,.3);border-radius:20px;padding:24px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:border-color .2s,box-shadow .2s}
+.bcard[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,74,.18)}
+.bcard .n{font-family:var(--serif);font-size:30px;font-weight:600}
+.bcard .a{color:var(--muted);font-size:16px}
+.bcard .s{margin-top:auto;font-size:14px;font-weight:700;color:var(--gold-deep)}
+.bcard[aria-pressed=true] .s::before{content:"✓ "}
+.bcard .s::after{content:"Tap to choose"}
+.bcard[aria-pressed=true] .s::after{content:"Selected"}
+.branch-note{margin-top:18px;font-size:16px;color:var(--muted);text-align:center}
+
+/* ---------- Services ---------- */
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px 26px;padding:4px 20px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:720px){.chips{flex-wrap:wrap;margin:0 0 30px;padding:0}}
+.chip{flex:none;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid rgba(201,161,74,.5);font-size:16px;font-weight:700;color:var(--gold-deep);background:transparent}
+.chip[aria-selected=true]{background:var(--black);border-color:var(--black);color:var(--gold-2)}
+.list{background:var(--white);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.srow{display:grid;gap:14px;padding:22px 22px;border-bottom:1px solid rgba(201,161,74,.22)}
+.srow:last-child{border-bottom:0}
+@media(min-width:800px){.srow{grid-template-columns:1fr auto;align-items:center;padding:24px 28px}}
+.srow h3{font-size:28px;margin:2px 0 4px}
+.srow p{color:var(--muted);font-size:16px}
+.srow .cat{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.srow .price{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--text)}
+.sacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sacts .btn{min-height:52px;font-size:15.5px;padding:10px 12px}
+@media(min-width:800px){.sacts{width:360px}}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.note{margin-top:24px;font-size:17px;text-align:center;color:var(--text)}
+
+/* ---------- Offers (light) ---------- */
+.offers{margin-top:44px;display:grid;gap:12px}
+.offer{display:flex;flex-direction:column;gap:12px;background:var(--white);border:1px dashed var(--gold);border-radius:18px;padding:20px 22px}
+@media(min-width:720px){.offer{flex-direction:row;align-items:center;justify-content:space-between}}
+.offer b{font-family:var(--serif);font-size:24px;font-weight:600;display:block}
+.offer span{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--gold-deep);background:var(--cream-2);padding:4px 10px;border-radius:999px;margin-bottom:6px}
+
+/* ---------- Bridal ---------- */
+.pkgs{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.pkgs{grid-template-columns:repeat(3,1fr)}}
+.pkg{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.pkg h3{font-size:31px;color:var(--gold-2)}
+.pkg p{color:#bfb5a0;font-size:16px;flex:1}
+.pkg .q{font-family:var(--serif);font-size:22px;color:#fff;margin:6px 0 2px}
+.pkg .acts{display:grid;gap:10px;margin-top:12px}
+.bridal-note{margin-top:24px;text-align:center;color:#bfb5a0;font-size:16px}
+
+/* ---------- Gallery ---------- */
+.gal{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:720px){.gal{grid-template-columns:repeat(3,1fr)}}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+.layer{position:absolute;inset:0}
+.layer.after{clip-path:inset(0 50% 0 0)}
+.art{position:absolute;inset:0}
+.before .art.is-art{filter:grayscale(1) brightness(.72)}
+.a-hair{background:repeating-linear-gradient(104deg,rgba(255,235,190,.16) 0 2px,transparent 2px 13px),linear-gradient(160deg,#e2b77a,#9a6331 55%,#f1d9ab)}
+.a-bal{background:linear-gradient(100deg,transparent 0 22%,rgba(255,240,200,.7) 22% 28%,transparent 28% 46%,rgba(255,240,200,.55) 46% 51%,transparent 51% 70%,rgba(255,240,200,.65) 70% 75%,transparent 75%),linear-gradient(170deg,#4a3420,#1d150c)}
+.a-bridal{background:radial-gradient(ellipse at 50% 40%,#fbf0d9 0,#e8cf8e 35%,#8a6a2b 75%,#2a1d0b)}
+.layer .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,0,0,.65);color:#fff;z-index:2}
+.before .tag{right:14px}
+.after .tag{left:14px;color:var(--gold-2)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);z-index:2;pointer-events:none}
+.handle::after{content:"\2194";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--gold-deep);font-size:18px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;z-index:2;pointer-events:none}
+.cap b{font-family:var(--serif);font-size:26px;font-weight:600;display:block;line-height:1.1}
+.cap span{font-size:15px;color:#e6dcc6}
+.ig{text-align:center;margin-top:30px}
+.ig p{color:#bfb5a0;margin-bottom:16px}
+
+/* ---------- Booking ---------- */
+.bk{background:var(--white);border-radius:24px;padding:24px 20px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+@media(min-width:600px){.bk{padding:36px}}
+.step{padding:22px 0;border-bottom:1px solid rgba(201,161,74,.25)}
+.step:first-of-type{padding-top:4px}
+.step:last-of-type{border-bottom:0}
+.step h3{font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--black);color:var(--gold-2);font-family:var(--sans);font-size:16px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:15px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;min-height:54px;padding:12px 16px;border:1.5px solid #d6c9ab;border-radius:14px;background:var(--cream);font-size:17px;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--gold-deep) 50%),linear-gradient(135deg,var(--gold-deep) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,161,74,.2);background:#fff}
+textarea{min-height:90px;resize:vertical}
+.field.invalid input,.field.invalid select{border-color:#b3261e;background:#fff5f4}
+.err{font-size:14px;color:#b3261e;display:none}
+.field.invalid .err{display:block}
+.submit{width:100%;margin-top:24px;min-height:62px;font-size:19px}
+.fine{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+.success{display:none;text-align:center;padding:10px 0}
+.success.show{display:block}
+.success h3{font-size:34px;margin-bottom:8px}
+.success>p{color:var(--muted);font-size:17px}
+.summary{background:var(--cream);border-radius:16px;padding:16px 18px;text-align:left;margin:20px 0;display:grid;gap:10px;font-size:16px}
+.summary div{display:flex;justify-content:space-between;gap:14px}
+.summary span{color:var(--muted)}
+.summary strong{text-align:right}
+.stack{display:grid;gap:12px}
+
+/* ---------- Visit ---------- */
+.visit{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 24px;color:#efe7d6}
+@media(min-width:600px){.visit{padding:40px}}
+.visit h3{font-size:36px;color:var(--gold-2);margin:10px 0 12px}
+.visit p{font-size:18px;color:#d6ccb6}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(64,160,105,.18);color:#86dba9}
+.status.closed{background:rgba(179,38,30,.2);color:#f5a29b}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.hours{margin:18px 0 24px;font-size:18px;color:var(--gold-2);font-weight:600}
+.visit .stack{grid-template-columns:1fr}
+@media(min-width:600px){.visit .stack{grid-template-columns:1fr 1fr}}
+.social{margin-top:22px;display:flex;gap:22px;flex-wrap:wrap;font-size:17px}
+.social a{color:var(--gold-2);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:12px}
+.qa{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.qa button{width:100%;text-align:left;padding:22px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.2;min-height:64px}
+.pm{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);position:relative;flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--gold-deep);transform:translate(-50%,-50%)}
+.pm::after{transition:transform .25s}
+.qa.open .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.ans{display:none;padding:0 22px 24px;color:var(--muted);font-size:17px}
+.qa.open .ans{display:block}
+.ans .btn{margin-top:14px}
+
+/* ---------- Owner line + footer ---------- */
+.owner-line{background:#0e0c08;color:#a89a7e;text-align:center;padding:18px 20px;font-size:14px;border-top:1px solid var(--line)}
+footer{background:#070707;color:#a89a7e;padding:44px 0 40px;font-size:15px;text-align:center}
+footer .brand{justify-content:center}
+footer .tagline{margin:14px auto 18px;max-width:420px}
+.flink{display:inline-block;padding:10px 4px;color:#a89a7e;text-decoration:underline;text-underline-offset:4px;font-size:14px;margin-top:8px;min-height:44px}
+.flink:hover{color:var(--gold-2)}
+.fnote{margin-top:22px;font-size:13.5px;color:#8a8070}
+.fnote strong{color:#cfc5b0;font-weight:600}
+
+/* ---------- Mobile bar ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.97);border-top:1px solid var(--line)}
+.mbar a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:16px;font-size:16px;font-weight:700;color:#efe7d6;border:1.5px solid var(--line);text-align:center;line-height:1.15;padding:6px}
+.mbar a.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.mbar a.primary{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));color:#17130b;border-color:transparent}
+@media(min-width:768px){body{padding-bottom:0}.mbar{display:none}}
+
+/* ---------- Owner dashboard preview (dialog) ---------- */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.dlg.open{display:flex}
+.dlg-panel{background:var(--cream);width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px 30px;color:var(--text)}
+@media(min-width:720px){.dlg{align-items:center;padding:24px}.dlg-panel{border-radius:24px;padding:30px}}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.dlg-head h2{font-size:32px}
+.demo-badge{display:inline-block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;background:var(--black);color:var(--gold-2);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.close{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold-deep);font-size:22px;flex:none;color:var(--gold-deep)}
+.dlg-line{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15.5px;margin-bottom:16px;color:var(--muted)}
+.bk-item{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.bk-item h4{font-family:var(--serif);font-size:24px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bk-item dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0 14px}
+.bk-item dt{color:var(--muted)}
+.bk-item dd{font-weight:600;word-break:break-word}
+.sbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sbtns button{min-height:50px;border-radius:12px;border:2px solid var(--gold);font-weight:700;color:var(--gold-deep);font-size:15.5px}
+.sbtns button[aria-pressed=true]{background:var(--black);color:var(--gold-2);border-color:var(--black)}
+.st-pill{font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--cream-2);color:var(--gold-deep)}
+.empty-box{background:var(--white);border:2px dashed var(--gold);border-radius:18px;padding:24px;text-align:center;color:var(--muted);font-size:16px}
+.empty-box b{display:block;font-family:var(--serif);font-size:24px;color:var(--text);margin-bottom:6px}
+.samples-title{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin:22px 0 10px}
+.sample{opacity:.85}
+.sample .st-pill{background:#e9dfc8}
+.dlg-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.dlg-foot .btn{min-height:48px;font-size:15px;padding:10px 18px}
+
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:#0b0b0b;color:#f3ecdc;padding:14px 20px;border-radius:999px;font-size:15.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;width:max-content;max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:768px){.toast{bottom:32px}}
+.totop{position:fixed;right:16px;bottom:100px;width:50px;height:50px;border-radius:50%;background:var(--black);color:var(--gold-2);border:1.5px solid var(--line);font-size:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
+.totop.show{opacity:1;pointer-events:auto}
+@media(min-width:768px){.totop{bottom:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar" id="topbar">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="D3 Studio Salon, top of page">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="49" fill="#0b0b0b"/>
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a14a" stroke-width="1.6"/>
+        <text x="50" y="63" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="700" fill="#e8cf8e">D3</text>
+      </svg>
+      <div><b>D3 STUDIO</b><small>SALON HAIR BEAUTY MAKEUP</small></div>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost call" data-tel>Call</a>
+      <a class="btn btn-gold" href="#book"><span class="bk-long">Book Appointment</span><span class="bk-short">Book</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <text x="50" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="52" font-weight="700" fill="#e8cf8e">D3</text>
+      </svg>
+    </div>
+    <p class="kicker" style="color:var(--gold-2)">Unisex Salon · Faridabad</p>
+    <h1>Your Signature <em>Salon</em> Destination</h1>
+    <p class="lead">Two branches in Faridabad. Hair, makeup, bridal, skin and nails, by experienced stylists.</p>
+    <a class="btn btn-gold" href="#book">Book Appointment</a>
+    <a class="textlink" href="#services">See services</a>
+    <p class="hero-foot"><b>Open every day</b> · 10:00 AM to 9:30 PM</p>
+  </div>
+</section>
+
+<!-- ============ BRANCH SELECTOR ============ -->
+<section id="branch" style="padding-top:56px">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Step 1 · Choose your branch</p>
+      <h2>Where would you like to visit?</h2>
+    </div>
+    <div class="branches">
+      <button class="bcard" data-branch-toggle="b1" aria-pressed="true">
+        <span class="n">Branch 1</span>
+        <span class="a">Omaxe World Street, Sector 79, Faridabad</span>
+        <span class="s"></span>
+      </button>
+      <button class="bcard" data-branch-toggle="b2" aria-pressed="false">
+        <span class="n">Branch 2</span>
+        <span class="a">Crown Plaza, Faridabad</span>
+        <span class="s"></span>
+      </button>
+    </div>
+    <p class="branch-note">Your branch sets the timings, directions and booking.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Services</p>
+      <h2>What would you like today?</h2>
+      <p>Enquire for today's price, or book a time directly.</p>
+    </div>
+    <div class="chips" id="filters" role="tablist" aria-label="Filter services"></div>
+    <div class="list" id="svcList"></div>
+    <p class="note">Prices vary by branch and hair length.<br>Message us for today's price and offers.</p>
+
+    <div class="offers" id="offerList"></div>
+  </div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section id="bridal" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Bridal</p>
+      <h2>Your wedding day, perfectly done</h2>
+      <p>Bridal pricing depends on your date and look. Enquire for a quote, or book a bridal trial.</p>
+    </div>
+    <div class="pkgs">
+      <article class="pkg">
+        <h3>HD Bridal</h3>
+        <p>HD makeup designed for close-up photographs, built to last the whole day.</p>
+        <div class="q">Price on enquiry</div>
+        <div class="acts">
+          <button class="btn btn-gold btn-block" data-enq-bridal="HD Bridal Makeup">Enquire Price</button>
+          <button class="btn btn-ghost btn-block" data-book="HD Bridal Makeup" data-note="Bridal enquiry: HD Bridal Makeup">Book Appointment</button>
+        </div>
+      </article>
+      <article class="pkg">
+        <h3>Airbrush Bridal</h3>
+        <p>A weightless airbrush finish that looks flawless in every photograph.</p>
+        <div class="q">Price on enquiry</div>
+        <div class="acts">
+          <button class="btn btn-gold btn-block" data-enq-bridal="Air Brush Bridal Makeup">Enquire Price</button>
+          <button class="btn btn-ghost btn-block" data-book="Air Brush Bridal Makeup" data-note="Bridal enquiry: Airbrush Bridal Makeup">Book Appointment</button>
+        </div>
+      </article>
+      <article class="pkg">
+        <h3>Complete Bridal</h3>
+        <p>Bridal makeup, hair styling and an engagement or party look, tailored to your events.</p>
+        <div class="q">Custom quote</div>
+        <div class="acts">
+          <button class="btn btn-gold btn-block" data-enq-bridal="Complete Bridal Package">Enquire Price</button>
+          <button class="btn btn-ghost btn-block" data-book="Complete Bridal Package" data-note="Custom bridal quote requested">Book Appointment</button>
+        </div>
+      </article>
+    </div>
+    <p class="bridal-note">Bridal trial available before your date. Ask us when you enquire.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Transformations</p>
+      <h2>See the difference</h2>
+      <p>Drag any card to compare before and after.</p>
+    </div>
+    <div class="gal" id="galGrid"></div>
+    <div class="ig">
+      <p>More looks on Instagram</p>
+      <a class="btn btn-dark" data-ig target="_blank" rel="noopener">Follow @d3unisexstudio_official</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Book Appointment</p>
+      <h2>Four quick steps</h2>
+      <p>Fill in the form, then tap Send on WhatsApp. The salon confirms your slot in the chat.</p>
+    </div>
+
+    <div class="bk" id="formCard">
+      <form id="bookForm" novalidate>
+        <div class="step">
+          <h3><span class="num">1</span>Branch</h3>
+          <div class="field" data-field>
+            <label for="bBranch">Choose a branch</label>
+            <select id="bBranch" name="branch"></select>
+            <div class="err">Please choose a branch.</div>
+          </div>
+        </div>
+        <div class="step">
+          <h3><span class="num">2</span>Service</h3>
+          <div class="field" data-field>
+            <label for="service">Choose a service</label>
+            <select id="service" name="service"></select>
+            <div class="err">Please choose a service.</div>
+          </div>
+        </div>
+        <div class="step">
+          <h3><span class="num">3</span>Date and time</h3>
+          <div class="grid2">
+            <div class="field" data-field>
+              <label for="bDate">Preferred date</label>
+              <input id="bDate" name="date" type="date">
+              <div class="err">Please pick today or a future date.</div>
+            </div>
+            <div class="field" data-field>
+              <label for="bTime">Time slot</label>
+              <select id="bTime" name="time"><option value="">Select a time</option></select>
+              <div class="err">Please choose a time slot.</div>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <h3><span class="num">4</span>Your details</h3>
+          <div class="grid2">
+            <div class="field" data-field>
+              <label for="bName">Full name</label>
+              <input id="bName" name="name" autocomplete="name" placeholder="Your name" maxlength="60">
+              <div class="err">Please enter your name (at least 2 letters).</div>
+            </div>
+            <div class="field" data-field>
+              <label for="bPhone">Mobile number</label>
+              <input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" maxlength="18">
+              <div class="err">Enter a valid 10-digit Indian mobile number.</div>
+            </div>
+          </div>
+          <div class="field" data-field style="margin-top:14px">
+            <label for="bNote">Note (optional)</label>
+            <textarea id="bNote" name="note" maxlength="300" placeholder="Anything we should know"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold submit" type="submit">Send on WhatsApp</button>
+        <p class="fine">We use your details only to confirm this appointment.</p>
+      </form>
+
+      <div class="success" id="success" role="status" aria-live="polite">
+        <h3>Booking request ready!</h3>
+        <p>Tap send in WhatsApp to confirm. The salon will reply to confirm your slot.</p>
+        <div class="summary" id="sumBox"></div>
+        <div class="stack">
+          <a class="btn btn-wa btn-block" id="waAgain" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn btn-outline btn-block" id="newBooking" type="button">Book another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section id="visit">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Visit Us</p>
+      <h2>Find your branch</h2>
+    </div>
+    <div class="visit">
+      <span class="status" id="openStatus">Open now</span>
+      <h3 id="vName">Branch 1</h3>
+      <p id="vAddr"></p>
+      <p class="hours" id="vHours">10:00 AM to 9:30 PM, every day</p>
+      <div class="stack">
+        <a class="btn btn-gold btn-block" data-maps target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-ghost btn-block" data-tel>Call Branch</a>
+        <a class="btn btn-wa btn-block" data-wa="info" target="_blank" rel="noopener">WhatsApp Branch</a>
+      </div>
+      <div class="social">
+        <a data-ig target="_blank" rel="noopener">Instagram</a>
+        <a data-fb target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">FAQ</p>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <div class="qa open">
+        <button aria-expanded="true">How do I book?<span class="pm"></span></button>
+        <div class="ans">Choose your branch, service, date and time in the form above, then tap Send on WhatsApp. Your details open in a ready-made message to the salon.</div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false">Why don't you show prices?<span class="pm"></span></button>
+        <div class="ans">Prices vary by branch and hair length. Tap Enquire Price on any service and we will send today's price and offers. The final price is confirmed at the salon after a short consultation.</div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false">Do you offer a bridal trial?<span class="pm"></span></button>
+        <div class="ans">Yes. A bridal trial lets you test your look before the wedding.
+          <div><button class="btn btn-gold btn-sm" data-book="HD Bridal Makeup" data-note="Bridal trial request">Book a Bridal Trial</button></div>
+        </div>
+      </div>
+      <div class="qa">
+        <button aria-expanded="false">Do you offer home service?<span class="pm"></span></button>
+        <div class="ans">Home service enquiries are welcome. Availability depends on location and service, so send an enquiry and we will confirm.
+          <div><a class="btn btn-wa btn-sm" data-wa="home" target="_blank" rel="noopener">Send Home Service Enquiry</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OWNER LINE + FOOTER ============ -->
+<div class="owner-line">For the owner: offers, photos, hours, branch details and price display can all be changed from one settings block.</div>
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true">
+        <circle cx="50" cy="50" r="49" fill="#0b0b0b" stroke="#c9a14a" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a14a" stroke-width="1.6"/>
+        <text x="50" y="63" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="700" fill="#e8cf8e">D3</text>
+      </svg>
+      <div><b style="font-family:var(--serif);font-size:20px;letter-spacing:3px;color:var(--gold-2)">D3 STUDIO</b><small style="display:block;font-size:9.5px;letter-spacing:2.4px;margin-top:4px">SALON HAIR BEAUTY MAKEUP</small></div>
+    </div>
+    <p class="tagline">Your Signature Salon Destination. Two branches in Faridabad.</p>
+    <button class="flink" id="openOwner">Owner bookings (demo preview)</button>
+    <p class="fnote"><strong>Demo website by Skyvyra.</strong> Prices and offers to be confirmed by salon.</p>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY BAR ============ -->
+<nav class="mbar" aria-label="Quick actions">
+  <a data-tel>Call</a>
+  <a class="wa" data-wa="info" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="primary" href="#book">Book Appointment</a>
+</nav>
+
+<button class="totop" id="toTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ OWNER BOOKINGS PREVIEW (demo) ============ -->
+<div class="dlg" id="ownerDlg" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+  <div class="dlg-panel">
+    <div class="dlg-head">
+      <div>
+        <span class="demo-badge">Demo preview of the owner dashboard</span>
+        <h2 id="ownerTitle">Owner Bookings</h2>
+      </div>
+      <button class="close" id="closeOwner" aria-label="Close owner bookings">×</button>
+    </div>
+    <p class="dlg-line">In the final website, bookings will also be saved in the owner dashboard so nothing is lost in WhatsApp chats.</p>
+    <div id="bkList"></div>
+    <div class="samples-title">Sample bookings (SAMPLE, for illustration only)</div>
+    <div id="sampleList"></div>
+    <div class="dlg-foot">
+      <span style="font-size:14px;color:var(--muted)">Bookings saved in this browser only.</span>
+      <button class="btn btn-outline" id="clearBk">Clear my demo bookings</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   OWNER SETTINGS: change these without rebuilding the site.
+   Replace every REPLACE value with each branch's real details.
+   ===================================================== */
+const BRANCHES = [
+  {
+    id: 'b1', label: 'Branch 1', short: 'Omaxe World Street, Sector 79',
+    address: 'Omaxe World Street, Sector 79, Faridabad',
+    line: 'Branch 1 — Omaxe World Street, Sector 79, Faridabad',
+    mapQuery: 'D3 Studio Salon, Omaxe World Street, Sector 79, Faridabad',
+    phone: '+910000000001',        // REPLACE: Branch 1 calling number
+    whatsapp: '910000000001',      // REPLACE: Branch 1 WhatsApp, digits only with 91
+    facebook: 'https://www.facebook.com/',   // REPLACE: Branch 1 Facebook page
+    openMins: 10 * 60, closeMins: 21 * 60 + 30,
+    hoursText: '10:00 AM to 9:30 PM, every day',
+    showPrices: false              // true = show prices from SERVICE_PRICES for this branch
+  },
+  {
+    id: 'b2', label: 'Branch 2', short: 'Crown Plaza',
+    address: 'Crown Plaza, Faridabad',
+    line: 'Branch 2 — Crown Plaza, Faridabad',
+    mapQuery: 'D3 Studio Salon, Crown Plaza, Faridabad',
+    phone: '+910000000002',        // REPLACE: Branch 2 calling number
+    whatsapp: '910000000002',      // REPLACE: Branch 2 WhatsApp, digits only with 91
+    facebook: 'https://www.facebook.com/',   // REPLACE: Branch 2 Facebook page
+    openMins: 10 * 60, closeMins: 21 * 60 + 30,
+    hoursText: '10:00 AM to 9:30 PM, every day',
+    showPrices: false
+  }
+];
+const INSTAGRAM = 'https://www.instagram.com/d3unisexstudio_official/';
+
+// Optional per-branch prices. Empty = enquiry only (recommended). Format: { 'Service name': 'price text' }
+const SERVICE_PRICES = { b1: {}, b2: {} };
+
+// Demo offers. Owner can edit, add or remove. Claim pre-fills the booking form.
+const OFFERS = [
+  { title: 'Weekday Hair Refresh', off: '10% off hair services', terms: 'Monday to Thursday · demo offer', service: "Women's Haircut" },
+  { title: 'Bridal Trial Offer', off: 'Trial special', terms: 'Limited trial slots · demo offer', service: 'HD Bridal Makeup' }
+];
+
+// Gallery. Leave before/after empty to use the illustrative art, or set an image path/URL.
+const GALLERY = [
+  { title: 'Global Hair Colour', desc: 'Even, rich tone from root to tip', cls: 'a-hair', before: '', after: '' },
+  { title: 'Balayage', desc: 'Hand-painted, sun-kissed dimension', cls: 'a-bal', before: '', after: '' },
+  { title: 'HD Bridal Makeup', desc: 'Camera-ready glow for the big day', cls: 'a-bridal', before: '', after: '' }
+];
+
+// Sample bookings shown in the owner preview, clearly marked SAMPLE (not saved, not real).
+const SAMPLE_BOOKINGS = [
+  { name: 'Sample: Priya M.', phone: '98XXXXXX12', branch: 'Branch 1 · Omaxe World Street', service: "Women's Haircut", date: 'Sample date', time: 'Sample time', status: 'Confirmed' },
+  { name: 'Sample: Anjali K.', phone: '97XXXXXX40', branch: 'Branch 2 · Crown Plaza', service: 'HD Bridal Makeup', date: 'Sample date', time: 'Sample time', status: 'New' }
+];
+
+/* =====================================================
+   SERVICES
+   ===================================================== */
+const SERVICES = [
+  { name: "Men's Haircut", cat: 'men', dur: '30 min', benefit: 'A sharp, clean cut with a relaxed finish.' },
+  { name: 'Beard Style', cat: 'men', dur: '20 min', benefit: 'A shaped beard that frames your face.' },
+  { name: "Women's Haircut", cat: 'hair', dur: '45 min', benefit: 'Layers and shape tailored to your face.' },
+  { name: 'Global Hair Colour', cat: 'hair', dur: '2 to 3 hrs', benefit: 'Even, rich colour from root to tip.' },
+  { name: 'Balayage', cat: 'hair', dur: '3 hrs', benefit: 'Hand-painted, sun-kissed dimension.' },
+  { name: 'Keratin', cat: 'hair', dur: '3 hrs', benefit: 'Smooth, frizz-free hair that lasts.' },
+  { name: 'Rebonding', cat: 'hair', dur: '3 hrs', benefit: 'Silky straight hair with a glossy finish.' },
+  { name: 'Nano Plastia', cat: 'hair', dur: '2.5 hrs', benefit: 'Softens and smooths for shine and control.' },
+  { name: 'Hair Treatment', cat: 'hair', dur: '1 hr', benefit: 'Deep nourishment for dry, tired hair.' },
+  { name: 'Botox Treatment', cat: 'hair', dur: '2 hrs', benefit: 'Restores softness, shine and smoothness.' },
+  { name: 'HD Party Makeup', cat: 'makeup', dur: '1 hr', benefit: 'Camera-ready glam for parties and events.' },
+  { name: 'Engagement Makeup', cat: 'makeup', dur: '1.5 hrs', benefit: 'A radiant, long-lasting look for your special day.' },
+  { name: 'HD Bridal Makeup', cat: 'makeup', dur: '3 hrs', benefit: 'HD bridal finish built for photographs.' },
+  { name: 'Air Brush Bridal Makeup', cat: 'makeup', dur: '3 hrs', benefit: 'Weightless, flawless finish for every frame.' },
+  { name: 'Facial', cat: 'skin', dur: '1 hr', benefit: 'Cleanse, glow and hydrate your skin.' },
+  { name: 'Waxing', cat: 'skin', dur: '45 min', benefit: 'Smooth, long-lasting results.' },
+  { name: 'Eyebrows / Threading', cat: 'skin', dur: '20 min', benefit: 'Clean, defined brows shaped to your face.' },
+  { name: 'Nail Art', cat: 'nails', dur: '45 min', benefit: 'Playful or elegant designs for every mood.' }
+];
+const CAT_LABEL = { hair: 'Hair', makeup: 'Makeup & Bridal', skin: 'Skin & Beauty', nails: 'Nails', men: 'Men' };
+const FILTERS = [['all', 'All'], ['hair', 'Hair'], ['makeup', 'Makeup & Bridal'], ['skin', 'Skin & Beauty'], ['nails', 'Nails'], ['men', 'Men']];
+
+/* =====================================================
+   HELPERS & STATE
+   ===================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const state = { branch: 'b1', filter: 'all' };
+const branch = () => BRANCHES.find(b => b.id === state.branch);
+const waLink = (msg, b = branch()) => `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(msg)}`;
+const mapsLink = b => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.mapQuery);
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const fmtDate = s => {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+};
+const normPhone = v => {
+  let d = String(v).replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? d : null;
+};
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* Message templates. Every WhatsApp message names the branch. */
+function buildMsg(kind, opt = {}) {
+  const br = `Branch: ${branch().line}`;
+  switch (kind) {
+    case 'info': return `Hello D3 Studio Salon, I have a question before booking.\n${br}`;
+    case 'home': return `Hello D3 Studio Salon, I'd like to enquire about home service.\n${br}`;
+    case 'price': return `Hello D3 Studio Salon, please share today's price and current offers for: ${opt.service}.\n${br}`;
+    case 'bridal': return `Hello D3 Studio Salon, I'd like to enquire about the ${opt.service} package. Please share today's price and available bridal trial dates.\n${br}`;
+    default: return `Hello D3 Studio Salon.\n${br}`;
+  }
+}
+
+/* ===================== Branch sync ===================== */
+function setBranch(id, silent) {
+  state.branch = id;
+  const b = branch();
+  $$('[data-branch-toggle]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.branchToggle === id)));
+  $('#bBranch').value = id;
+  $('#vName').textContent = b.label;
+  $('#vAddr').textContent = b.address;
+  $('#vHours').textContent = b.hoursText;
+  renderServices();
+  fillTimeSlots();
+  updateOpenStatus();
+  wireLinks();
+  if (!silent) toast(`${b.label} selected`);
+}
+
+function wireLinks() {
+  const b = branch();
+  $$('[data-tel]').forEach(a => a.setAttribute('href', 'tel:' + b.phone));
+  $$('[data-maps]').forEach(a => a.setAttribute('href', mapsLink(b)));
+  $$('[data-ig]').forEach(a => a.setAttribute('href', INSTAGRAM));
+  $$('[data-fb]').forEach(a => a.setAttribute('href', b.facebook));
+  $$('a[data-wa]').forEach(a => a.setAttribute('href', waLink(buildMsg(a.dataset.wa))));
+}
+
+/* ===================== Services ===================== */
+function renderFilters() {
+  $('#filters').innerHTML = FILTERS.map(([k, l]) =>
+    `<button class="chip" role="tab" data-filter="${k}" aria-selected="${k === state.filter}">${esc(l)}</button>`
+  ).join('');
+}
+function renderServices() {
+  const b = branch();
+  const list = SERVICES.filter(s => state.filter === 'all' || s.cat === state.filter);
+  $('#svcList').innerHTML = list.length ? list.map(s => {
+    const price = b.showPrices && SERVICE_PRICES[b.id] ? SERVICE_PRICES[b.id][s.name] : null;
+    return `
+    <article class="srow">
+      <div>
+        <span class="cat">${esc(CAT_LABEL[s.cat])}</span>
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.benefit)} ${price ? `<span class="price">${esc(price)}</span>` : ''}</p>
+        <p>Approx. ${esc(s.dur)}</p>
+      </div>
+      <div class="sacts">
+        <button class="btn btn-outline" data-enquire="${esc(s.name)}" aria-label="Enquire price for ${esc(s.name)}">Enquire Price</button>
+        <button class="btn btn-dark" data-book="${esc(s.name)}" aria-label="Book appointment for ${esc(s.name)}">Book Appointment</button>
+      </div>
+    </article>`;
+  }).join('') : '<p class="empty">No services in this group yet.</p>';
+}
+function renderOffers() {
+  $('#offerList').innerHTML = OFFERS.map((o, i) => `
+    <div class="offer">
+      <div><span class="tag">Demo offer</span><b>${esc(o.title)}: ${esc(o.off)}</b><span>${esc(o.terms)}. Salon to confirm.</span></div>
+      <button class="btn btn-gold btn-sm" data-offer="${i}">Claim this offer</button>
+    </div>`).join('');
+}
+
+/* ===================== Gallery ===================== */
+function bgStyle(src) {
+  return src ? `background-image:url('${esc(src)}');background-size:cover;background-position:center` : '';
+}
+function renderGallery() {
+  $('#galGrid').innerHTML = GALLERY.map(g => `
+    <div class="cmp" data-cmp>
+      <div class="layer before"><div class="art ${g.before ? '' : 'is-art ' + g.cls}" style="${bgStyle(g.before)}"></div><span class="tag">Before</span></div>
+      <div class="layer after"><div class="art ${g.after ? '' : g.cls}" style="${bgStyle(g.after)}"></div><span class="tag">After</span></div>
+      <div class="handle"></div>
+      <div class="cap"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: ${esc(g.title)}">
+    </div>`).join('');
+  $$('[data-cmp]').forEach(c => {
+    const range = c.querySelector('input'), handle = c.querySelector('.handle'), after = c.querySelector('.layer.after');
+    const set = () => {
+      const v = Number(range.value);
+      after.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      handle.style.left = v + '%';
+    };
+    range.addEventListener('input', set);
+    set();
+  });
+}
+
+/* ===================== Booking form ===================== */
+const form = $('#bookForm');
+const fields = {
+  branch: $('#bBranch'), service: $('#service'), date: $('#bDate'), time: $('#bTime'),
+  name: $('#bName'), phone: $('#bPhone'), note: $('#bNote')
+};
+
+function fillSelects() {
+  fields.branch.innerHTML = BRANCHES.map(b => `<option value="${b.id}">${esc(b.line)}</option>`).join('');
+  const groups = ['hair', 'makeup', 'skin', 'nails', 'men'].map(c => {
+    const items = SERVICES.filter(s => s.cat === c).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+    return `<optgroup label="${esc(CAT_LABEL[c])}">${items}</optgroup>`;
+  }).join('');
+  fields.service.innerHTML = '<option value="">Choose a service</option>' + groups +
+    '<optgroup label="Bridal"><option value="Complete Bridal Package">Complete Bridal Package</option></optgroup>' +
+    '<optgroup label="Other"><option value="Not sure, please advise">Not sure, please advise</option></optgroup>';
+  fields.date.min = todayStr();
+}
+
+function fillTimeSlots() {
+  const b = branch();
+  const keep = fields.time.value;
+  const slots = [];
+  for (let m = b.openMins; m <= b.closeMins - 30; m += 30) {
+    const h = Math.floor(m / 60), mm = m % 60;
+    slots.push(`${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`);
+  }
+  fields.time.innerHTML = '<option value="">Select a time</option>' + slots.map(s => `<option value="${s}">${s}</option>`).join('');
+  if (slots.includes(keep)) fields.time.value = keep;
+}
+
+function selectService(name, note) {
+  const opt = Array.from(fields.service.options).find(o => o.value === name);
+  if (opt) fields.service.value = name;
+  if (note) {
+    const cur = fields.note.value.trim();
+    if (!cur) fields.note.value = note;
+    else if (!cur.includes(note)) fields.note.value = cur + '; ' + note;
+  }
+  showForm();
+  $('#book').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => fields.service.focus({ preventScroll: true }), 650);
+  toast(opt ? `Selected: ${name}` : 'Booking form ready');
+}
+
+function setFieldError(input, msg) {
+  const wrap = input.closest('[data-field]');
+  if (msg) {
+    wrap.classList.add('invalid');
+    wrap.querySelector('.err').textContent = msg;
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    wrap.classList.remove('invalid');
+    input.removeAttribute('aria-invalid');
+  }
+}
+
+function validate() {
+  const n = fields.name.value.trim();
+  const checks = [
+    [fields.branch, BRANCHES.some(b => b.id === fields.branch.value) ? null : 'Please choose a branch.'],
+    [fields.service, fields.service.value ? null : 'Please choose a service.'],
+    [fields.date, !fields.date.value ? 'Please pick a date.' : (fields.date.value < todayStr() ? 'Please pick today or a future date.' : null)],
+    [fields.time, fields.time.value ? null : 'Please choose a time slot.'],
+    [fields.name, /^[\p{L}\s.'-]+$/u.test(n) && n.length >= 2 ? null : 'Please enter your name (at least 2 letters).'],
+    [fields.phone, normPhone(fields.phone.value) ? null : 'Enter a valid 10-digit Indian mobile number.']
+  ];
+  let ok = true, first = null;
+  checks.forEach(([input, msg]) => {
+    setFieldError(input, msg);
+    if (msg) { ok = false; if (!first) first = input; }
+  });
+  if (first) first.focus();
+  return ok;
+}
+
+['branch', 'service', 'date', 'time', 'name', 'phone'].forEach(k => {
+  const el = fields[k];
+  const clear = () => { if (el.closest('[data-field]').classList.contains('invalid')) setFieldError(el, null); };
+  el.addEventListener('input', clear);
+  el.addEventListener('change', clear);
+});
+fields.branch.addEventListener('change', () => setBranch(fields.branch.value, true));
+
+/* ---------- Local booking store (demo) ---------- */
+const STORE_KEY = 'd3studio_demo_bookings';
+let memStore = [];
+function readBookings() {
+  try { const v = localStorage.getItem(STORE_KEY); return v ? JSON.parse(v) : []; }
+  catch (e) { return memStore; }
+}
+function writeBookings(arr) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); }
+  catch (e) { memStore = arr; }
+}
+
+let lastMsg = '', lastWa = '';
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!validate()) { toast('Please fix the highlighted fields'); return; }
+  const b = BRANCHES.find(x => x.id === fields.branch.value);
+  const d = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    created: new Date().toISOString(),
+    branch: b.label + ' · ' + b.short,
+    branchId: b.id,
+    service: fields.service.value,
+    date: fields.date.value,
+    time: fields.time.value,
+    name: fields.name.value.trim(),
+    phone: normPhone(fields.phone.value),
+    note: fields.note.value.trim(),
+    status: 'New'
+  };
+  const lines = [
+    "Hello D3 Studio Salon, I'd like to book an appointment.",
+    '',
+    `Branch: ${b.line}`,
+    `Service: ${d.service}`,
+    `Preferred date: ${fmtDate(d.date)}`,
+    `Time slot: ${d.time}`,
+    '',
+    `Name: ${d.name}`,
+    `Phone: ${d.phone}`
+  ];
+  if (d.note) lines.push(`Note: ${d.note}`);
+  lines.push('', 'Please confirm my slot. Thank you!');
+  lastMsg = lines.join('\n');
+  lastWa = waLink(lastMsg, b);
+
+  writeBookings([d, ...readBookings()]);
+
+  $('#sumBox').innerHTML = [
+    ['Branch', d.branch],
+    ['Service', d.service],
+    ['Date', fmtDate(d.date)],
+    ['Time', d.time],
+    ['Name', d.name],
+    ['Phone', d.phone]
+  ].map(([k, v]) => `<div><span>${k}</span><strong>${esc(v)}</strong></div>`).join('');
+  $('#waAgain').setAttribute('href', lastWa);
+
+  window.open(lastWa, '_blank', 'noopener');
+  form.hidden = true;
+  $('#success').classList.add('show');
+  $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast('Booking saved. WhatsApp message is ready.');
+});
+
+function showForm() {
+  $('#success').classList.remove('show');
+  form.hidden = false;
+}
+function resetBooking() {
+  form.reset();
+  ['branch', 'service', 'date', 'time', 'name', 'phone'].forEach(k => setFieldError(fields[k], null));
+  fields.date.min = todayStr();
+  fields.branch.value = state.branch;
+  showForm();
+}
+
+/* ===================== Owner bookings preview ===================== */
+const STATUSES = ['New', 'Confirmed', 'Done'];
+function renderOwner() {
+  const list = readBookings();
+  $('#bkList').innerHTML = list.length ? list.map(b => `
+    <div class="bk-item">
+      <h4>${esc(b.name)} <span class="st-pill">${esc(b.status)}</span></h4>
+      <dl>
+        <dt>Phone</dt><dd>${esc(b.phone)}</dd>
+        <dt>Branch</dt><dd>${esc(b.branch)}</dd>
+        <dt>Service</dt><dd>${esc(b.service)}</dd>
+        <dt>Date</dt><dd>${esc(fmtDate(b.date))}</dd>
+        <dt>Time</dt><dd>${esc(b.time)}</dd>
+        ${b.note ? `<dt>Note</dt><dd>${esc(b.note)}</dd>` : ''}
+      </dl>
+      <div class="sbtns" role="group" aria-label="Status for ${esc(b.name)}">
+        ${STATUSES.map(s => `<button data-status-set="${s}" data-id="${esc(b.id)}" aria-pressed="${b.status === s}">${s}</button>`).join('')}
+      </div>
+    </div>`).join('') : `
+    <div class="empty-box"><b>No bookings yet</b>Bookings sent from this website will appear here, with status buttons to track them.</div>`;
+
+  $('#sampleList').innerHTML = SAMPLE_BOOKINGS.map(b => `
+    <div class="bk-item sample">
+      <h4>${esc(b.name)} <span class="st-pill">SAMPLE · ${esc(b.status)}</span></h4>
+      <dl>
+        <dt>Phone</dt><dd>${esc(b.phone)}</dd>
+        <dt>Branch</dt><dd>${esc(b.branch)}</dd>
+        <dt>Service</dt><dd>${esc(b.service)}</dd>
+        <dt>Date / time</dt><dd>${esc(b.date)}, ${esc(b.time)}</dd>
+      </dl>
+    </div>`).join('');
+}
+function openOwner() { renderOwner(); $('#ownerDlg').classList.add('open'); $('#closeOwner').focus(); }
+function closeOwner() { $('#ownerDlg').classList.remove('open'); }
+
+/* ===================== Open status (per branch, IST) ===================== */
+function updateOpenStatus() {
+  const b = branch();
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const h = Number(parts.find(p => p.type === 'hour').value) % 24;
+  const m = Number(parts.find(p => p.type === 'minute').value);
+  const mins = h * 60 + m;
+  const open = mins >= b.openMins && mins < b.closeMins;
+  const st = $('#openStatus');
+  st.textContent = open ? 'Open now' : 'Closed now';
+  st.className = 'status' + (open ? '' : ' closed');
+}
+
+/* ===================== Events ===================== */
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) { state.filter = chip.dataset.filter; renderFilters(); renderServices(); return; }
+
+  const bt = e.target.closest('[data-branch-toggle]');
+  if (bt) { setBranch(bt.dataset.branchToggle); return; }
+
+  const book = e.target.closest('[data-book]');
+  if (book) { selectService(book.dataset.book, book.dataset.note || ''); return; }
+
+  const enq = e.target.closest('[data-enquire]');
+  if (enq) {
+    window.open(waLink(buildMsg('price', { service: enq.dataset.enquire })), '_blank', 'noopener');
+    toast('Opening WhatsApp for today’s price');
+    return;
+  }
+  const enqB = e.target.closest('[data-enq-bridal]');
+  if (enqB) {
+    window.open(waLink(buildMsg('bridal', { service: enqB.dataset.enqBridal })), '_blank', 'noopener');
+    toast('Opening WhatsApp for bridal enquiry');
+    return;
+  }
+
+  const offer = e.target.closest('[data-offer]');
+  if (offer) {
+    const o = OFFERS[Number(offer.dataset.offer)];
+    selectService(o.service, 'Offer: ' + o.title);
+    return;
+  }
+
+  const qa = e.target.closest('.qa > button');
+  if (qa) {
+    const open = qa.parentElement.classList.toggle('open');
+    qa.setAttribute('aria-expanded', String(open));
+    return;
+  }
+
+  const ss = e.target.closest('[data-status-set]');
+  if (ss) {
+    const list = readBookings().map(b => b.id === ss.dataset.id ? Object.assign({}, b, { status: ss.dataset.statusSet }) : b);
+    writeBookings(list);
+    renderOwner();
+    toast('Status updated: ' + ss.dataset.statusSet);
+    return;
+  }
+
+  if (e.target.closest('#openOwner')) { openOwner(); return; }
+  if (e.target.closest('#closeOwner')) { closeOwner(); return; }
+  if (e.target.id === 'ownerDlg') { closeOwner(); return; }
+  if (e.target.closest('#clearBk')) {
+    writeBookings([]);
+    renderOwner();
+    toast('Demo bookings cleared');
+    return;
+  }
+  if (e.target.closest('#newBooking')) { resetBooking(); return; }
+  if (e.target.closest('#toTop')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOwner(); });
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    $('#topbar').classList.toggle('scrolled', window.scrollY > 8);
+    $('#toTop').classList.toggle('show', window.scrollY > 700);
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ===================== Init ===================== */
+function init() {
+  fillSelects();
+  renderFilters();
+  renderOffers();
+  renderGallery();
+  setBranch('b1', true);
+  setInterval(updateOpenStatus, 60000);
+}
+init();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
