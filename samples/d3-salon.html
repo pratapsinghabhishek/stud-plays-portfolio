@@ -339,6 +339,59 @@ h1 em,h2 em,.hero h1 em{font-style:italic;font-weight:400;color:var(--rose-d)}
   .page.on > *{animation:none}
 }
 </style>
+<style id="secretCss">
+.brand{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
+.brand:focus-visible{outline:2px solid var(--rose-d);outline-offset:4px}
+.brand .logo{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.brand:active .logo{transform:scale(.92)}
+.secret{position:fixed;left:50%;top:14px;width:150px;height:150px;margin-left:-75px;z-index:70;pointer-events:none;
+  --fx:0px;--fy:0px;--fs:.36;
+  transform:translate(var(--fx),var(--fy)) scale(var(--fs));opacity:0;
+  transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .35s ease;
+  filter:drop-shadow(0 16px 26px rgba(59,42,34,.38))}
+.secret.on{transform:none;opacity:1;transition:transform .85s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.secret svg{width:100%;height:100%;display:block}
+.secret .shine{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.secret .shine span{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,250,235,.7),transparent);transform:translateX(-130%) skewX(-12deg)}
+.secret.on .shine span{animation:secretShine 1.7s ease-in-out .55s 2}
+@keyframes secretShine{0%{transform:translateX(-130%) skewX(-12deg)}100%{transform:translateX(260%) skewX(-12deg)}}
+@media(prefers-reduced-motion:reduce){
+  .secret,.secret.on{transition:opacity .2s ease;transform:none}
+  .secret.on .shine span{animation:none;display:none}
+  .brand .logo{transition:none}
+}
+</style>
+<style id="smoothCss">
+/* Smoothness pass: transforms and opacity only, no blur on the hot path */
+.top{background:rgba(251,247,241,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabbar{background:#33241D;-webkit-backdrop-filter:none;backdrop-filter:none}
+.svc,.pkg,.bk,.faq details,.qk,.bsel button{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#FFFCF8;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 16px -14px rgba(93,62,44,.35)}
+@media(hover:hover){.svc:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 18px -14px rgba(93,62,44,.4)}}
+html.nav *{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Page slide + fade, GPU only */
+.page.on{animation:pgSlide .5s cubic-bezier(.2,.8,.2,1) both;will-change:transform,opacity}
+@keyframes pgSlide{from{opacity:0;transform:translate3d(calc(var(--dir,1) * 22px),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.page.on > *{animation:stgIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes stgIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+/* Sliding tab indicator */
+.tabbar .ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:12px;background:rgba(232,196,184,.16);box-shadow:inset 0 0 0 1px rgba(232,196,184,.22);transition:transform .5s cubic-bezier(.34,1.25,.64,1);will-change:transform;pointer-events:none}
+.tab[aria-current=page]{background:transparent}
+
+/* Press: scale down on touch, spring back */
+.btn,.chip,.qk,.bsel button,.sw,.tab,.svc{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+button:active,a.btn:active,.btn:active,.chip:active,.qk:active,.bsel button:active,.sw:active,.tab:active,.svc:active{transform:scale(.95);transition-duration:.09s}
+.ripple{will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){
+  .page.on,.page.on > *{animation:none}
+  .tabbar .ind{transition:none}
+}
+/* Clip the slide inside the app shell so the page never widens the layout (keeps the tab bar still) */
+#app{overflow-x:clip}
+html,body{max-width:100%}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -391,11 +444,14 @@ h1 em,h2 em,.hero h1 em{font-style:italic;font-weight:400;color:var(--rose-d)}
 
 <!-- ============ TOP BAR ============ -->
 <header class="top">
-  <a href="#home" class="brand" aria-label="D3 Studio home">
+  <a href="#home" class="brand" id="brandBtn" role="button" aria-expanded="false" aria-label="D3 Studio logo">
     <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="D3 Studio logo"><use href="#d3logo"/></svg>
   </a>
   <a class="btn btn-ghost btn-xs" data-tel>Call</a>
 </header>
+
+<!-- secret logo overlay (pointer-events none: never blocks the page) -->
+<div class="secret" id="secretLogo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#d3logo"/></svg><span class="shine"><span></span></span></div>
 
 <!-- ============ HOME ============ -->
 <main>
@@ -586,7 +642,7 @@ h1 em,h2 em,.hero h1 em{font-style:italic;font-weight:400;color:var(--rose-d)}
         <a class="btn btn-wa btn-sm" data-wa="info" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
-    <div class="links"><a data-ig target="_blank" rel="noopener">Instagram</a><a data-fb target="_blank" rel="noopener">Facebook</a></div>
+    <div class="links"><a data-ig target="_blank" rel="noopener">Instagram</a></div>
   </div>
 
   <p class="sec-t">Good to know</p>
@@ -606,6 +662,7 @@ h1 em,h2 em,.hero h1 em{font-style:italic;font-weight:400;color:var(--rose-d)}
 
 <!-- ============ TAB BAR ============ -->
 <nav class="tabbar" aria-label="Main">
+  <span class="ind" id="tabInd" aria-hidden="true"></span>
   <button class="tab" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>Home</button>
   <button class="tab" data-go="services" aria-label="Services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Services</button>
   <button class="tab" data-go="bridal" aria-label="Bridal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 4l3 4 3-4"/></svg>Bridal</button>
@@ -650,8 +707,8 @@ const BRANCHES = [
     address: 'Omaxe World Street, Sector 79, Faridabad',
     line: 'Branch 1 — Omaxe World Street, Sector 79, Faridabad',
     mapQuery: 'D3 Studio Salon, Omaxe World Street, Sector 79, Faridabad',
-    phone: '+910000000001',        // REPLACE: Branch 1 calling number
-    whatsapp: '910000000001',      // REPLACE: Branch 1 WhatsApp, digits only with 91
+    phone: '+919643272234',        // REPLACE: Branch 1 calling number
+    whatsapp: '919643272234',      // REPLACE: Branch 1 WhatsApp, digits only with 91
     facebook: 'https://www.facebook.com/',   // REPLACE: Branch 1 Facebook page
     openMins: 10 * 60, closeMins: 21 * 60 + 30,   // 10:00 AM to 9:30 PM
     hoursText: '10:00 AM to 9:30 PM, every day'
@@ -661,8 +718,8 @@ const BRANCHES = [
     address: 'Crown Plaza, Faridabad',
     line: 'Branch 2 — Crown Plaza, Faridabad',
     mapQuery: 'D3 Studio Salon, Crown Plaza, Faridabad',
-    phone: '+910000000002',        // REPLACE: Branch 2 calling number
-    whatsapp: '910000000002',      // REPLACE: Branch 2 WhatsApp, digits only with 91
+    phone: '+919643272234',        // REPLACE: Branch 2 calling number
+    whatsapp: '919643272234',      // REPLACE: Branch 2 WhatsApp, digits only with 91
     facebook: 'https://www.facebook.com/',   // REPLACE: Branch 2 Facebook page
     openMins: 10 * 60, closeMins: 21 * 60 + 30,
     hoursText: '10:00 AM to 9:30 PM, every day'
@@ -677,8 +734,8 @@ const OFFERS = [];
 
 // Sample bookings in the owner preview, clearly marked SAMPLE (not saved, not real).
 const SAMPLE_BOOKINGS = [
-  { name: 'Sample: Priya M.', phone: '98XXXXXX12', branch: 'Branch 1 · Omaxe World Street', service: "Women's Haircut", date: 'Sample date', time: 'Sample time', status: 'Confirmed' },
-  { name: 'Sample: Anjali K.', phone: '97XXXXXX40', branch: 'Branch 2 · Crown Plaza', service: 'HD Bridal Makeup', date: 'Sample date', time: 'Sample time', status: 'New' }
+  { name: 'Sample: Priya M.', phone: '+91 96432 72234', branch: 'Branch 1 · Omaxe World Street', service: "Women's Haircut", date: 'Sample date', time: 'Sample time', status: 'Confirmed' },
+  { name: 'Sample: Anjali K.', phone: '+91 96432 72234', branch: 'Branch 2 · Crown Plaza', service: 'HD Bridal Makeup', date: 'Sample date', time: 'Sample time', status: 'New' }
 ];
 
 /* Services (no prices in the data) */
@@ -775,9 +832,11 @@ function buildMsg(kind, opt = {}) {
 const PAGES = ['home', 'services', 'bridal', 'shade', 'book'];
 function show(page) {
   if (!PAGES.includes(page)) page = 'home';
+  const dir = PAGES.indexOf(page) >= PAGES.indexOf(state.page) ? 1 : -1;
   state.page = page;
   $$('.page').forEach(p => {
     const on = p.dataset.page === page;
+    p.style.setProperty('--dir', dir);
     p.hidden = !on;
     p.classList.toggle('on', on);
   });
@@ -787,6 +846,8 @@ function show(page) {
   });
   window.scrollTo(0, 0);
   if (page === 'shade') studioStart(); else studioStop();
+  moveInd(false);
+  markNav();
 }
 function go(page) {
   if (location.hash.slice(1) !== page) location.hash = page;
@@ -823,7 +884,6 @@ function wireLinks() {
   $$('[data-tel]').forEach(a => a.setAttribute('href', 'tel:' + b.phone));
   $$('[data-maps]').forEach(a => a.setAttribute('href', mapsLink(b)));
   $$('[data-ig]').forEach(a => a.setAttribute('href', INSTAGRAM));
-  $$('[data-fb]').forEach(a => a.setAttribute('href', b.facebook));
   $$('a[data-wa]').forEach(a => a.setAttribute('href', waLink(buildMsg(a.dataset.wa))));
 }
 function updateOpenStatus() {
@@ -917,6 +977,7 @@ function validate() {
 }
 
 fields.date.addEventListener('change', fillTimeSlots);
+fields.branch.addEventListener('change', () => setBranch(fields.branch.value));
 form.addEventListener('submit', e => {
   e.preventDefault();
   if (!validate()) { toast('Please check the highlighted fields'); return; }
@@ -1211,6 +1272,28 @@ function initAgency() {
 }
 
 /* ===================== Opening: scissors cut, fibres, cardboard physics ===================== */
+function markNav() {
+  const h = document.documentElement;
+  h.classList.add('nav');
+  clearTimeout(markNav.t);
+  markNav.t = setTimeout(() => h.classList.remove('nav'), 560);
+}
+function moveInd(first) {
+  const nav = $('.tabbar'), ind = $('#tabInd');
+  if (!nav || !ind) return;
+  const tabs = [...nav.querySelectorAll('.tab')];
+  const i = tabs.findIndex(t => t.getAttribute('aria-current') === 'page');
+  if (i < 0) return;
+  // Five equal grid columns: position from geometry, not from transient layout reads
+  const cs = getComputedStyle(nav);
+  const padL = parseFloat(cs.paddingLeft) || 0, gap = parseFloat(cs.columnGap) || 0;
+  const w = (nav.clientWidth - padL * 2 - gap * (tabs.length - 1)) / tabs.length;
+  if (first) ind.style.transition = 'none';
+  ind.style.width = w.toFixed(2) + 'px';
+  ind.style.transform = 'translate3d(' + (padL + i * (w + gap)).toFixed(2) + 'px,0,0)';
+  if (first) { void ind.offsetWidth; ind.style.transition = ''; }
+}
+
 function runIntro() {
   const intro = $('#intro');
   if (!intro) return;
@@ -1220,8 +1303,8 @@ function runIntro() {
   try { sessionStorage.setItem('d3-intro-seen', '1'); } catch (e) { /* storage blocked */ }
 
   const hL = $('#hL'), hR = $('#hR'), sc = $('#scis'), cut = $('#cutLine'), fibBox = $('#fibres');
-  const vw = innerWidth, vh = innerHeight;
-  const W = vw / 2, H = vh, FLOOR = vh * 1.08, G = 1500, CUT_MS = 1150;
+  const vw = innerWidth, vh = innerHeight, W = vw / 2, H = vh;
+  const CUT_MS = 900, G = 2300, MAX_ANG = 78;   // gravity in px/s^2, max swing in degrees
 
   // Torn, uneven inner edges, like real cut board
   const tornEdge = side => {
@@ -1240,25 +1323,25 @@ function runIntro() {
   hL.style.clipPath = tornEdge('l');
   hR.style.clipPath = tornEdge('r');
 
+  // Each half hinges on its top corner at the cut. It falls under gravity and swings outward.
   const halves = [
-    { el: hL, dir: -1, x: 0, y: 0, vx: -(14 + Math.random() * 10), vy: 0, a: 0, w: 0, ph: Math.random() * 6, rest: false },
-    { el: hR, dir: 1, x: 0, y: 0, vx: 14 + Math.random() * 10, vy: 0, a: 0, w: 0, ph: Math.random() * 6, rest: false }
+    { el: hL, dir: -1, x: 0, y: 0, vx: -(26 + Math.random() * 14), vy: 0, m: 0, w: 0, ph: Math.random() * 6, out: false },
+    { el: hR, dir: 1,  x: 0, y: 0, vx:  (26 + Math.random() * 14), vy: 0, m: 0, w: 0, ph: Math.random() * 6, out: false }
   ];
-  // Rigid-body step: gravity, slow outward swing about the hinge, slight wobble, floor bounce
   function step(h, dt, t) {
-    h.vy += G * dt; h.y += h.vy * dt; h.x += h.vx * dt; h.vx *= 0.995;
-    h.w += Math.sin(t * 0.004 + h.ph) * 22 * dt;
-    h.w += h.dir * 110 * dt;
-    h.a += h.w * dt;
-    const r = h.a * Math.PI / 180, s = Math.sin(r), c = Math.cos(r);
-    const low = h.y + Math.max(0, H * c, h.dir * W * s, h.dir * W * s + H * c);
-    if (low > FLOOR) {
-      h.y -= low - FLOOR;
-      h.vy = -h.vy * 0.3;
-      h.w *= 0.55;
-      h.vx *= 0.8;
-      if (Math.abs(h.vy) < 25 && Math.abs(h.w) < 10) h.rest = true;
-    }
+    h.vy += G * dt; h.y += h.vy * dt;
+    h.x += h.vx * dt; h.vx *= 0.99;
+    h.w += (150 + Math.sin(t * 0.006 + h.ph) * 22) * dt;   // outward swing with slight wobble
+    h.w *= 0.992;
+    h.m = Math.min(MAX_ANG, h.m + h.w * dt);
+    // clockwise for the left half, counter-clockwise for the right: both swing outward
+    h.a = -h.dir * h.m;
+    // Highest corner of the rotated half (the far top corner lifts as it swings)
+    const r = h.a * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r);
+    const corners = h.dir < 0 ? [[0, 0], [-W, 0], [0, H], [-W, H]] : [[0, 0], [W, 0], [0, H], [W, H]];
+    let minY = Infinity;
+    for (const [x, y] of corners) { const yy = x * sn + y * c; if (yy < minY) minY = yy; }
+    if (h.y + minY > vh + 4) h.out = true;   // whole half is below the bottom edge
   }
 
   // Paper fibres released along the cut
@@ -1275,13 +1358,12 @@ function runIntro() {
     f.x = x; f.y = y; f.vx = (Math.random() - 0.5) * 80; f.vy = 10 + Math.random() * 50; f.r = Math.random() * 360; f.life = 1;
   };
 
-  let t0 = 0, last = 0, released = false, finished = false, fadeStart = 0;
+  let t0 = 0, last = 0, released = false, finished = false, settleQueued = false;
   function finish() {
     if (finished) return;
     finished = true;
     document.documentElement.classList.remove('intro-on');
-    intro.classList.add('gone');
-    setTimeout(() => intro.remove(), 60);
+    intro.remove();
   }
   const onKey = e => { if (['Escape', 'Enter', ' '].includes(e.key)) finish(); };
   intro.addEventListener('click', finish);
@@ -1294,7 +1376,7 @@ function runIntro() {
     const t = now - t0, dt = Math.min(0.033, (now - last) / 1000);
     last = now;
 
-    // Scissors glide down the centre; the glowing cut follows the pivot
+    // Scissors glide down the centre; the glowing cut follows the blades
     const p = Math.min(1, t / CUT_MS);
     const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     const sy = -240 + e * (vh + 280);
@@ -1309,9 +1391,15 @@ function runIntro() {
 
     if (released) {
       for (const h of halves) {
-        if (h.rest) continue;
+        if (h.out) continue;
         step(h, dt, t);
         h.el.style.transform = `translate3d(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px,0) rotate(${h.a.toFixed(2)}deg)`;
+      }
+      // Remove only when both halves have fallen completely off the bottom of the screen
+      if (halves.every(h => h.out)) {
+        // paint the final, fully-below position first, then remove the intro on the next frame
+        if (!settleQueued) { settleQueued = true; requestAnimationFrame(() => finish()); }
+        return;
       }
     }
     for (const f of fibs) {
@@ -1320,22 +1408,40 @@ function runIntro() {
       f.el.style.transform = `translate3d(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px,0) rotate(${f.r.toFixed(0)}deg)`;
       f.el.style.opacity = Math.max(0, f.life).toFixed(2);
     }
-
-    const settled = released && halves.every(h => h.rest);
-    if (!fadeStart && (settled || t >= 3400)) fadeStart = now;
-    if (fadeStart) {
-      const f = (now - fadeStart) / 400;
-      if (f >= 1) { finish(); return; }
-      intro.style.opacity = String(1 - f);
-    }
+    if (t > 4200) { finish(); return; }   // safety net only
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 }
 
-/* ===================== Init ===================== */
+function initSecretLogo() {
+  const btn = $('#brandBtn'), big = $('#secretLogo');
+  if (!btn || !big) return;
+  let timer = 0;
+  // Start/finish position = the header logo's exact centre and size
+  const place = () => {
+    const r = btn.querySelector('svg').getBoundingClientRect();
+    big.style.setProperty('--fx', (r.left + r.width / 2 - innerWidth / 2).toFixed(1) + 'px');
+    big.style.setProperty('--fy', (r.top + r.height / 2 - 89).toFixed(1) + 'px');
+    big.style.setProperty('--fs', (r.width / 150).toFixed(3));
+  };
+  const setOpen = on => {
+    big.classList.toggle('on', on);
+    btn.setAttribute('aria-expanded', String(on));
+    big.setAttribute('aria-hidden', String(!on));
+  };
+  const hide = () => { clearTimeout(timer); place(); setOpen(false); };
+  const show = () => { place(); setOpen(true); clearTimeout(timer); timer = setTimeout(hide, 4800); };
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    if (big.classList.contains('on')) hide(); else show();
+  });
+  addEventListener('resize', () => { if (!big.classList.contains('on')) place(); });
+}
+
 function init() {
   initAgency();
+  initSecretLogo();
   fillSelects();
   renderFilters();
   renderServices();
@@ -1351,6 +1457,8 @@ function init() {
     if (fields.date.value && fields.date.value === istNow().date) fillTimeSlots();
   }, 30000);
   show(location.hash.slice(1) || 'home');
+  moveInd(true);
+  addEventListener('resize', () => moveInd(true));
   try { runIntro(); } catch (err) { const i = $('#intro'); if (i) i.remove(); }
   // Hard safety: the intro can never stay on screen
   setTimeout(() => { const i = $('#intro'); if (i) { document.documentElement.classList.remove('intro-on'); i.remove(); } }, 4800);
