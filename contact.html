@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start a Project — Skyvyra Website Studio, Delhi</title>
 <meta name="description" content="Tell Skyvyra about your business and get your first website design preview free. Professional business websites in Delhi from ₹2,999.">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236B3037'/%3E%3Cpath d='M18 72 L50 22 L82 72 L62 72 L50 52 L38 72 Z' fill='%23F3E8C8'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -62,6 +63,8 @@ footer a{color:var(--blue);font-weight:600}
 <select id="type">
 <option>Cafe / Restaurant</option><option>Gym / Fitness</option><option>Salon / Beauty</option><option>Library / Coaching</option><option>Shop / Store</option><option>Other</option>
 </select>
+<label for="phone">Mobile number (WhatsApp)</label>
+<input id="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" required>
 <label for="city">City / Area</label>
 <input id="city" type="text" placeholder="e.g. Laxmi Nagar, Delhi">
 <label for="plan">Plan you are interested in</label>
@@ -70,6 +73,8 @@ footer a{color:var(--blue);font-weight:600}
 </select>
 <label for="msg">Anything we should know? (optional)</label>
 <textarea id="msg" placeholder="e.g. I want menu, photos and WhatsApp ordering on my website"></textarea>
+<div id="ts" style="margin-top:20px"></div>
+<p id="leaderr" style="color:#b3261e;font-weight:600;margin-top:10px"></p>
 <button class="btn" type="submit">Send on WhatsApp →</button>
 </form>
 <p class="alt">Prefer Instagram? DM us at <a href="https://www.instagram.com/skyvyra_official" target="_blank" rel="noopener">@skyvyra_official</a></p>
@@ -86,15 +91,51 @@ footer a{color:var(--blue);font-weight:600}
 
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-var p=new URLSearchParams(location.search).get('plan');
+var q=new URLSearchParams(location.search);
+var p=q.get('plan');
 if(p){var s=document.getElementById('plan');for(var i=0;i<s.options.length;i++){if(s.options[i].text===p){s.selectedIndex=i;break}}}
-document.getElementById('lead').addEventListener('submit',function(e){
+// Referral code from a partner link (?ref=SKY-...) is remembered so the
+// enquiry locks to the right partner in the Skyvyra Team dashboard.
+var ref=q.get('ref')||localStorage.getItem('sky_ref')||'';
+if(q.get('ref'))localStorage.setItem('sky_ref',q.get('ref'));
+var TS_TOKEN='',TS_WIDGET=null;
+function mountTs(){
+  if(!window.turnstile){setTimeout(mountTs,150);return;}
+  TS_WIDGET=turnstile.render('#ts',{sitekey:'0x4AAAAAAHApkQR0o7wDnkrj',action:'lead',
+    callback:function(t){TS_TOKEN=t;},
+    'expired-callback':function(){TS_TOKEN='';},
+    'error-callback':function(){TS_TOKEN='';}});
+}
+mountTs();
+document.getElementById('lead').addEventListener('submit',async function(e){
 e.preventDefault();
+var err=document.getElementById('leaderr');err.textContent='';
+var phone=document.getElementById('phone').value.replace(/\D/g,'');
+if(phone.length===12&&phone.indexOf('91')===0)phone=phone.slice(2);
+if(phone.length===11&&phone.charAt(0)==='0')phone=phone.slice(1);
+if(!/^[6-9]\d{9}$/.test(phone)){err.textContent='Please enter a valid 10-digit mobile number.';return;}
+if(!TS_TOKEN){err.textContent='Please complete the security check above.';return;}
+var planText=document.getElementById('plan').value;
+var plan=planText.indexOf('Business')===0?'business':planText.indexOf('Catalogue')===0?'catalogue':'starter';
+// Record the enquiry in the dashboard (referral attribution). WhatsApp
+// still opens so the client can talk to us right away.
+try{
+  var r=await fetch('https://skyvyra-team.pages.dev/api/leads',{method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({business:document.getElementById('biz').value,
+      type:document.getElementById('type').value,
+      city:document.getElementById('city').value,phone:phone,plan:plan,
+      ref:ref,turnstile:TS_TOKEN})});
+  if(r.status===403){err.textContent='Security verification failed. Please try again.';
+    TS_TOKEN='';try{turnstile.reset(TS_WIDGET);}catch(_){}return;}
+}catch(_){/* network issue: WhatsApp path still works */}
 var lines=['Hello Skyvyra, maine aapki website dekhi hai. Ye message website ke form se aaya hai.','',
 'Business: '+document.getElementById('biz').value,
 'Type: '+document.getElementById('type').value,
+'Mobile: '+phone,
 'City/Area: '+(document.getElementById('city').value||'-'),
-'Plan: '+document.getElementById('plan').value];
+'Plan: '+planText];
+if(ref)lines.push('Ref: '+ref);
 var m=document.getElementById('msg').value.trim();
 if(m)lines.push('Note: '+m);
 window.open('https://wa.me/918882721136?text='+encodeURIComponent(lines.join('\n')),'_blank');
