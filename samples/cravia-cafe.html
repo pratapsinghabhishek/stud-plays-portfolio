@@ -545,6 +545,29 @@ body.ready .float-cta{transform:translateX(-50%)}
   </div>
 </section>
 
+
+<style>
+/* ===== v6 COMPACT MENU (ChatGPT design se seekha) ===== */
+.menu-wrap{padding:clamp(18px,3vw,34px)}
+.menu-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.menu-chips::-webkit-scrollbar{display:none}
+.menu-chips .badge{flex:none;white-space:nowrap;padding:6px 12px;font-size:.74rem;backdrop-filter:none}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin-bottom:10px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;padding:8px 16px;font-size:.86rem}
+.tab:hover{transform:none}
+.menu-grid{grid-template-columns:1fr;gap:0}
+@media(min-width:900px){.menu-grid{grid-template-columns:1fr 1fr;gap:0 56px}}
+.item{padding:13px 2px;gap:10px;align-items:flex-start}
+.item h4{flex-wrap:nowrap;font-size:1rem;gap:7px}
+.item .item-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item p{font-size:.83rem;margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .badge-best,.item .badge-pick{font-size:.58rem;padding:2px 8px;vertical-align:0}
+.item .leader{display:none}
+@media(min-width:900px){.item .leader{display:block}}
+.item .price,.item .atcafe{flex:none;padding-top:2px;margin-left:auto}
+.menu-note{margin-top:18px;font-size:.84rem}
+</style>
 <div class="embroider" aria-hidden="true"></div>
 <section id="menu">
   <div class="sec-head reveal">
@@ -677,7 +700,7 @@ Object.keys(MENU).forEach((cat,i)=>{
   tabsEl.appendChild(b);
 });
 function render(cat){
-  grid.innerHTML=MENU[cat].map(([n,d,p,b],i)=>`<div class="item" style="animation-delay:${i*75}ms"><div><h4><span class="veg"></span>${n}${b==='best'?' <span class="badge-best">★ Bestseller</span>':b==='pick'?' <span class="badge-pick">Chef’s Pick</span>':''}</h4><p>${d}</p></div><span class="leader"></span>${p?`<div class="price">${p}</div>`:'<div class="atcafe">at café</div>'}</div>`).join('');
+  grid.innerHTML=MENU[cat].map(([n,d,p,b],i)=>`<div class="item" style="animation-delay:${i*75}ms"><div><h4><span class="veg"></span><span class="item-name">${n}</span></h4><p><span>${d}</span>${b==='best'?'<span class="badge-best">★ Bestseller</span>':b==='pick'?'<span class="badge-pick">Chef’s Pick</span>':''}</p></div><span class="leader"></span>${p?`<div class="price">${p}</div>`:'<div class="atcafe">at café</div>'}</div>`).join('');
 }
 render(Object.keys(MENU)[0]);
 
