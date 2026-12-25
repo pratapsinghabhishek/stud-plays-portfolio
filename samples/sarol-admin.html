@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Panel · Sarol Opticals</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4f1e6;--bg2:#e9e2cf;--ink:#12312e;--mut:#5c7168;--acc:#0f766e;--acc2:#c8a86a;--gold:#c8a86a;--card:#fffdf6;--dark:#0b2422;--line:rgba(15,118,110,.25)}
+*{box-sizing:border-box;margin:0}body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:980px;margin:auto;padding:34px 20px 80px;position:relative}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:#fff;background:radial-gradient(circle at 30% 25%,var(--acc2),var(--acc) 55%,var(--dark));border:2px solid var(--gold)}
+.head h1{font-size:clamp(30px,5vw,44px)}.head p{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,38px);box-shadow:0 20px 46px rgba(90,50,30,.13);margin-top:26px}
+.card h2{font-size:27px;margin-bottom:6px}.hint{color:var(--mut);line-height:1.65;margin-bottom:14px}
+label{display:block;font-weight:600;margin:18px 0 8px}
+input,textarea,select{width:100%;padding:15px 17px;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:16.5px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;border:0;padding:15px 30px;border-radius:999px;font:600 16.5px Jost;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(90,50,30,.26);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--acc);box-shadow:none}
+.btn.danger{background:#fff;color:#b3261e;border:1.5px solid #e5b4b0;box-shadow:none}
+.item{border:1px dashed var(--line);border-radius:20px;padding:8px 20px 22px;margin-top:18px;background:#fff8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.note{background:var(--dark);color:#f3e2c7;border-radius:20px;padding:20px 24px;line-height:1.7;margin-top:22px}
+.note b{color:var(--gold)}
+.bar{position:sticky;bottom:16px;display:flex;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:30px;box-shadow:0 22px 44px rgba(90,50,30,.22);z-index:5}
+#saved{color:#128c4a;font-weight:600;align-self:center}
+.login{max-width:520px;margin:9vh auto;text-align:center}
+.login a{color:var(--acc)}.login .mark{margin:0 auto 20px;width:88px;height:88px;font-size:32px}
+@media(max-width:700px){.row{grid-template-columns:1fr}.bar .btn{flex:1;justify-content:center}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const DEF={"kind": "optical", "key": "saroldemo_v3", "brand": "Sarol Opticals", "short": "Sarol", "tag": "See the World with Clarity", "pass": "saroldemo123", "ig": "sarolopticals", "schema_type": "Optician", "offer": "WhatsApp your nearest branch for a complimentary eye-test consultation.", "slides": [{"img": "", "h": "See the World with Clarity", "s": "Branded frames, authentic lenses and expert eye care \u2014 five branches across Faridabad."}, {"img": "", "h": "Sunglasses for Every Style", "s": "Ray-Ban, Prada and the world's finest brands \u2014 try them on, see the difference."}, {"img": "", "h": "Frames That Fit Your Face", "s": "Lightweight, premium frames for every face and budget, with expert guidance."}, {"img": "", "h": "Advanced Eye Testing", "s": "The right power, the right lens \u2014 accurate eye testing with Essilor Experts."}], "gallery": [], "services": [{"n": "Advanced Eye Testing", "p": "Book", "d": "Computerised eye testing with an accurate power check."}, {"n": "Branded Frames", "p": "Enquire", "d": "Ray-Ban, Prada, Oakley and leading international brands."}, {"n": "Premium Lenses", "p": "Enquire", "d": "Essilor and branded lenses \u2014 blue-cut, progressive, photochromic."}, {"n": "Sunglasses", "p": "Enquire", "d": "UV-protected branded sunglasses for every style."}, {"n": "Contact Lenses", "p": "Enquire", "d": "Daily and monthly lenses with expert fitting guidance."}, {"n": "Kids Eyewear", "p": "Enquire", "d": "Light, sturdy and safe frames made for children."}], "branches": [{"n": "Sector 21", "a": "Main Huda Market, Sector 21C, Faridabad", "wa": "919643272234"}, {"n": "Omaxe World Street", "a": "SCO-57, Omaxe World Street, Faridabad", "wa": "919643272234"}, {"n": "Crown Plaza Mall", "a": "First Floor, Crown Plaza Mall, Sector 15A, Faridabad", "wa": "919643272234"}, {"n": "Sector 15", "a": "SCO 83, Sector 15, Faridabad", "wa": "919643272234"}, {"n": "Sector 10 YMCA Road", "a": "YMCA Road, Sector 10, Faridabad", "wa": "919643272234"}], "iglinks": ["https://www.instagram.com/reel/DcVPR0JRpwu/", "https://www.instagram.com/p/DF5BnSoCKly/", "https://www.instagram.com/p/DFuLRi0utyG/"], "pages": ["Home", "Collection", "Brands", "Branches", "Enquire"], "seo": [{"t": "Sarol Opticals Faridabad | Branded Frames & Eye Testing", "d": "Sarol Opticals \u2014 five branches in Faridabad for branded frames, sunglasses, premium lenses and advanced eye testing.", "k": "optical shop faridabad, branded frames, eye test, sarol opticals"}, {"t": "Frames & Sunglasses Collection | Sarol Opticals", "d": "Ray-Ban, Prada and Oakley frames and sunglasses \u2014 try them in store and enquire on WhatsApp at Sarol Opticals.", "k": "ray-ban faridabad, sunglasses, branded frames collection"}, {"t": "Our Brands | Sarol Opticals Faridabad", "d": "Ray-Ban, Prada, Essilor and Oakley \u2014 100% authentic branded eyewear at Sarol Opticals.", "k": "essilor experts faridabad, prada frames, authentic eyewear"}, {"t": "Our Five Branches in Faridabad | Sarol Opticals", "d": "Sector 21, Omaxe World Street, Crown Plaza, Sector 15 and Sector 10 \u2014 find your nearest Sarol Opticals branch.", "k": "sarol opticals branches, optician near me faridabad"}, {"t": "Book an Eye Test | Sarol Opticals", "d": "Book an eye test or enquire about a frame on WhatsApp \u2014 Sarol Opticals, Faridabad.", "k": "book eye test faridabad, optical enquiry whatsapp"}]};const SITE='sarol-opticals.html';
+let P={};try{P=JSON.parse(localStorage.getItem(DEF.key)||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cur(path,fb){let v=P;for(const k of path){if(v==null)return fb;v=v[k]}return v??fb}
+let services=JSON.parse(JSON.stringify(cur(['services'],DEF.services)));
+function login(){
+ $('app').innerHTML=`<div class="card login"><div class="mark">${esc(DEF.short)}</div>
+ <h1>Owner Panel</h1><p class="hint" style="margin-top:10px">${esc(DEF.brand)}<br>Enter your password to manage your website.</p>
+ <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+ <p id="err" style="color:#b3261e;margin-top:12px"></p>
+ <p style="margin-top:22px"><button class="btn" style="width:100%;justify-content:center" onclick="tryPw()">Open My Panel</button></p>
+ <p style="margin-top:18px"><a href="${SITE}">← Back to Website</a></p></div>`;
+ $('pw').focus();$('pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+}
+function tryPw(){if($('pw').value===DEF.pass)panel();else $('err').textContent='That password is not correct. Please try again.'}
+const fld=(id,label,val)=>`<label>${label}</label><input id="${id}" value="${esc(val)}">`;
+function svcRow(s,i){return `<div class="item"><b>Service ${i+1}</b>
+ ${fld('svN'+i,'Service name',s.n)}<div class="row"><div>${fld('svP'+i,'Price / label (e.g. ₹499, Enquire, Book)',s.p)}</div>
+ <div>${fld('svD'+i,'Short description',s.d)}</div></div>
+ <p style="margin-top:16px"><button class="btn danger" onclick="delSvc(${i})">Remove This Service</button></p></div>`}
+function panel(){
+ $('app').innerHTML=`
+ <div class="head"><div class="mark">${esc(DEF.short)}</div><div>
+ <h1>Owner Panel</h1><p>${esc(DEF.brand)} · Manage your website yourself — no need to call anyone for small changes.</p></div></div>
+ <div class="note"><b>Demo panel:</b> changes you save here appear on the demo website in this browser right away — open the website in another tab and switch to see them. In the final website you will have a secure login and every change will update for all visitors.</div>
+
+ <div class="card"><h2>1 · Front Banner Slides</h2>
+ <p class="hint">These are the large photos on the home page, with the words written over them. Paste a photo link or upload a photo from your phone.</p>
+ ${DEF.slides.map((s,i)=>`<div class="item"><b>Slide ${i+1}</b>
+  ${fld('slH'+i,'Headline on the photo',cur(['slides',i,'h'],s.h))}
+  ${fld('slS'+i,'Line below the headline',cur(['slides',i,'s'],s.s))}
+  ${fld('slImg'+i,'Photo link (leave empty to keep the current photo)','')}
+  <label>…or upload a photo</label><input type="file" accept="image/*" onchange="upImg(this,${i})">
+  <p class="hint" id="upMsg${i}" style="margin:8px 0 0"></p></div>`).join('')}</div>
+
+ <div class="card"><h2>2 · Offer Line</h2>
+ <p class="hint">The announcement strip at the very top of your website.</p>
+ ${fld('fOffer','Offer line',cur(['offer'],DEF.offer))}</div>
+
+ <div class="card"><h2>3 · Services & Prices</h2>
+ <p class="hint">Add a new service, change a price, or remove one — the website updates when you save.</p>
+ <div id="svcEdit">${services.map(svcRow).join('')}</div>
+ <p style="margin-top:20px"><button class="btn ghost" onclick="addSvc()">+ Add a Service</button></p></div>
+
+ <div class="card"><h2>4 · Branches & WhatsApp Numbers</h2>
+ <p class="hint">Bookings from each branch go to that branch's WhatsApp number. Use the full number with country code, digits only.</p>
+ ${DEF.branches.map((b,i)=>`<div class="item"><b>${esc(cur(['branches',i,'n'],b.n))}</b>
+  ${fld('brN'+i,'Branch name',cur(['branches',i,'n'],b.n))}
+  ${fld('brA'+i,'Address',cur(['branches',i,'a'],b.a))}
+  ${fld('brW'+i,'WhatsApp number (with 91)',cur(['branches',i,'wa'],b.wa))}</div>`).join('')}</div>
+
+ <div class="card"><h2>5 · Instagram</h2>
+ <p class="hint">Your username and the reels / posts shown on the website. Paste a reel or post link — it plays on your website itself.</p>
+ ${fld('fIg','Instagram username (without @)',cur(['ig'],DEF.ig))}
+ ${DEF.iglinks.map((u,i)=>fld('igL'+i,'Reel / post link '+(i+1),cur(['iglinks',i],u))).join('')}</div>
+
+ <div class="card"><h2>6 · Google & AI Search (SEO)</h2>
+ <p class="hint">The title, description and keywords Google and AI assistants read for each page. Keep them clear and honest — this is how customers find you.</p>
+ ${DEF.pages.map((p,i)=>`<div class="item"><b>${esc(p)} page</b>
+  ${fld('seoT'+i,'Page title',cur(['seo',i,'t'],DEF.seo[i].t))}
+  <label>Description</label><textarea id="seoD${i}" rows="2">${esc(cur(['seo',i,'d'],DEF.seo[i].d))}</textarea>
+  ${fld('seoK'+i,'Keywords (separated by commas)',cur(['seo',i,'k'],DEF.seo[i].k))}</div>`).join('')}</div>
+
+ <div class="bar"><button class="btn" onclick="save()">Save Changes</button>
+ <a class="btn ghost" href="${SITE}" target="_blank" rel="noopener">View Website ↗</a>
+ <button class="btn danger" onclick="resetAll()">Reset to Original</button>
+ <span id="saved"></span></div>`;
+}
+let uploads={};
+function upImg(input,i){const f=input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const w=Math.min(1280,img.width);c.width=w;c.height=Math.round(img.height*w/img.width);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  uploads[i]=c.toDataURL('image/webp',.78);$('upMsg'+i).textContent='Photo ready — tap Save Changes to publish it.'};
+ img.src=URL.createObjectURL(f)}
+function collectSvc(){services=services.map((s,i)=>({n:$('svN'+i).value,p:$('svP'+i).value,d:$('svD'+i).value}))}
+function addSvc(){collectSvc();services.push({n:'New Service',p:'Enquire',d:'Describe this service in one line.'});
+ $('svcEdit').innerHTML=services.map(svcRow).join('')}
+function delSvc(i){collectSvc();services.splice(i,1);$('svcEdit').innerHTML=services.map(svcRow).join('')}
+function save(){collectSvc();
+ const patch={offer:$('fOffer').value,ig:$('fIg').value.replace('@','').trim(),
+  slides:DEF.slides.map((s,i)=>({h:$('slH'+i).value,s:$('slS'+i).value,
+    img:uploads[i]||$('slImg'+i).value.trim()||cur(['slides',i,'img'],'')})),
+  services:services,
+  branches:DEF.branches.map((b,i)=>({n:$('brN'+i).value,a:$('brA'+i).value,wa:$('brW'+i).value.replace(/\D/g,'')})),
+  iglinks:DEF.iglinks.map((u,i)=>$('igL'+i).value.trim()).filter(Boolean),
+  seo:DEF.pages.map((p,i)=>({t:$('seoT'+i).value,d:$('seoD'+i).value,k:$('seoK'+i).value}))};
+ localStorage.setItem(DEF.key,JSON.stringify(patch));P=patch;
+ $('saved').textContent='Saved ✓ Switch to the website tab to see your changes.';
+ setTimeout(()=>$('saved').textContent='',6000)}
+function resetAll(){if(confirm('Remove all your changes and restore the original demo?')){
+ localStorage.removeItem(DEF.key);P={};services=JSON.parse(JSON.stringify(DEF.services));uploads={};panel()}}
+login();
+</script></body></html>

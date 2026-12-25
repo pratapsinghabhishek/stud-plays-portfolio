@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Panel · D3 Studio Salon</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf3e8;--bg2:#f3e7d3;--ink:#2b1a12;--mut:#7a5c4a;--acc:#b76e58;--acc2:#c99a7c;--gold:#c8a15a;--card:#fffaf2;--dark:#241610;--line:rgba(183,110,88,.28)}
+*{box-sizing:border-box;margin:0}body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:980px;margin:auto;padding:34px 20px 80px;position:relative}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:#fff;background:radial-gradient(circle at 30% 25%,var(--acc2),var(--acc) 55%,var(--dark));border:2px solid var(--gold)}
+.head h1{font-size:clamp(30px,5vw,44px)}.head p{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,38px);box-shadow:0 20px 46px rgba(90,50,30,.13);margin-top:26px}
+.card h2{font-size:27px;margin-bottom:6px}.hint{color:var(--mut);line-height:1.65;margin-bottom:14px}
+label{display:block;font-weight:600;margin:18px 0 8px}
+input,textarea,select{width:100%;padding:15px 17px;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:16.5px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;border:0;padding:15px 30px;border-radius:999px;font:600 16.5px Jost;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(90,50,30,.26);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--acc);box-shadow:none}
+.btn.danger{background:#fff;color:#b3261e;border:1.5px solid #e5b4b0;box-shadow:none}
+.item{border:1px dashed var(--line);border-radius:20px;padding:8px 20px 22px;margin-top:18px;background:#fff8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.note{background:var(--dark);color:#f3e2c7;border-radius:20px;padding:20px 24px;line-height:1.7;margin-top:22px}
+.note b{color:var(--gold)}
+.bar{position:sticky;bottom:16px;display:flex;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:30px;box-shadow:0 22px 44px rgba(90,50,30,.22);z-index:5}
+#saved{color:#128c4a;font-weight:600;align-self:center}
+.login{max-width:520px;margin:9vh auto;text-align:center}
+.login a{color:var(--acc)}.login .mark{margin:0 auto 20px;width:88px;height:88px;font-size:32px}
+@media(max-width:700px){.row{grid-template-columns:1fr}.bar .btn{flex:1;justify-content:center}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const DEF={"kind": "salon", "key": "d3demo_v3", "brand": "D3 Studio Salon", "short": "D3", "tag": "Hair \u00b7 Makeup \u00b7 Hair Treatment \u00b7 Beauty", "pass": "d3demo123", "ig": "d3unisexstudio_official", "schema_type": "HairSalon", "offer": "Festive Season \u2014 special benefits on Bridal & Hair packages. Book your date today.", "slides": [{"img": "", "h": "Your Signature Salon Destination", "s": "Two premium branches in Faridabad \u2014 hair, makeup, bridal and beauty, all under one roof."}, {"img": "", "h": "Hair That Turns Heads", "s": "Cut, colour, keratin and styling \u2014 expert hands, premium products."}, {"img": "", "h": "Bridal & Party Makeup", "s": "Flawless, long-lasting makeup for your most special day."}, {"img": "", "h": "Book Your Chair Today", "s": "Book on WhatsApp in one tap \u2014 choose your branch, choose your time."}], "gallery": [], "services": [{"n": "Hair Cut & Styling", "p": "Enquire", "d": "For women & men \u2014 cut, blow-dry and a polished styling finish."}, {"n": "Global Hair Colour", "p": "Enquire", "d": "Ammonia-free options with a personal shade consultation."}, {"n": "Balayage & Highlights", "p": "Enquire", "d": "Natural, sun-kissed dimension by expert colourists."}, {"n": "Keratin / Smoothening", "p": "Enquire", "d": "Frizz-free, silky, effortlessly manageable hair."}, {"n": "Bridal Makeup", "p": "Enquire", "d": "HD / airbrush bridal packages, trial available."}, {"n": "Party Makeup", "p": "Enquire", "d": "Engagement, reception and party looks."}, {"n": "Facial & Clean-Up", "p": "Enquire", "d": "Glow facials tailored to every skin type."}, {"n": "Nails & Beauty", "p": "Enquire", "d": "Manicure, pedicure, nail art and beauty essentials."}], "branches": [{"n": "Omaxe World Street", "a": "Sector 79, Omaxe World Street, Faridabad", "wa": "919643272234"}, {"n": "Crown Plaza", "a": "First Floor, Crown Plaza, Sector 79, Faridabad", "wa": "919643272234"}], "iglinks": ["https://www.instagram.com/reel/DhVIC5tucwg/", "https://www.instagram.com/reel/DhWrFGJOpUH/", "https://www.instagram.com/p/Dghi4Z9ka3L/"], "pages": ["Home", "Services", "Bridal", "Shade Studio", "Book"], "seo": [{"t": "D3 Studio Salon Faridabad | Hair, Bridal Makeup & Beauty", "d": "D3 Studio Salon \u2014 two premium branches in Faridabad for hair, colour, keratin, bridal makeup, nails and beauty. Book your appointment on WhatsApp.", "k": "salon in faridabad, bridal makeup faridabad, hair colour, keratin, d3 studio salon"}, {"t": "Services | D3 Studio Salon Faridabad", "d": "Hair cut, global colour, balayage, keratin, facials and nails \u2014 explore every service at D3 Studio Salon and enquire on WhatsApp.", "k": "salon services faridabad, haircut, balayage, keratin treatment"}, {"t": "Bridal Makeup Packages | D3 Studio Salon Faridabad", "d": "HD and airbrush bridal makeup, party makeup and pre-bridal packages at D3 Studio Salon, Faridabad.", "k": "bridal makeup faridabad, hd makeup, party makeup, pre bridal package"}, {"t": "Shade Studio \u2014 Hair Colour Shades | D3 Studio Salon", "d": "Find your shade \u2014 chocolate, caramel, copper, rose gold and ash blonde at the D3 Studio Salon Shade Studio.", "k": "hair colour shades, balayage shades, global colour faridabad"}, {"t": "Book an Appointment | D3 Studio Salon Faridabad", "d": "Book your appointment on WhatsApp at our Omaxe World Street or Crown Plaza branch \u2014 D3 Studio Salon.", "k": "book salon appointment faridabad, d3 salon booking"}]};const SITE='d3-salon.html';
+let P={};try{P=JSON.parse(localStorage.getItem(DEF.key)||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cur(path,fb){let v=P;for(const k of path){if(v==null)return fb;v=v[k]}return v??fb}
+let services=JSON.parse(JSON.stringify(cur(['services'],DEF.services)));
+function login(){
+ $('app').innerHTML=`<div class="card login"><div class="mark">${esc(DEF.short)}</div>
+ <h1>Owner Panel</h1><p class="hint" style="margin-top:10px">${esc(DEF.brand)}<br>Enter your password to manage your website.</p>
+ <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+ <p id="err" style="color:#b3261e;margin-top:12px"></p>
+ <p style="margin-top:22px"><button class="btn" style="width:100%;justify-content:center" onclick="tryPw()">Open My Panel</button></p>
+ <p style="margin-top:18px"><a href="${SITE}">← Back to Website</a></p></div>`;
+ $('pw').focus();$('pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+}
+function tryPw(){if($('pw').value===DEF.pass)panel();else $('err').textContent='That password is not correct. Please try again.'}
+const fld=(id,label,val)=>`<label>${label}</label><input id="${id}" value="${esc(val)}">`;
+function svcRow(s,i){return `<div class="item"><b>Service ${i+1}</b>
+ ${fld('svN'+i,'Service name',s.n)}<div class="row"><div>${fld('svP'+i,'Price / label (e.g. ₹499, Enquire, Book)',s.p)}</div>
+ <div>${fld('svD'+i,'Short description',s.d)}</div></div>
+ <p style="margin-top:16px"><button class="btn danger" onclick="delSvc(${i})">Remove This Service</button></p></div>`}
+function panel(){
+ $('app').innerHTML=`
+ <div class="head"><div class="mark">${esc(DEF.short)}</div><div>
+ <h1>Owner Panel</h1><p>${esc(DEF.brand)} · Manage your website yourself — no need to call anyone for small changes.</p></div></div>
+ <div class="note"><b>Demo panel:</b> changes you save here appear on the demo website in this browser right away — open the website in another tab and switch to see them. In the final website you will have a secure login and every change will update for all visitors.</div>
+
+ <div class="card"><h2>1 · Front Banner Slides</h2>
+ <p class="hint">These are the large photos on the home page, with the words written over them. Paste a photo link or upload a photo from your phone.</p>
+ ${DEF.slides.map((s,i)=>`<div class="item"><b>Slide ${i+1}</b>
+  ${fld('slH'+i,'Headline on the photo',cur(['slides',i,'h'],s.h))}
+  ${fld('slS'+i,'Line below the headline',cur(['slides',i,'s'],s.s))}
+  ${fld('slImg'+i,'Photo link (leave empty to keep the current photo)','')}
+  <label>…or upload a photo</label><input type="file" accept="image/*" onchange="upImg(this,${i})">
+  <p class="hint" id="upMsg${i}" style="margin:8px 0 0"></p></div>`).join('')}</div>
+
+ <div class="card"><h2>2 · Offer Line</h2>
+ <p class="hint">The announcement strip at the very top of your website.</p>
+ ${fld('fOffer','Offer line',cur(['offer'],DEF.offer))}</div>
+
+ <div class="card"><h2>3 · Services & Prices</h2>
+ <p class="hint">Add a new service, change a price, or remove one — the website updates when you save.</p>
+ <div id="svcEdit">${services.map(svcRow).join('')}</div>
+ <p style="margin-top:20px"><button class="btn ghost" onclick="addSvc()">+ Add a Service</button></p></div>
+
+ <div class="card"><h2>4 · Branches & WhatsApp Numbers</h2>
+ <p class="hint">Bookings from each branch go to that branch's WhatsApp number. Use the full number with country code, digits only.</p>
+ ${DEF.branches.map((b,i)=>`<div class="item"><b>${esc(cur(['branches',i,'n'],b.n))}</b>
+  ${fld('brN'+i,'Branch name',cur(['branches',i,'n'],b.n))}
+  ${fld('brA'+i,'Address',cur(['branches',i,'a'],b.a))}
+  ${fld('brW'+i,'WhatsApp number (with 91)',cur(['branches',i,'wa'],b.wa))}</div>`).join('')}</div>
+
+ <div class="card"><h2>5 · Instagram</h2>
+ <p class="hint">Your username and the reels / posts shown on the website. Paste a reel or post link — it plays on your website itself.</p>
+ ${fld('fIg','Instagram username (without @)',cur(['ig'],DEF.ig))}
+ ${DEF.iglinks.map((u,i)=>fld('igL'+i,'Reel / post link '+(i+1),cur(['iglinks',i],u))).join('')}</div>
+
+ <div class="card"><h2>6 · Google & AI Search (SEO)</h2>
+ <p class="hint">The title, description and keywords Google and AI assistants read for each page. Keep them clear and honest — this is how customers find you.</p>
+ ${DEF.pages.map((p,i)=>`<div class="item"><b>${esc(p)} page</b>
+  ${fld('seoT'+i,'Page title',cur(['seo',i,'t'],DEF.seo[i].t))}
+  <label>Description</label><textarea id="seoD${i}" rows="2">${esc(cur(['seo',i,'d'],DEF.seo[i].d))}</textarea>
+  ${fld('seoK'+i,'Keywords (separated by commas)',cur(['seo',i,'k'],DEF.seo[i].k))}</div>`).join('')}</div>
+
+ <div class="bar"><button class="btn" onclick="save()">Save Changes</button>
+ <a class="btn ghost" href="${SITE}" target="_blank" rel="noopener">View Website ↗</a>
+ <button class="btn danger" onclick="resetAll()">Reset to Original</button>
+ <span id="saved"></span></div>`;
+}
+let uploads={};
+function upImg(input,i){const f=input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const w=Math.min(1280,img.width);c.width=w;c.height=Math.round(img.height*w/img.width);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  uploads[i]=c.toDataURL('image/webp',.78);$('upMsg'+i).textContent='Photo ready — tap Save Changes to publish it.'};
+ img.src=URL.createObjectURL(f)}
+function collectSvc(){services=services.map((s,i)=>({n:$('svN'+i).value,p:$('svP'+i).value,d:$('svD'+i).value}))}
+function addSvc(){collectSvc();services.push({n:'New Service',p:'Enquire',d:'Describe this service in one line.'});
+ $('svcEdit').innerHTML=services.map(svcRow).join('')}
+function delSvc(i){collectSvc();services.splice(i,1);$('svcEdit').innerHTML=services.map(svcRow).join('')}
+function save(){collectSvc();
+ const patch={offer:$('fOffer').value,ig:$('fIg').value.replace('@','').trim(),
+  slides:DEF.slides.map((s,i)=>({h:$('slH'+i).value,s:$('slS'+i).value,
+    img:uploads[i]||$('slImg'+i).value.trim()||cur(['slides',i,'img'],'')})),
+  services:services,
+  branches:DEF.branches.map((b,i)=>({n:$('brN'+i).value,a:$('brA'+i).value,wa:$('brW'+i).value.replace(/\D/g,'')})),
+  iglinks:DEF.iglinks.map((u,i)=>$('igL'+i).value.trim()).filter(Boolean),
+  seo:DEF.pages.map((p,i)=>({t:$('seoT'+i).value,d:$('seoD'+i).value,k:$('seoK'+i).value}))};
+ localStorage.setItem(DEF.key,JSON.stringify(patch));P=patch;
+ $('saved').textContent='Saved ✓ Switch to the website tab to see your changes.';
+ setTimeout(()=>$('saved').textContent='',6000)}
+function resetAll(){if(confirm('Remove all your changes and restore the original demo?')){
+ localStorage.removeItem(DEF.key);P={};services=JSON.parse(JSON.stringify(DEF.services));uploads={};panel()}}
+login();
+</script></body></html>
