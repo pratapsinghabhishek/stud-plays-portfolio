@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cravia Café — Sip. Savor. Smile. | Raj Nagar Extension, Ghaziabad</title>
+<meta name="description" content="Cravia Café, Raj Nagar Extension Ghaziabad — premium coffee, grilled sandwiches, shakes, PS5 gaming zone, massage chair and free Wi-Fi. Pure veg. Sip. Savor. Smile.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Cravia Café","slogan":"Sip. Savor. Smile.","servesCuisine":["Cafe","Sandwiches","Burgers","Shakes","Coffee"],"priceRange":"₹","address":{"@type":"PostalAddress","streetAddress":"UGF-16, The Hub, Jyoti Super, Noor Nagar, Raj Nagar Extension","addressLocality":"Ghaziabad","addressRegion":"Uttar Pradesh","postalCode":"201017","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.7059657,"longitude":77.4350449},"sameAs":["https://www.instagram.com/craviacafe"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#120a08;--maroon:#3d0f14;--gold:#d9a441;--gold2:#f2cd7e;--cream:#f7ead2;--purple:#8b5cf6;--pink:#ec4899}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(180deg,rgba(18,10,8,.92),rgba(18,10,8,0));backdrop-filter:blur(2px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:900;letter-spacing:.14em;font-size:1.05rem}
+.logo .cup{width:38px;height:38px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.1rem;animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%,100%{box-shadow:0 0 0 rgba(217,164,65,0)}50%{box-shadow:0 0 22px rgba(217,164,65,.55)}}
+.navlinks{display:flex;gap:26px;font-weight:600;font-size:.92rem}
+.navlinks a{opacity:.85;transition:.25s}.navlinks a:hover{opacity:1;color:var(--gold2)}
+.visit-btn{background:var(--gold);color:#241203;padding:10px 20px;border-radius:999px;font-weight:800;transition:.25s}
+.visit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(217,164,65,.4)}
+@media(max-width:760px){.navlinks{display:none}}
+/* HERO */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:120px 5vw 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop') center/cover;transform:scale(1.08);animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1.18) translateY(-2%)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,10,8,.94) 30%,rgba(61,15,20,.55) 65%,rgba(18,10,8,.25)),linear-gradient(0deg,var(--ink),transparent 40%)}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.eyebrow{letter-spacing:.35em;font-size:.78rem;font-weight:700;color:var(--gold2);text-transform:uppercase}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.98;font-weight:900;margin:18px 0}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(46px) rotate(2deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .w2{animation-delay:.18s;color:var(--gold)}
+.hero h1 .w3{animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p{font-size:clamp(1.02rem,2.4vw,1.25rem);line-height:1.65;opacity:.92;max-width:560px}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:15px 30px;border-radius:999px;font-weight:800;transition:.25s;display:inline-block}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241203}
+.btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 34px rgba(217,164,65,.45)}
+.btn-ghost{border:1.5px solid rgba(247,234,210,.5)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-3px)}
+.hero-badges{display:flex;gap:10px;margin-top:38px;flex-wrap:wrap}
+.badge{border:1px solid rgba(217,164,65,.45);background:rgba(18,10,8,.55);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600;backdrop-filter:blur(6px)}
+.badge b{color:var(--gold2)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:.75rem;letter-spacing:.3em;opacity:.7;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+/* MARQUEE */
+.marquee{background:linear-gradient(90deg,var(--maroon),#5a1620,var(--maroon));border-block:1px solid rgba(217,164,65,.4);overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:scroll 26s linear infinite;font-family:'Fraunces',serif;font-weight:700;letter-spacing:.18em;font-size:.95rem}
+.marquee-track span{margin:0 26px}.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* SECTIONS */
+section{padding:96px 5vw;max-width:1280px;margin:0 auto}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.08;margin:12px 0}
+.sec-head p{opacity:.85;line-height:1.65}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* EXPERIENCE CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;cursor:pointer;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:-2}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,5,4,.92),transparent 62%);z-index:-1;transition:.4s}
+.card:hover img{transform:scale(1.12) rotate(1deg)}
+.card:hover::after{background:linear-gradient(0deg,rgba(61,15,20,.95),transparent 70%)}
+.card-in{padding:24px;transform:translateY(8px);transition:.4s}
+.card:hover .card-in{transform:none}
+.card h3{font-size:1.45rem;margin-bottom:6px}
+.card p{font-size:.92rem;opacity:.88;line-height:1.55}
+.card .tag{color:var(--gold2);font-size:.72rem;letter-spacing:.28em;font-weight:800;text-transform:uppercase}
+/* MENU */
+.menu-wrap{background:linear-gradient(160deg,#1d0f0c,#2a0d12);border:1px solid rgba(217,164,65,.25);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{padding:11px 22px;border-radius:999px;border:1.5px solid rgba(247,234,210,.3);background:transparent;color:var(--cream);font-family:'Outfit';font-weight:700;cursor:pointer;transition:.25s;font-size:.95rem}
+.tab:hover{border-color:var(--gold)}
+.tab.active{background:var(--gold);color:#241203;border-color:var(--gold);box-shadow:0 8px 22px rgba(217,164,65,.35)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 44px}
+.item{display:flex;justify-content:space-between;gap:16px;padding:16px 6px;border-bottom:1px dashed rgba(247,234,210,.18);animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.item h4{font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.veg{width:14px;height:14px;border:1.6px solid #22c55e;border-radius:3px;display:inline-grid;place-items:center;flex:none}
+.veg::after{content:'';width:6px;height:6px;background:#22c55e;border-radius:50%}
+.item p{font-size:.86rem;opacity:.75;margin-top:3px;line-height:1.5}
+.price{font-family:'Fraunces',serif;font-weight:900;color:var(--gold2);font-size:1.1rem;white-space:nowrap}
+.menu-note{margin-top:26px;font-size:.88rem;opacity:.75}
+/* GAMING */
+.gaming{position:relative;border-radius:28px;overflow:hidden;padding:clamp(30px,5vw,64px);background:radial-gradient(700px 380px at 85% 10%,rgba(139,92,246,.35),transparent),radial-gradient(600px 340px at 8% 95%,rgba(236,72,153,.28),transparent),linear-gradient(150deg,#160b24,#0d0716);border:1px solid rgba(139,92,246,.45)}
+.gaming h2{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05}
+.neon{color:#fff;text-shadow:0 0 12px var(--purple),0 0 34px var(--purple),0 0 70px rgba(236,72,153,.8);animation:flicker 4s linear infinite}
+@keyframes flicker{0%,93%,96%,100%{opacity:1}94%,95%{opacity:.55}}
+.game-chips{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+.chip{padding:12px 22px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.55);font-weight:700;transition:.25s}
+.chip:hover{transform:translateY(-4px) rotate(-1deg);background:rgba(139,92,246,.22);box-shadow:0 12px 28px rgba(139,92,246,.35)}
+.gaming p{max-width:620px;line-height:1.7;opacity:.92}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gallery figure{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gallery figure:hover img{transform:scale(1.1)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(0deg,rgba(10,5,4,.9),transparent);font-weight:700}
+/* REVIEWS + VISIT */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.panel{background:#1d100c;border:1px solid rgba(217,164,65,.25);border-radius:24px;padding:34px}
+.stars{color:var(--gold);font-size:1.5rem;letter-spacing:4px}
+.big-rating{font-family:'Fraunces',serif;font-size:4.4rem;font-weight:900;line-height:1}
+.panel p{line-height:1.7;opacity:.9;margin-top:12px}
+.visit-line{display:flex;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(247,234,210,.16);align-items:flex-start}
+.visit-line b{color:var(--gold2);min-width:92px}
+.map-frame{width:100%;height:280px;border:0;border-radius:18px;margin-top:20px;filter:sepia(.25) saturate(.85)}
+/* FOOTER / FLOAT */
+footer{padding:56px 5vw 110px;text-align:center;border-top:1px solid rgba(217,164,65,.25);background:#0d0605}
+footer .tagline{font-family:'Fraunces',serif;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:900}
+footer p{opacity:.7;margin-top:12px;font-size:.92rem;line-height:1.7}
+.float-cta{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:10px;background:rgba(18,10,8,.85);backdrop-filter:blur(10px);padding:9px;border-radius:999px;border:1px solid rgba(217,164,65,.4);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.float-cta a{padding:12px 24px;border-radius:999px;font-weight:800;font-size:.92rem;white-space:nowrap}
+.fc-gold{background:var(--gold);color:#241203}
+.fc-ghost{border:1px solid rgba(247,234,210,.35)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero h1 .word{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span class="cup">☕</span>CRAVIA CAFÉ</a>
+  <div class="navlinks"><a href="#experience">Experience</a><a href="#menu">Menu</a><a href="#gaming">Gaming</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></div>
+  <a class="visit-btn" href="#visit">Visit Us</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="eyebrow">Raj Nagar Extension · Ghaziabad</div>
+    <h1><span class="word">Sip.</span> <span class="word w2">Savor.</span> <span class="word w3">Smile.</span></h1>
+    <p>More than just a café. Premium coffee, crispy grilled sandwiches and thick shakes — with a PS5 gaming zone, a relax massage chair and free Wi-Fi under one warm roof.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#menu">Explore the Menu</a>
+      <a class="btn btn-ghost" href="#gaming">🎮 Enter Gaming Zone</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">⭐ <b>5.0 rated</b> by guests</span>
+      <span class="badge">🌿 <b>Pure Veg</b> kitchen</span>
+      <span class="badge">☕ Chai at <b>₹20</b></span>
+      <span class="badge">🍔 Burgers from <b>₹60</b></span>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL ↓</div>
+</header>
+
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
+
+<section id="experience">
+  <div class="sec-head reveal">
+    <div class="eyebrow">One Place · Every Mood</div>
+    <h2>Come for coffee.<br>Stay for everything.</h2>
+    <p>Cravia was created to bring people together — a place to start your day, catch up with a friend, challenge someone to a game, or simply pause.</p>
+  </div>
+  <div class="cards">
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80&auto=format&fit=crop" alt="Premium coffee"><div class="card-in"><div class="tag">Premium Coffee</div><h3>Slow mornings, done right</h3><p>Freshly brewed coffee and ₹20 chai that starts good days.</p></div></article>
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=900&q=80&auto=format&fit=crop" alt="Grilled sandwich"><div class="card-in"><div class="tag">Sandwich Destination</div><h3>Crispy, grilled, loaded</h3><p>One bite. Pure happiness. Our signature grilled sandwiches.</p></div></article>
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=900&q=80&auto=format&fit=crop" alt="PS5 gaming"><div class="card-in"><div class="tag">PS4 &amp; PS5 Zone</div><h3>Play. Eat. Chill.</h3><p>GTA V, Tekken 8 and more on the big screen with your gang.</p></div></article>
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80&auto=format&fit=crop" alt="Relax and unwind"><div class="card-in"><div class="tag">Massage Chair</div><h3>Relax &amp; unwind</h3><p>Sink in, switch off. Your little break from a busy day.</p></div></article>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sec-head reveal">
+    <div class="eyebrow">The Menu</div>
+    <h2>Craving something delicious?</h2>
+    <p>Pocket-friendly, pure veg, made fresh. Tap a category — your cravings, sorted.</p>
+  </div>
+  <div class="menu-wrap reveal">
+    <div class="tabs" id="tabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="menu-note">🌿 100% vegetarian kitchen · Prices shown where announced — full menu at the café. Birthday moments &amp; group hangouts welcome.</p>
+  </div>
+</section>
+
+<section id="gaming">
+  <div class="gaming reveal">
+    <div class="eyebrow" style="color:#c4b5fd">Gaming Zone</div>
+    <h2><span class="neon">GAME ON.</span></h2>
+    <p>Big screen, premium PS5 setup, comfortable seating — and your shake and sandwich right beside you. Challenge your friends, settle the score, stay for one more round.</p>
+    <div class="game-chips">
+      <span class="chip">🎮 PlayStation 5</span><span class="chip">🚗 GTA V</span><span class="chip">🥊 Tekken 8 Challenge</span><span class="chip">📺 Big Screen</span><span class="chip">📶 Free Wi-Fi</span>
+    </div>
+    <a class="btn btn-gold" href="#visit">Book Your Game Time →</a>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Good Food · Good Vibes · Always</div>
+    <h2>Moments at Cravia</h2>
+    <p>Birthdays, first dates, post-match celebrations — this is where Raj Nagar Extension hangs out.</p>
+  </div>
+  <div class="gallery">
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop" alt="Burger"><figcaption>Classic Veg Burger · ₹60</figcaption></figure>
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=80&auto=format&fit=crop" alt="Milkshake"><figcaption>Thick Shakes</figcaption></figure>
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80&auto=format&fit=crop" alt="Peri peri fries"><figcaption>Peri-Peri Fries</figcaption></figure>
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop" alt="Cafe ambience"><figcaption>Cozy Ambience</figcaption></figure>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Visit Us</div>
+    <h2>Your place to pause,<br>connect &amp; enjoy.</h2>
+  </div>
+  <div class="split">
+    <div class="panel reveal">
+      <div class="stars">★★★★★</div>
+      <div class="big-rating">5.0</div>
+      <p>Guests rate Cravia Café a perfect five — for the food, the vibe and the people. Come see why Raj Nagar Extension calls it their hangout spot.</p>
+      <p style="font-style:italic">“Some places are built to serve food. Cravia Cafe was created to bring people together.”<br><b style="color:var(--gold2)">— Ravi, Founder</b></p>
+      <div class="hero-cta"><a class="btn btn-gold" href="https://www.instagram.com/craviacafe" target="_blank" rel="noopener">📸 @craviacafe</a></div>
+    </div>
+    <div class="panel reveal">
+      <div class="visit-line"><b>📍 Find us</b><span>UGF-16, The Hub, Jyoti Super, Noor Nagar,<br>Raj Nagar Extension, Ghaziabad — 201017<br><small style="opacity:.7">Near HDFC Bank · Near Bikanerwala</small></span></div>
+      <div class="visit-line"><b>🕚 Hours</b><span>Open every day · till 11:00 PM</span></div>
+      <div class="visit-line"><b>🎉 Groups</b><span>Birthday moments &amp; celebrations welcome</span></div>
+      <iframe class="map-frame" loading="lazy" title="Cravia Café location map" src="https://www.google.com/maps?q=28.7059657,77.4350449&z=16&output=embed"></iframe>
+      <div class="hero-cta"><a class="btn btn-gold" href="https://www.google.com/maps/place/Cravia+Cafe/@28.7059657,77.4350449,17z" target="_blank" rel="noopener">Get Directions →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="tagline">Sip. Savor. Smile.</div>
+  <p>CRAVIA CAFÉ · The Hub, Raj Nagar Extension, Ghaziabad<br>Good Food · Good Vibes · Always</p>
+</footer>
+
+<div class="float-cta">
+  <a class="fc-gold" href="https://www.google.com/maps/place/Cravia+Cafe/@28.7059657,77.4350449,17z" target="_blank" rel="noopener">📍 Directions</a>
+  <a class="fc-ghost" href="#menu">View Menu</a>
+</div>
+
+<script>
+const items=['PREMIUM COFFEE','GRILLED SANDWICHES','PS5 GAMING','THICK SHAKES','MASSAGE CHAIR','FREE WI-FI','PURE VEG','CHAI ₹20'];
+const seq=items.map(t=>`<span>${t}</span><i>✦</i>`).join('');
+document.getElementById('mq').innerHTML=seq+seq;
+
+const MENU={
+ '☕ Coffee & Chai':[
+  ['Masala Chai','Small cup, big happiness.','₹20'],
+  ['Premium Coffee','Freshly brewed, café-style.',''],
+  ['Cold Coffee','Chilled, creamy, crowd favourite.','']],
+ '🥪 Sandwiches':[
+  ['Paneer Grilled Sandwich','Crispy, cheesy, loaded with flavour.',''],
+  ['Classic Grilled Sandwich','Golden-grilled, our signature bite.',''],
+  ['Cheesy Garlic Bread','Buttery, garlicky, extra cheesy.','']],
+ '🍔 Burgers & Snacks':[
+  ['Classic Veg Burger','100% vegetarian, full of flavour.','₹60'],
+  ['Paneer Burger','The one everyone photographs.',''],
+  ['Peri-Peri Fries','Crispy fries, fiery peri-peri dust.','']],
+ '🥤 Shakes':[
+  ['Chocolate Shake','Thick, chocolate-loaded indulgence.',''],
+  ['Caramel Shake','Sweet caramel swirl, café favourite.',''],
+  ['Seasonal Special Shake','Ask us what is blending today.','']]
+};
+const tabsEl=document.getElementById('tabs'),grid=document.getElementById('menuGrid');
+Object.keys(MENU).forEach((cat,i)=>{
+  const b=document.createElement('button');b.className='tab'+(i===0?' active':'');b.textContent=cat;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render(cat)};
+  tabsEl.appendChild(b);
+});
+function render(cat){
+  grid.innerHTML=MENU[cat].map(([n,d,p],i)=>`<div class="item" style="animation-delay:${i*70}ms"><div><h4><span class="veg"></span>${n}</h4><p>${d}</p></div>${p?`<div class="price">${p}</div>`:''}</div>`).join('');
+}
+render(Object.keys(MENU)[0]);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
