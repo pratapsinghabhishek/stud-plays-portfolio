@@ -12,7 +12,9 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,#doors,.card,.tab{touch-action:manipulation}
+#doors,#doors *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :root{
   --cream:#f7f1e3;--cream2:#efe5d0;--paper:#fdfaf2;
   --sage:#8a9a7b;--sage-deep:#55664a;--olive:#3d4a36;
@@ -411,6 +413,47 @@ body.ready .float-cta{transform:translateX(-50%)}
   </div>
 </div>
 
+<style>
+/* ===== v5 GATE FIX: khule hi khule, phone smooth ===== */
+#doors{animation:doorsFailsafe .5s ease 3.4s forwards}
+@keyframes doorsFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#doors.open{animation:none}
+.door{transition:transform 1.05s cubic-bezier(.72,0,.18,1)}
+#doors .light{transition:opacity .8s ease}
+.hero h1 .word,.hero .lede,.hero-cta,.hero-badges,.stage{animation:heroFailsafe .4s ease 4.2s forwards}
+@keyframes heroFailsafe{to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .ambient{display:none}
+  body::before{display:none}
+  #steamCanvas{display:none}
+  nav.scrolled,.badge,.float-cta,#doorMark .cupwrap{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .door .arch::after{animation:none;display:none}
+  .steam{filter:none}
+  #doorMark .cupwrap{box-shadow:none}
+  .door{box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+  .card,.gallery figure,.panel,.menu-wrap,.gaming{box-shadow:0 10px 24px rgba(74,52,40,.16)}
+}
+</style>
+<noscript><style>#doors{display:none}body.locked{overflow:auto}.hero h1 .word,.hero .lede,.hero-cta,.hero-badges,.stage,.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+(function(){
+  var doors=document.getElementById('doors'),opened=false;
+  function openGate(){
+    if(opened)return;opened=true;
+    doors.classList.add('open');
+    document.body.classList.remove('locked');
+    document.body.classList.add('ready');
+    setTimeout(function(){doors.classList.add('done');doors.style.display='none';},1150);
+  }
+  doors.addEventListener('pointerdown',openGate);
+  doors.addEventListener('touchstart',openGate,{passive:true});
+  doors.addEventListener('click',openGate);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){openGate();}
+  else{setTimeout(openGate,1800);}
+  setTimeout(function(){if(!opened)openGate();},3000);
+})();
+</script>
+
 <nav id="nav">
   <a class="logo" href="#top"><span class="cup">☕</span>CRAVIA CAFÉ</a>
   <div class="navlinks"><a href="#experience">Experience</a><a href="#menu">Menu</a><a href="#gaming">Gaming</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></div>
@@ -671,7 +714,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced){
 
 /* ---- Gentle steam / light motes canvas (lightweight) ---- */
 (function(){
-  if(reduced)return;
+  if(reduced||innerWidth<760||matchMedia('(pointer:coarse)').matches)return;
   const cv=document.getElementById('steamCanvas'),ctx=cv.getContext('2d');
   let W,H,parts=[],running=true;
   const DPR=Math.min(devicePixelRatio||1,1.5);
@@ -717,10 +760,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced){
       const sp=sparks[i];sp.x+=sp.vx;sp.y+=sp.vy;sp.life-=.022;
       if(sp.life<=0){sparks.splice(i,1);continue;}
       ctx.fillStyle=`rgba(${sp.c},${sp.life})`;
-      ctx.shadowColor='rgba(255,220,150,.95)';ctx.shadowBlur=8;
       ctx.beginPath();ctx.arc(sp.x,sp.y,sp.r*sp.life,0,6.29);ctx.fill();
     }
-    ctx.shadowBlur=0;
   })(0);
 })();
 
