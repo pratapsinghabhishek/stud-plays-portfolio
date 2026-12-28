@@ -1170,19 +1170,22 @@ body[data-page="home"].at-top .menu { padding-inline: calc(var(--curtain) + .85r
   function Cloth(canvas, opt) {
     this.cv = canvas; this.mode = opt.mode; this.ok = false; this.air = 1; this.t = 0; this.acc = 0;
     this.lead = opt.open ? 1 : 0; this.openAt = -1; this.live = false; if (opt.mode === 'drape') this.air = 0.5; this.slow = 0;
-    this.dpr = Math.min(root.devicePixelRatio || 1, 2);
+    this.onfail = opt.onfail || null; this.failed = false;
+    /* full-screen cloth: cap resolution so weak laptop GPUs stay smooth; look unchanged */
+    var area = root.innerWidth * root.innerHeight;
+    this.dpr = Math.min(root.devicePixelRatio || 1, area > 1400000 ? 1.25 : 1.5);
     this.dyeA = this.dyeB = DYES.emerald; this.wash = 1; this.part = 0; this.partMix = 0; this.partGoal = 0;
     this.spot = opt.open || opt.mode === 'drape' ? 0 : 1;
     this.onframe = opt.onframe || null;
     var gl;
     try {
-      gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+      gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
       if (!gl) return;
       this.gl = gl; this.build();
     } catch (e) { if (root.console) console.warn('Cloth unavailable:', e.message); return; }
     this.ok = true;
     var me = this;
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); me.ok = false; me.stop(); canvas.style.visibility = 'hidden'; });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); me.ok = false; me.stop(); canvas.style.visibility = 'hidden'; if (me.onfail && !me.failed) { me.failed = true; me.onfail(); } });
     this.tick = function (now) { me.frame(now); };
     this.resize();
   }
@@ -1281,8 +1284,9 @@ body[data-page="home"].at-top .menu { padding-inline: calc(var(--curtain) + .85r
     var raw = this.last ? (now - this.last) / 1000 : 1 / 60; this.last = now;
     /* if a device struggles, trade resolution for smoothness */
     if (raw > 0.023 && raw < 1) this.slow += raw > 0.08 ? 6 : 1; else if (this.slow > 0) this.slow -= 0.5;
-    var floor = raw > 0.045 ? 0.6 : 1;
-    if (this.slow > 24 && this.dpr > floor) { this.dpr = Math.max(floor, this.dpr * 0.75); this.slow = 0; this.resize(); }
+    var floor = 0.5;
+    if (this.slow > 10 && this.dpr > floor) { this.dpr = Math.max(floor, this.dpr * 0.65); this.slow = 0; this.resize(); }
+    else if (this.slow > 30 && this.onfail && !this.failed) { this.failed = true; this.ok = false; this.stop(); this.cv.style.visibility = 'hidden'; this.onfail(); return; }
 
     this.advance(Math.min(raw, 0.1), Math.min(raw, 0.6)); this.draw();     /* motion stays in real time even at a low frame rate */
   };
@@ -1377,7 +1381,12 @@ var SHOP = {
   $$('[data-map]').forEach(function (a) { outside(a, 'https://www.google.com/maps/search/?api=1&query=' + q); });
 
   /* ----------------------------------------------------------- curtain --- */
-  var hero = $('#hero'), curtain = new Cloth($('#curtain'), { mode: 'curtain', open: !html.classList.contains('intro') });
+  var hero = $('#hero');
+  function curtainFallback() {
+    html.classList.add('no-gl', 'cloth-ready');
+    if (html.classList.contains('intro')) { html.classList.add('opening'); setTimeout(function () { reveal(0.5); }, 600); setTimeout(function () { reveal(1); }, 1800); }
+  }
+  var curtain = new Cloth($('#curtain'), { mode: 'curtain', open: !html.classList.contains('intro'), onfail: curtainFallback });
   if (!curtain.ok) html.classList.add('no-gl');
   var opened = !html.classList.contains('intro'), timers = [];
   function later(f, ms) { timers.push(setTimeout(f, ms)); }
@@ -1386,7 +1395,7 @@ var SHOP = {
   function openCurtain() {
     if (opened) return; opened = true; clearTimers();
     html.classList.add('opening');
-    if (curtain.ok) { curtain.move(1, 4.2); later(function () { if (curtain.openAt >= 0) { curtain.lead = 1; curtain.openAt = -1; } reveal(1); }, 9000); }
+    if (curtain.ok) { curtain.move(1, 4.2); later(function () { if (curtain.openAt >= 0) { curtain.lead = 1; curtain.openAt = -1; } reveal(1); }, 6500); }
     else { later(function () { reveal(0.5); }, 1500); later(function () { reveal(1); }, 2700); }
   }
   /* the page follows the cloth: k is how far the curtain has travelled in time, 0 to 1 */
@@ -1398,6 +1407,8 @@ var SHOP = {
   curtain.onframe = reveal;
   function playIntro(wait) {
     opened = false;
+    if (calm) { html.classList.add('cloth-ready'); reveal(1); opened = true; return; }
+    later(function () { reveal(1); }, wait + 8000); /* content can never stay stuck behind the curtain */
     if (curtain.ok) { curtain.start(); requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('cloth-ready'); }); }); }
     else html.classList.add('cloth-ready');
     later(openCurtain, wait);
