@@ -226,11 +226,11 @@ footer{padding:34px 0 110px;text-align:left}
   padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .2s}
 .wa-float:hover{transform:translateY(-3px)}
 .wa-float:active{transform:scale(.95)}
-.pull-outline{position:absolute;inset:24px 8px;border:1.5px solid rgba(116,181,249,0);border-radius:20px;pointer-events:none;z-index:6}
+.pull-outline{position:absolute;inset:24px 8px;border:2px solid rgba(116,181,249,0);border-radius:20px;pointer-events:none;z-index:6}
 h2 .tch{opacity:0}
 h2.typed .tch{opacity:1}
-.follower{position:fixed;left:0;top:0;z-index:65;pointer-events:none;opacity:0;will-change:transform,opacity}
-.follower svg{display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+html.anim h2[data-type]{opacity:0}
+html.anim h2[data-type].typing,html.anim h2[data-type].typed{opacity:1}
 @media(max-width:760px){.sec{padding:64px 0 52px}.wbody p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
 </style>
@@ -335,7 +335,7 @@ h2.typed .tch{opacity:1}
 
   <section class="sec" id="process"><div class="pull-outline"></div><div class="wrap">
     <div class="sec-head"><p class="eyebrow bitem">How It Works</p>
-      <h2 class="bitem">Preview first. Pay after you love it.</h2></div>
+      <h2 data-type>Preview first. Pay after you love it.</h2></div>
     <div class="proc-wrap"><div class="proc-line" id="procLine"></div>
     <div class="grid proc">
       <div class="step bitem"><p class="no">STEP 1</p><h3>We research</h3><p>Your shop, your customers, your competitors — before a single pixel.</p></div>
@@ -347,7 +347,7 @@ h2.typed .tch{opacity:1}
 
   <section class="sec" id="pricing"><div class="pull-outline"></div><div class="wrap">
     <div class="sec-head"><p class="eyebrow bitem">Pricing</p>
-      <h2 class="bitem">Clear pricing. No hidden charges.</h2>
+      <h2 data-type>Clear pricing. No hidden charges.</h2>
       <p class="bitem">First preview bilkul FREE — paisa tab, jab pasand aaye.</p></div>
     <div class="grid price">
       <article class="pcard bitem"><h3>Basic Website</h3><p class="amt">₹4,999</p>
@@ -364,7 +364,7 @@ h2.typed .tch{opacity:1}
   </div></section>
 
   <section class="sec" id="faq"><div class="pull-outline"></div><div class="wrap">
-    <div class="sec-head"><p class="eyebrow bitem">FAQ</p><h2 class="bitem">Questions? Answers ready.</h2></div>
+    <div class="sec-head"><p class="eyebrow bitem">FAQ</p><h2 data-type>Questions? Answers ready.</h2></div>
     <details class="bitem"><summary>Is the first preview really free?<span class="plus">+</span></summary>
       <p>Yes. We build the first front-end preview free. You pay only when you like it — 50% advance to start the full build, the rest when your website is live.</p></details>
     <details class="bitem"><summary>Who owns the website and domain?<span class="plus">+</span></summary>
@@ -719,15 +719,17 @@ function pagePull(targetId,btn){
     if(pullCancel){cleanup();sec.scrollIntoView();return;}
     if(p<0.22){ /* cursor right jaye */
       var e=easeInOut(p/0.22);
-      setCursor(motion,lerp(btnR.cx,innerWidth-74,e),lerp(btnR.cy,gripY-60,e)-Math.sin(e*Math.PI)*50,clamp(e*5,0,1));
-      setCursor(dev,lerp(btnR.cx-30,innerWidth-74,e),lerp(btnR.cy+16,gripY+90,e)-Math.sin(e*Math.PI)*34,clamp(e*5,0,1));
+      setCursor(motion,lerp(btnR.cx,innerWidth-24,e),lerp(btnR.cy,gripY-74,e)-Math.sin(e*Math.PI)*50,clamp(e*5,0,1));
+      setCursor(dev,lerp(btnR.cx-30,innerWidth-24,e),lerp(btnR.cy+16,gripY+74,e)-Math.sin(e*Math.PI)*34,clamp(e*5,0,1));
+      if(p>0.19){outline.style.borderColor='rgba(116,181,249,.9)';}
     }else{ /* section kheench kar laaye */
       var e2=easeInOut((p-0.22)/0.78);
       scrollTo(0,lerp(startScroll,secTop,e2));
-      inner.style.transform='translateX('+((1-e2)*84)+'px)';
-      outline.style.borderColor='rgba(116,181,249,'+(Math.sin(e2*Math.PI)*0.85)+')';
-      setCursor(motion,innerWidth-74-(1-e2)*10,gripY-60,1);
-      setCursor(dev,innerWidth-74-(1-e2)*10,gripY+90,1);
+      inner.style.transform='translateX('+((1-e2)*104)+'px)';
+      outline.style.borderColor='rgba(116,181,249,'+(0.25+Math.sin(e2*Math.PI)*0.7)+')';
+      var holdX=lerp(innerWidth-24,innerWidth-128,e2);
+      setCursor(motion,holdX,gripY-74,1);
+      setCursor(dev,holdX,gripY+74,1);
       if(p>0.86){var f=1-(p-0.86)/0.14;setCursor(motion,motion.x+ (1-f)*90,motion.y-40*(1-f),f);
         setCursor(dev,dev.x+(1-f)*90,dev.y+40*(1-f),f);}
     }
@@ -855,24 +857,37 @@ function placeItems(tasks,items,cursorNames,start,per,fromFn){
   var rects=items.map(function(el){return window.__vw.rect(el);});
   items.forEach(function(el,i){
     var s=start+i*per,from=fromFn(i);
-    tasks.push({s:s,d:340,e:easeOut,fn:function(e){
+    var hasCur=cursorNames&&i<cursorNames.length*2;
+    var placeAt=hasCur?s+140:s;
+    tasks.push({s:placeAt,d:330,e:easeOut,fn:function(e){
       el.style.opacity=e;
       el.style.transform='translate('+from.x*(1-e)+'px,'+from.y*(1-e)+'px) rotate('+from.r*(1-e)+'deg) scale('+(from.sc+(1-from.sc)*e)+')';
       if(e>=1){el.style.transform='';el.classList.add('built');}
     }});
-    if(cursorNames&&i<cursorNames.length*2){
+    if(hasCur){
       var cur=window.__vw.makeCursor(cursorNames[i%cursorNames.length]);
-      var r=rects[i],grip={x:r.cx,y:r.y+16};
-      (function(cur,grip,from,s){
-        tasks.push({s:s,d:340,e:easeOut,fn:function(e){
-          window.__vw.setCursor(cur,grip.x+from.x*(1-e),grip.y+from.y*(1-e),clamp(e*6,0,1));}});
-      })(cur,grip,from,s);
+      var r=rects[i],grip={x:r.x+20,y:r.y+16};
+      (function(cur,grip,from,s,placeAt){
+        var entryFrom=null;
+        tasks.push({s:s,d:140,e:easeInOut,fn:function(e){
+          if(!entryFrom)entryFrom=(cur.op>0.05)?{x:cur.x,y:cur.y}
+            :{x:(grip.x<innerWidth/2?-60:innerWidth+60),y:grip.y-90};
+          var tx=grip.x+from.x,ty=grip.y+from.y;
+          var cx=(entryFrom.x+tx)/2,cy=Math.min(entryFrom.y,ty)-44,u=1-e;
+          window.__vw.setCursor(cur,u*u*entryFrom.x+2*u*e*cx+e*e*tx,
+            u*u*entryFrom.y+2*u*e*cy+e*e*ty,clamp(e*5,0,1));
+        }});
+        tasks.push({s:placeAt,d:330,e:easeOut,fn:function(e){
+          window.__vw.setCursor(cur,grip.x+from.x*(1-e),grip.y+from.y*(1-e),1);
+          if(e>=1)pulseAt(cur);
+        }});
+      })(cur,grip,from,s,placeAt);
     }
   });
   return rects;
 }
 function typeHeading(tasks,h2,start){
-  var text=h2.textContent;h2.setAttribute('aria-label',text);
+  var text=h2.textContent;h2.setAttribute('aria-label',text);h2.classList.add('typing');
   h2.innerHTML=text.split('').map(function(c){return '<span class="tch" aria-hidden="true">'+(c===' '?'&nbsp;':c)+'</span>';}).join('');
   var chars=[].slice.call(h2.querySelectorAll('.tch'));
   var pos=chars.map(function(s){var r=s.getBoundingClientRect();return{x:r.right,y:r.bottom-4};});
@@ -889,7 +904,7 @@ function typeHeading(tasks,h2,start){
   return start+dur;
 }
 var CONFIG={
-  work:{dur:820,build:function(sec,tasks){
+  work:{dur:960,build:function(sec,tasks){
     var items=[].slice.call(sec.querySelectorAll('.sec-head .bitem,.chips'));
     placeItems(tasks,items,['Creative'],60,90,function(){return{x:-46,y:20,r:-2,sc:.97};});
     var cards=[].slice.call(sec.querySelectorAll('.wcard')).slice(0,phone?2:3);
@@ -899,26 +914,23 @@ var CONFIG={
       el.style.opacity=e;if(e>=1){el.style.transform='';el.classList.add('built');}}});});
     var hint=sec.querySelector('.drag-hint');
     placeItems(tasks,[hint],null,560,0,function(){return{x:0,y:14,r:0,sc:1};});
-    cursorExit(tasks,'Creative',430,190,{x:-70,y:120});
-    cursorExit(tasks,'Design',640,190,{x:innerWidth+70,y:150});
-    cursorExit(tasks,'Motion',660,170,{x:innerWidth+70,y:300});
+    cursorExit(tasks,'Creative',560,190,{x:-70,y:120});
+    cursorExit(tasks,'Design',780,190,{x:innerWidth+70,y:150});
+    cursorExit(tasks,'Motion',800,170,{x:innerWidth+70,y:300});
   }},
-  services:{dur:780,build:function(sec,tasks){
-    var h2=sec.querySelector('h2[data-type]');
+  services:{dur:920,build:function(sec,tasks){
     var headItems=[].slice.call(sec.querySelectorAll('.sec-head .bitem'));
     placeItems(tasks,headItems,['Creative'],40,80,function(){return{x:-40,y:16,r:0,sc:.98};});
-    var end=typeHeading(tasks,h2,190);
     var cards=[].slice.call(sec.querySelectorAll('.scard'));
     placeItems(tasks,cards,['Dev','Design'],300,95,function(i){return{x:(i%2?70:-70),y:44,r:(i%2?3:-3),sc:.95};});
     cards.forEach(function(card,i){var icon=card.querySelector('.sicon');
       tasks.push({s:430+i*95,d:300,e:easeOut,fn:function(e){
         icon.style.transform='scale('+(0.3+0.7*e)+') rotate('+(-24*(1-e))+'deg)';icon.style.opacity=e;}});});
-    cursorExit(tasks,'Creative',380,180,{x:-70,y:110});
-    cursorExit(tasks,'Copy',end+30,180,{x:innerWidth+70,y:120});
-    cursorExit(tasks,'Dev',660,160,{x:-70,y:innerHeight-90});
-    cursorExit(tasks,'Design',680,150,{x:innerWidth+70,y:innerHeight-120});
+    cursorExit(tasks,'Creative',500,180,{x:-70,y:110});
+    cursorExit(tasks,'Dev',760,160,{x:-70,y:innerHeight-90});
+    cursorExit(tasks,'Design',780,150,{x:innerWidth+70,y:innerHeight-120});
   }},
-  process:{dur:760,build:function(sec,tasks){
+  process:{dur:900,build:function(sec,tasks){
     var headItems=[].slice.call(sec.querySelectorAll('.sec-head .bitem'));
     placeItems(tasks,headItems,['Creative'],40,80,function(){return{x:-40,y:16,r:0,sc:.98};});
     var steps=[].slice.call(sec.querySelectorAll('.step'));
@@ -930,11 +942,11 @@ var CONFIG={
       line.style.transform='scaleX('+e+')';
       window.__vw.setCursor(motion,lr.x+lr.w*e,lr.y-8,1);
       if(e>=1)pulseAt(motion);}});
-    cursorExit(tasks,'Creative',400,180,{x:-70,y:110});
-    cursorExit(tasks,'Dev',640,160,{x:-70,y:innerHeight-90});
-    cursorExit(tasks,'Motion',700,140,{x:innerWidth+70,y:lr.y-90});
+    cursorExit(tasks,'Creative',520,180,{x:-70,y:110});
+    cursorExit(tasks,'Dev',760,160,{x:-70,y:innerHeight-90});
+    cursorExit(tasks,'Motion',800,140,{x:innerWidth+70,y:lr.y-90});
   }},
-  pricing:{dur:800,build:function(sec,tasks){
+  pricing:{dur:940,build:function(sec,tasks){
     var headItems=[].slice.call(sec.querySelectorAll('.sec-head .bitem'));
     placeItems(tasks,headItems,['Growth'],40,80,function(){return{x:-40,y:16,r:0,sc:.98};});
     var cards=[].slice.call(sec.querySelectorAll('.pcard'));
@@ -946,10 +958,10 @@ var CONFIG={
       if(e>=1){var g=window.__vw.cursors.Growth;if(g)pulseAt(g);}}});
     var care=sec.querySelector('.care');
     placeItems(tasks,[care],null,600,0,function(){return{x:0,y:20,r:0,sc:.98};});
-    cursorExit(tasks,'Growth',700,150,{x:innerWidth+70,y:140});
-    cursorExit(tasks,'Pixel',680,160,{x:-70,y:innerHeight-100});
+    cursorExit(tasks,'Growth',820,150,{x:innerWidth+70,y:140});
+    cursorExit(tasks,'Pixel',800,160,{x:-70,y:innerHeight-100});
   }},
-  faq:{dur:680,build:function(sec,tasks){
+  faq:{dur:820,build:function(sec,tasks){
     var headItems=[].slice.call(sec.querySelectorAll('.sec-head .bitem'));
     placeItems(tasks,headItems,['Copy'],40,80,function(){return{x:-40,y:16,r:0,sc:.98};});
     var items=[].slice.call(sec.querySelectorAll('details'));
@@ -957,18 +969,18 @@ var CONFIG={
     items.forEach(function(d,i){var plus=d.querySelector('.plus');
       tasks.push({s:330+i*85,d:280,e:easeOut,fn:function(e){
         plus.style.transform='rotate('+(-90*(1-e))+'deg) scale('+(0.4+0.6*e)+')';plus.style.opacity=e;}});});
-    cursorExit(tasks,'Copy',580,150,{x:innerWidth+70,y:120});
-    cursorExit(tasks,'Dev',560,160,{x:-70,y:innerHeight-90});
+    cursorExit(tasks,'Copy',700,150,{x:innerWidth+70,y:120});
+    cursorExit(tasks,'Dev',680,160,{x:-70,y:innerHeight-90});
   }},
-  contact:{dur:700,build:function(sec,tasks){
+  contact:{dur:840,build:function(sec,tasks){
     var box=sec.querySelector('.contact-box');
     placeItems(tasks,[box],['Creative','Growth'],80,0,function(){return{x:0,y:56,r:-1.5,sc:.95};});
     var cta=document.getElementById('contactCta'),cr=window.__vw.rect(cta);
     cursorPath(tasks,'Growth',430,190,{x:cr.cx-130,cr:0,y:cr.y+120},{x:cr.cx+52,y:cr.y-10},40);
     tasks.push({s:620,d:60,e:easeOut,fn:function(e){if(e>=1){var g=window.__vw.cursors.Growth;if(g)pulseAt(g);
       cta.style.transform='scale(1.05)';setTimeout(function(){cta.style.transform='';},220);}}});
-    cursorExit(tasks,'Creative',500,190,{x:-70,y:120});
-    cursorExit(tasks,'Growth',640,150,{x:innerWidth+70,y:cr.y-120});
+    cursorExit(tasks,'Creative',620,190,{x:-70,y:120});
+    cursorExit(tasks,'Growth',760,150,{x:innerWidth+70,y:cr.y-120});
   }}
 };
 /* work heading typing alag se (config se pehle chalega) */
@@ -976,7 +988,8 @@ function buildSection(sec){
   var id=sec.id;if(builtSections[id])return;builtSections[id]=true;
   var cfg=CONFIG[id];if(!cfg)return;
   var tasks=[];
-  if(id==='work'){var h2=sec.querySelector('h2[data-type]');var end=typeHeading(tasks,h2,210);
+  var h2=sec.querySelector('h2[data-type]');
+  if(h2){var end=typeHeading(tasks,h2,200);
     cursorExit(tasks,'Copy',end+20,170,{x:innerWidth+70,y:110});}
   cfg.build(sec,tasks);
   runTimeline(sec,tasks,cfg.dur+60,function(){
@@ -1003,68 +1016,6 @@ if(anim&&window.__vw){
   var pl=document.getElementById('procLine');if(pl)pl.style.transform='scaleX(1)';
 }
 
-/* ---------- playful follower cursors ---------- */
-var F={active:false,count:0,mode:null};
-window.__vwFollower=F;
-if(!reduced){
-  var COLORS=['#FF6252','#F5B94F','#63DBBA','#74B5F9','#BADB71'];
-  var N=slow?3:5;
-  var layer=document.getElementById('cursorLayer');
-  var followers=COLORS.slice(0,N).map(function(col,i){
-    var el=document.createElement('div');el.className='follower';
-    el.innerHTML='<svg width="14" height="18" viewBox="0 0 19 24"><path d="M2 1 L17 13 L10.5 14.5 L13.5 22 L10 23.2 L7 15.5 L2.5 19 Z" fill="'+col+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    layer.appendChild(el);
-    return{el:el,x:innerWidth/2,y:innerHeight/2,vx:0,vy:0,op:0,phase:i*(Math.PI*2/N)};
-  });
-  F.count=N;
-  var target=null,mode=null,lastMove=0,raf=null,fadeAt=0;
-  function introDone(){return !window.__proto||window.__proto.finished;}
-  function loop(now){
-    raf=null;
-    if(document.hidden){followers.forEach(function(f){f.op=0;f.el.style.opacity=0;});F.active=false;return;}
-    var t=now/1000,anyOp=false;
-    followers.forEach(function(f,i){
-      var tx,ty;
-      if(target&&mode==='touch'){
-        var ang=f.phase+t*2.4;tx=target.x+Math.cos(ang)*56;ty=target.y+Math.sin(ang)*56;
-      }else if(target){
-        var ang2=f.phase+t*0.9;tx=target.x+Math.cos(ang2)*64;ty=target.y+Math.sin(ang2)*52+18;
-      }else{tx=f.x;ty=f.y;}
-      var k=mode==='touch'?0.16:0.075;
-      f.vx+=(tx-f.x)*k;f.vy+=(ty-f.y)*k;
-      if(target&&mode==='mouse'){
-        var dx=f.x-target.x,dy=f.y-target.y,d=Math.hypot(dx,dy);
-        if(d<72&&d>0.1){var push=(72-d)/72*2.6;f.vx+=dx/d*push;f.vy+=dy/d*push;}
-      }
-      f.vx*=0.82;f.vy*=0.82;f.x+=f.vx;f.y+=f.vy;
-      var want=(target&&now<fadeAt)?0.95:0;
-      f.op+=(want-f.op)*0.12;
-      if(f.op>0.02)anyOp=true;
-      f.el.style.opacity=f.op.toFixed(3);
-      f.el.style.transform='translate3d('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px,0) rotate('+(f.vx*1.6).toFixed(1)+'deg)';
-    });
-    F.active=anyOp;F.mode=mode;
-    if(anyOp||(target&&now<fadeAt))raf=requestAnimationFrame(loop);
-    else{F.active=false;target=null;mode=null;}
-  }
-  function wake(){if(raf===null)raf=requestAnimationFrame(loop);}
-  addEventListener('mousemove',function(e){
-    if(!introDone())return;
-    if(!target){followers.forEach(function(f,i){f.x=e.clientX+(i-2)*26;f.y=e.clientY+70;});}
-    target={x:e.clientX,y:e.clientY};mode='mouse';lastMove=performance.now();fadeAt=lastMove+2600;wake();
-  },{passive:true});
-  document.addEventListener('mouseleave',function(){fadeAt=performance.now();wake();});
-  function onTouch(e){
-    if(!introDone()||!e.touches.length)return;
-    var t=e.touches[0];
-    if(!target||mode!=='touch')followers.forEach(function(f,i){f.x=t.clientX+(i-2)*24;f.y=t.clientY+64;});
-    target={x:t.clientX,y:t.clientY};mode='touch';fadeAt=performance.now()+1400;wake();
-  }
-  addEventListener('touchstart',onTouch,{passive:true});
-  addEventListener('touchmove',onTouch,{passive:true});
-  addEventListener('touchend',function(){fadeAt=performance.now()+900;wake();},{passive:true});
-  document.addEventListener('visibilitychange',function(){if(document.hidden){fadeAt=0;target=null;}});
-}
 })();
 </script>
 </body>
