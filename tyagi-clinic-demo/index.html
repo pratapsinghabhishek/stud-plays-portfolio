@@ -168,6 +168,56 @@ body.drawerOpen{overflow:hidden}
 
 @media print{body>*{display:none}.modal{position:static;background:none;padding:0}
 .modal .sheet{box-shadow:none;max-height:none}.noPrint{display:none!important}}
+
+/* --- custom themed dropdowns (no native select) --- */
+.csel{position:relative}
+.cselBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:10px;
+ padding:10px 12px;font-weight:550;text-align:left;box-shadow:none;min-height:44px}
+.cselBtn:hover{border-color:#cdbfa3}
+.cselBtn:focus-visible{outline:2px solid #bcd9e4;border-color:var(--teal)}
+.cselBtn .cselMain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cselBtn .cselSub{color:var(--mut);font-weight:500;font-size:12.5px;white-space:nowrap}
+.cselBtn .chev{flex:none;width:9px;height:9px;border-right:2px solid var(--teal);
+ border-bottom:2px solid var(--teal);transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+.cselBtn[aria-expanded="true"] .chev{transform:rotate(225deg) translateY(-1px)}
+.csBack{position:fixed;inset:0;background:rgba(20,17,12,.45);z-index:80;opacity:0;transition:opacity .2s}
+.csBack.show{opacity:1}
+.csPop{position:fixed;z-index:81;background:var(--card);border:1px solid var(--line);
+ border-radius:14px;box-shadow:0 22px 50px rgba(20,17,12,.28);overflow:hidden;
+ display:flex;flex-direction:column;animation:csIn .16s ease}
+@keyframes csIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.csHead{padding:12px 14px 8px;border-bottom:1px solid #efe7d6}
+.csTitle{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.csSearch{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}
+.csSearch:focus{outline:2px solid #bcd9e4;border-color:var(--teal)}
+.csList{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px}
+.csGroup{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+ padding:10px 10px 4px}
+.csOpt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;
+ box-shadow:none;border-radius:10px;padding:11px 10px;font-weight:550;color:var(--txt)}
+.csOpt:hover,.csOpt.hl{background:#eaf2f6}
+.csOpt:active{transform:none}
+.csOpt .oMain{flex:1;min-width:0}
+.csOpt .oName{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csOpt .oSub{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.csOpt .oRight{flex:none;text-align:right}
+.csOpt .oCredit{display:block;font-size:12px;font-weight:700;color:var(--amber)}
+.csOpt .tick{flex:none;width:20px;height:20px;border-radius:99px;border:1.5px solid #d8cbb2;
+ display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+.csOpt.sel .tick{background:var(--teal);border-color:var(--teal)}
+.csOpt.sel{background:#eef5f8}
+.csEmpty{padding:18px 14px;color:var(--mut);text-align:center;font-size:14px}
+@media(max-width:900px){
+ .csPop{left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;
+  border-radius:20px 20px 0 0;border-bottom:0;max-height:76dvh;animation:csUp .22s ease;
+  padding-bottom:env(safe-area-inset-bottom)}
+ @keyframes csUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+ .csPop:before{content:"";width:42px;height:4px;border-radius:99px;background:#d8cbb2;
+  margin:9px auto 2px;flex:none}
+ .csOpt{padding:13px 10px}
+}
+@media(prefers-reduced-motion:reduce){.csPop{animation:none}}
 </style></head><body>
 <div class="mobileBar"><div><div class="mbName">Star Health Care &amp; Lab</div>
  <div class="mbSub">Billing &amp; Patient Ledger · Demo</div></div>
@@ -282,6 +332,91 @@ dues:["Dues","Outstanding balances, collected in one tap"],bills:["Bills","All b
 reports:["Reports","Daily summary by payment mode and service"],ratecard:["Rate Card","Rates managed by the doctor"],
 staff:["Staff & Roles","Who can do what"],log:["Activity Log","Every action recorded — nothing can be deleted"],
 settings:["Settings","Bill type, clinic details and privacy notice"]};
+
+/* ---- custom themed dropdowns ---- */
+const CS={};let csOpenId=null;
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function csel(id,options,value,opts={}){
+ CS[id]={options,value:value??(options[0]?options[0].value:""),onchange:opts.onchange||null,
+  search:!!opts.search,title:opts.title||"Select"};
+ const sel=options.find(o=>o.value===CS[id].value)||options[0]||{label:""};
+ return `<div class="csel"><button type="button" class="cselBtn" id="${id}Btn"
+  aria-haspopup="listbox" aria-expanded="false" aria-label="${escH(CS[id].title)}"
+  onclick="csToggle('${id}',this)" onkeydown="csBtnKey(event,'${id}',this)">
+  <span class="cselMain">${escH(sel.label)}</span>
+  ${sel.sub?`<span class="cselSub">${escH(sel.sub)}</span>`:""}
+  <span class="chev" aria-hidden="true"></span></button></div>`}
+function csGet(id){return CS[id]?CS[id].value:""}
+function csSet(id,value,fire=true){const c=CS[id];if(!c)return;c.value=value;
+ const btn=document.getElementById(id+"Btn");const sel=c.options.find(o=>o.value===value);
+ if(btn&&sel){btn.querySelector(".cselMain").textContent=sel.label;
+  const sub=btn.querySelector(".cselSub");
+  if(sel.sub){if(sub)sub.textContent=sel.sub;
+   else btn.querySelector(".chev").insertAdjacentHTML("beforebegin",
+    `<span class="cselSub">${escH(sel.sub)}</span>`)}
+  else if(sub)sub.remove()}
+ if(fire&&c.onchange)c.onchange(value)}
+function csClose(){document.querySelectorAll(".csPop,.csBack").forEach(e=>e.remove());
+ if(csOpenId){const b=document.getElementById(csOpenId+"Btn");
+  if(b)b.setAttribute("aria-expanded","false");csOpenId=null}}
+function csToggle(id,btn){csOpenId===id?csClose():csOpen(id,btn)}
+function csBtnKey(e,id,btn){if(["ArrowDown","ArrowUp"].includes(e.key)){
+ e.preventDefault();csOpen(id,btn)}}
+function csOpen(id,btn){csClose();const c=CS[id];if(!c)return;csOpenId=id;
+ btn.setAttribute("aria-expanded","true");
+ const back=document.createElement("div");back.className="csBack";
+ back.onclick=csClose;document.body.appendChild(back);
+ requestAnimationFrame(()=>back.classList.add("show"));
+ const pop=document.createElement("div");pop.className="csPop";pop.id="csPop";
+ pop.setAttribute("role","listbox");pop.setAttribute("aria-label",c.title);
+ pop.innerHTML=`<div class="csHead"><div class="csTitle">${escH(c.title)}</div>
+  ${c.search?`<input class="csSearch" id="csSearch" type="search" autocomplete="off"
+   placeholder="Search…" aria-label="Search ${escH(c.title)}">`:""}</div>
+  <div class="csList" id="csList"></div>`;
+ document.body.appendChild(pop);
+ const r=btn.getBoundingClientRect();
+ if(innerWidth>900){const w=Math.min(Math.max(r.width,300),420,innerWidth-24);
+  pop.style.width=w+"px";
+  pop.style.left=Math.min(Math.max(12,r.left),innerWidth-w-12)+"px";
+  const below=innerHeight-r.bottom-14,above=r.top-14;
+  if(below>=260||below>=above){pop.style.top=(r.bottom+6)+"px";
+   pop.style.maxHeight=Math.min(430,below)+"px"}
+  else{pop.style.bottom=(innerHeight-r.top+6)+"px";
+   pop.style.maxHeight=Math.min(430,above)+"px"}}
+ const render=q=>{q=(q||"").trim().toLowerCase();
+  const list=c.options.filter(o=>!q||(o.label+" "+(o.sub||"")+" "+(o.group||""))
+   .toLowerCase().includes(q));
+  let html="",lastGroup=null;
+  list.forEach(o=>{if(o.group&&o.group!==lastGroup){lastGroup=o.group;
+    html+=`<div class="csGroup">${escH(o.group)}</div>`}
+   const sel=o.value===c.value;
+   html+=`<button type="button" role="option" aria-selected="${sel}"
+    class="csOpt${sel?" sel":""}" data-val="${escH(o.value)}">
+    <span class="oMain"><span class="oName">${escH(o.label)}</span>
+    ${o.sub?`<span class="oSub">${escH(o.sub)}</span>`:""}</span>
+    ${o.credit?`<span class="oRight"><span class="oCredit">${escH(o.credit)}</span></span>`:""}
+    <span class="tick">${sel?"✓":""}</span></button>`});
+  document.getElementById("csList").innerHTML=html||`<div class="csEmpty">No match found.</div>`;
+  document.querySelectorAll("#csList .csOpt").forEach(el=>el.onclick=()=>{
+   csSet(id,el.dataset.val);csClose();
+   const b=document.getElementById(id+"Btn");if(b)b.focus()})};
+ render("");
+ const search=document.getElementById("csSearch");
+ if(search){search.oninput=()=>render(search.value);
+  if(matchMedia("(hover:hover)").matches)setTimeout(()=>search.focus(),30)}
+ pop.addEventListener("keydown",e=>{
+  const opts=[...pop.querySelectorAll(".csOpt")];if(!opts.length)return;
+  const cur=opts.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();
+   const nxt=e.key==="ArrowDown"?Math.min(opts.length-1,cur+1):Math.max(0,cur-1);
+   opts[nxt<0?0:nxt].focus()}
+  else if(e.key==="Escape"){e.preventDefault();csClose();btn.focus()}
+  else if(e.key==="Enter"&&document.activeElement.classList.contains("csOpt")){
+   e.preventDefault();document.activeElement.click()}});
+ if(!search){const selEl=pop.querySelector(".csOpt.sel")||pop.querySelector(".csOpt");
+  if(selEl)setTimeout(()=>selEl.focus(),30)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")csClose()});
+addEventListener("resize",csClose);
 function toggleDrawer(open){document.getElementById("side").classList.toggle("open",open);
  document.getElementById("drawerBack").classList.toggle("open",open);
  document.body.classList.toggle("drawerOpen",open);
@@ -348,13 +483,16 @@ function vBill(){draft={lines:[{rate:"cons1",qty:1}]};
  <div class="grid two"><div class="card"><h3 class="sec">1 · Patient</h3>
   <div class="form">
    <div class="full"><label>Existing patient</label>
-    <select id="bPat" onchange="billCalc()"><option value="">— Or add a new patient below —</option>
-    ${patients.map(p=>`<option value="${p.id}">${p.name} · ${p.id}${p.credit?" · credit "+Rs(p.credit):""}</option>`).join("")}</select></div>
+    ${csel("bPat",[{value:"",label:"— Or add a new patient below —"},
+    ...patients.map(p=>({value:p.id,label:p.name,sub:p.id,
+     credit:p.credit?"credit "+Rs(p.credit):""}))],"",
+    {search:true,title:"Existing patient",onchange:()=>billCalc()})}</div>
    <div><label>New patient — full name</label><input id="bName" placeholder="Full name"></div>
    <div><label>Mobile</label><input id="bMob" inputmode="tel" placeholder="10 digit"></div>
    <div><label>Age</label><input id="bAge" type="number" min="0" max="120" placeholder="—"></div>
-   <div><label>Visit type</label><select id="bVisit"><option>OPD</option><option>Procedure</option>
-    <option>Dressing / Follow-up</option><option>Package settlement</option></select></div>
+   <div><label>Visit type</label>${csel("bVisit",
+    ["OPD","Procedure","Dressing / Follow-up","Package settlement"].map(v=>({value:v,label:v})),
+    "OPD",{title:"Visit type"})}</div>
   </div>
   <p class="muted mt">Mobile numbers are not treated as unique — one number is often shared by a family.
   Aadhaar and medical history are never asked for billing.</p>
@@ -381,9 +519,9 @@ function vBill(){draft={lines:[{rate:"cons1",qty:1}]};
  </div></div></div>`;
  renderLines()}
 function renderLines(){document.getElementById("bLines").innerHTML=draft.lines.map((l,i)=>`
- <div class="lineRow"><div><label>Service</label><select onchange="draft.lines[${i}].rate=this.value;billCalc()">
-  ${[...new Set(rates.map(r=>r.cat))].map(c=>`<optgroup label="${c}">${
-   rates.filter(r=>r.cat===c).map(r=>`<option value="${r.id}" ${r.id===l.rate?"selected":""}>${r.name} — ${Rs(r.price)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ <div class="lineRow"><div><label>Service</label>${csel("svc"+i,
+  rates.map(r=>({value:r.id,label:r.name,sub:Rs(r.price),group:r.cat})),l.rate,
+  {search:true,title:"Service",onchange:v=>{draft.lines[i].rate=v;renderLines()}})}</div>
  <div><label>Qty</label><input type="number" min="1" value="${l.qty}" onchange="draft.lines[${i}].qty=Math.max(1,+this.value||1);billCalc()"></div>
  <div><label>Amount</label><input disabled value="${Rs(rates.find(r=>r.id===l.rate).price*l.qty)}"></div>
  <button class="btn2 btnS" onclick="draft.lines.splice(${i},1);if(!draft.lines.length)draft.lines=[{rate:'cons1',qty:1}];renderLines()">✕</button></div>`).join("");
@@ -394,7 +532,7 @@ function billMath(){const sub=draft.lines.reduce((s,l)=>s+rates.find(r=>r.id===l
  const total=sub-disc;
  const cash=Math.round((+document.getElementById("bCash").value||0)*100);
  const upi=Math.round((+document.getElementById("bUpi").value||0)*100);
- const pid=document.getElementById("bPat").value;
+ const pid=csGet("bPat");
  const credit=pid?pat(pid).credit:0;
  const adv=Math.min(credit,total,Math.round((+document.getElementById("bAdv").value||0)*100));
  const paid=Math.min(total,cash+upi+adv);
@@ -410,7 +548,7 @@ function billCalc(){if(!document.getElementById("bTot"))return;const m=billMath(
   <div class="r"><span>Advance adjust</span><span>${Rs(m.adv)}</span></div>
   <div class="r"><b>${m.due>0?"Balance due":m.excess>0?"Excess (becomes credit)":"Paid in full"}</b>
   <b style="color:${m.due>0?"var(--red)":"var(--ok)"}">${Rs(m.due||m.excess)}</b></div>`}
-function saveBill(){const m=billMath();let pid=document.getElementById("bPat").value;
+function saveBill(){const m=billMath();let pid=csGet("bPat");
  if(!pid){const name=document.getElementById("bName").value.trim();
   if(!name){toast("Select a patient or enter a new name");return}
   pid="PAT-"+(++patSeq);
@@ -467,10 +605,12 @@ function ledgerModal(pid){const p=pat(pid);const pb=bills.filter(b=>b.pat===pid)
 /* ---- Advances / Dues ---- */
 function vAdv(){document.getElementById("view").innerHTML=`
  <div class="grid two"><div class="card"><h3 class="sec">Record Advance</h3>
-  <div class="form"><div class="full"><label>Patient</label><select id="aPat">
-   ${patients.map(p=>`<option value="${p.id}">${p.name} · ${p.id}</option>`).join("")}</select></div>
+  <div class="form"><div class="full"><label>Patient</label>${csel("aPat",
+   patients.map(p=>({value:p.id,label:p.name,sub:p.id,
+    credit:p.credit?"credit "+Rs(p.credit):""})),patients[0].id,
+   {search:true,title:"Patient"})}</div>
   <div><label>Amount (₹)</label><input id="aAmt" type="number" min="0" placeholder="5000"></div>
-  <div><label>Mode</label><select id="aMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div>
+  <div><label>Mode</label>${csel("aMode",["Cash","UPI","Card"].map(v=>({value:v,label:v})),"Cash",{title:"Payment mode"})}</div></div>
   <button class="btn3 mt" ${canPay()?"":"disabled"} onclick="saveAdvance()">Generate Advance Receipt</button>
   ${canPay()?"":'<p class="muted mt">Reception cannot accept payments.</p>'}</div>
  <div class="card"><h3 class="sec">Advance register</h3>
@@ -480,7 +620,7 @@ function vAdv(){document.getElementById("view").innerHTML=`
    <td class="num"><b>${Rs(a.amt-a.used)}</b></td></tr>`).join("")}</table></div></div>`}
 function saveAdvance(){const amt=Math.round((+document.getElementById("aAmt").value||0)*100);
  if(amt<=0){toast("Enter an amount");return}
- const pid=document.getElementById("aPat").value,mode=document.getElementById("aMode").value;
+ const pid=csGet("aPat"),mode=csGet("aMode");
  const no="ADV-0"+(++advSeq);
  advances.unshift({no,pat:pid,amt,mode,date:today,used:0});pat(pid).credit+=amt;
  payments.push({bill:no,pat:pid,amt,mode,date:today});
@@ -502,13 +642,13 @@ function collectModal(no){const b=bills.find(x=>x.no===no);
  <p class="muted">${pat(b.pat).name} · balance <b>${Rs(dueOf(b))}</b></p>
  <div class="form mt"><div><label>Amount (₹)</label>
  <input id="cAmt" type="number" min="0" value="${dueOf(b)/100}"></div>
- <div><label>Mode</label><select id="cMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div>
+ <div><label>Mode</label>${csel("cMode",["Cash","UPI","Card"].map(v=>({value:v,label:v})),"Cash",{title:"Payment mode"})}</div></div>
  <div class="mt"><button class="btn3" onclick="doCollect('${no}')">Record Payment</button>
  <button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
 function doCollect(no){const b=bills.find(x=>x.no===no);
  const amt=Math.min(dueOf(b),Math.round((+document.getElementById("cAmt").value||0)*100));
  if(amt<=0){toast("Enter an amount");return}
- const mode=document.getElementById("cMode").value;
+ const mode=csGet("cMode");
  b.paid+=amt;b.status=dueOf(b)===0?"paid":"partial";
  payments.push({bill:no,pat:b.pat,amt,mode,date:today});
  addLog(no+" — "+Rs(amt)+" collected ("+mode+")");
@@ -622,9 +762,9 @@ function vSettings(){document.getElementById("view").innerHTML=`<div class="grid
   <div class="full"><label>Branches</label><input id="sBranch" value="${settings.branch}"></div>
   <div><label>Phone</label><input id="sPhone" value="${settings.phone}"></div>
   <div><label>Website</label><input id="sWebsite" value="${settings.website}"></div>
-  <div><label>Bill type</label><select id="sType">
-   ${["Receipt","Bill of Supply","Tax Invoice"].map(t=>
-    `<option ${settings.billType===t?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div><label>Bill type</label>${csel("sType",
+   ["Receipt","Bill of Supply","Tax Invoice"].map(t=>({value:t,label:t})),
+   settings.billType,{title:"Bill type"})}</div>
   <div><label>GSTIN (if applicable)</label><input id="sGst" value="${settings.gstin}" placeholder="Confirm with your CA"></div></div>
   <button class="btn mt" onclick="settings.clinic=document.getElementById('sClinic').value;
    settings.company=document.getElementById('sCompany').value;
@@ -635,7 +775,7 @@ function vSettings(){document.getElementById("view").innerHTML=`<div class="grid
    settings.branch=document.getElementById('sBranch').value;
    settings.phone=document.getElementById('sPhone').value;
    settings.website=document.getElementById('sWebsite').value;
-   settings.billType=document.getElementById('sType').value;
+   settings.billType=csGet('sType');
    settings.gstin=document.getElementById('sGst').value.trim();
    addLog('Settings updated');toast('Settings saved')">Save Settings</button>
   <div class="note warn mt">Healthcare services are generally GST-exempt — the final bill type will be confirmed
