@@ -224,6 +224,30 @@ width:auto;padding:0;border-radius:0;background:#fff}
  .csOpt{padding:13px 10px}
 }
 @media(prefers-reduced-motion:reduce){.csPop{animation:none}}
+
+/* --- button press polish: no blue tap flash, real press feel --- */
+*{-webkit-tap-highlight-color:transparent}
+button,a,.csOpt,.card{-webkit-touch-callout:none}
+button{transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s ease,background .15s ease,border-color .15s ease}
+button:not(:disabled):active{transform:translateY(2px) scale(.975);box-shadow:0 0 0 rgba(0,0,0,0)}
+button:disabled:active{transform:none}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.nav button:not(:disabled):active{transform:translateY(1px) scale(.985);background:#ffffff22;color:#fff}
+.nav button.on:not(:disabled):active{background:#0b5670}
+.seg button:not(:disabled):active{transform:scale(.96)}
+.seg button.on:not(:disabled):active{background:#0d1c26}
+.csOpt:not(:disabled):active{transform:scale(.985);background:#dcebf1}
+.cselBtn:not(:disabled):active{transform:translateY(1px) scale(.99);border-color:var(--teal);background:#f4fafc}
+.burger:not(:disabled):active,.drawerClose:not(:disabled):active{transform:scale(.92);background:#ffffff2a}
+.btn:not(:disabled):active,.btn3:not(:disabled):active{background:#0b5670}
+.btn2:not(:disabled):active{background:#f3ecdc;border-color:#cdbfa3}
+.heroStrip .btn:not(:disabled):active{background:#e7dcc4}
+@media(hover:hover){button:not(:disabled):hover{transform:translateY(-1px)}
+ .nav button:hover,.seg button:hover,.csOpt:hover{transform:none}
+ button:not(:disabled):active{transform:translateY(2px) scale(.975)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}
+ button:not(:disabled):active{transform:none}}
 </style></head><body>
 <div class="mobileBar"><div><div class="mbName">Star Health Care &amp; Lab</div>
  <div class="mbSub">Billing &amp; Patient Ledger · Demo</div></div>
