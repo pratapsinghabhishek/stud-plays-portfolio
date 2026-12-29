@@ -233,9 +233,74 @@ html.anim h2[data-type]{opacity:0}
 html.anim h2[data-type].typing,html.anim h2[data-type].typed{opacity:1}
 @media(max-width:760px){.sec{padding:64px 0 52px}.wbody p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+
+/* ===== background polish: Indian Noir light (29 Dec 2026) =====
+   Kaala background zinda karo: garam roshni ke naram dhaabe dheere sarakte hue,
+   halki grain, bareek dot-grid. Sirf transform/opacity animation, koi JS nahi.
+   Rang brand ke hi hain (sindoor laal, peach, kesariya) — purple/orb slop nahi. */
+body{background-image:none}
+.bg-aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--ink)}
+.bg-aurora i{position:absolute;border-radius:50%;display:block;will-change:transform}
+.bg-aurora .b1{width:72vmax;height:72vmax;left:-18vmax;top:-30vmax;
+  background:radial-gradient(circle,rgba(243,78,63,.26),rgba(243,78,63,.09) 42%,transparent 68%);
+  animation:drift1 27s ease-in-out infinite alternate}
+.bg-aurora .b2{width:60vmax;height:60vmax;right:-22vmax;top:8vmax;
+  background:radial-gradient(circle,rgba(255,171,137,.16),rgba(255,171,137,.06) 45%,transparent 70%);
+  animation:drift2 34s ease-in-out infinite alternate}
+.bg-aurora .b3{width:56vmax;height:56vmax;left:22vmax;bottom:-34vmax;
+  background:radial-gradient(circle,rgba(213,166,93,.17),rgba(213,166,93,.06) 45%,transparent 70%);
+  animation:drift3 41s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(9vmax,7vmax,0) scale(1.14)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-8vmax,10vmax,0) scale(.94)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-10vmax,-8vmax,0) scale(1.16)}}
+.bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(246,234,219,.055) 1px,transparent 1.5px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%)}
+.bg-grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+/* content roshni ke upar */
+.hero,.sec,.marquee,footer{position:relative;z-index:2}
+.sec{z-index:2}
+/* har section ka rang-mood: upar se halki garam roshni */
+.sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#work::before{background:radial-gradient(880px 460px at 88% -6%,rgba(255,171,137,.13),transparent 65%)}
+#services::before{background:radial-gradient(880px 460px at 6% -6%,rgba(243,78,63,.14),transparent 65%)}
+#process::before{background:radial-gradient(820px 440px at 50% -8%,rgba(213,166,93,.12),transparent 65%)}
+#pricing::before{background:radial-gradient(920px 500px at 50% -4%,rgba(213,166,93,.17),transparent 68%)}
+#faq::before{background:radial-gradient(820px 440px at 92% -6%,rgba(255,171,137,.10),transparent 65%)}
+#contact::before{background:radial-gradient(900px 520px at 50% 0%,rgba(243,78,63,.16),transparent 68%)}
+/* heading par kabhi-kabhi shiny sweep */
+h1 .accent{background:linear-gradient(100deg,var(--red) 38%,#FFC4A3 50%,var(--red) 62%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:shine 7s ease-in-out infinite}
+.sec-head h2{background:linear-gradient(100deg,var(--ivory) 40%,#FFD9BE 50%,var(--ivory) 60%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:115% 0}85%,100%{background-position:-15% 0}}
+/* card kinare garam glow hover/tap par */
+.wcard,.scard,.pcard{transition:border-color .3s,box-shadow .35s}
+.wcard:hover,.wcard:active,.scard:hover,.scard:active,.pcard:hover,.pcard:active{
+  border-color:rgba(255,171,137,.65);
+  box-shadow:0 0 0 1px rgba(255,171,137,.25),0 18px 44px rgba(243,78,63,.16)}
+.pcard.hot{box-shadow:0 0 0 1px rgba(243,78,63,.25),0 22px 54px rgba(243,78,63,.18)}
+/* phone: kam dhaabe, halka kaam */
+@media(max-width:760px){
+  .bg-aurora .b3{display:none}
+  .bg-aurora .b1{width:96vmax;height:96vmax}
+  .bg-aurora .b2{width:84vmax;height:84vmax}
+  .bg-grain{opacity:.04}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg-aurora i,h1 .accent,.sec-head h2{animation:none}
+}
 </style>
 </head>
 <body>
+<div class="bg-aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="bg-dots" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div>
 
 <header>
   <a class="brand" href="#" id="brand"><img src="data:image/webp;base64,UklGRjgIAABXRUJQVlA4ICwIAACwLQCdASrwAPAAPpVKoUylpCMiIjVZMLASiWVu4Wuw/cE6QR9LdXn69GO218wHmteizzkup49ADpe/KZ1V5R/xB8qXqOVgcN9LHz3r87B5YZlTv5dTJX0NQ8uZX/wSe2XlNnVK27/sLP2/0FRbLymztCz9v8uBeKpjG5tl5TQPSD8NIbG7EyRcap7KmegqLZF6w0vW6u2UyyyB0xSnotTrRvoLJojqLblwr6UbmoHkJ3j21oI2sUGxFtX6VWMzCpHqJUawBJH2D97Lhx7vkkNSgJf2sRTyvXP8DuxLEIJ3DsCeYLqjI2NXzLARJZ4WCTl9bupoaNLfQI5AuXTv+VZ3/Oegn9U17TxY8DQbBZvLNxksrNaf8jAMaQBbZmdZAQH/2yZ7wI+vFTVem+hZEO88Bj7UlNAAN/GY1+0ckFBhMI/LDXPG14pxetOJzHwkTgTX6XYQT0RY/gQS0lPZRo4dUklG5tl5TZ1SSUbm2XlNnVJJRubTgAD+/Xt/2UxPDUdUMER70Yc/t/DUdPjpIBWhAASkUN+XTXTHyjzme300g4wEeKxylSXejDkVyN7nLVmzDy3zDxsl7H9SXnn/UBDfaNVQPxdWQqfBbJ0FxDSKrnle2h0Zb5CTtFB+Pvrr6oIE9BwPAW+uURfOShn8QKWHHlQjoJCODHj1myXvi/nu2cOBP6Y2usKs+wEV8b7MMuPCf1v4ZXe2pdxC7CwtrAfdoCsdHYjpa4pZJqNiA/P/hxU1kA6n1OIB6UUqUgrv3gKfqVQstt2Hvjg3ddPfUL0d8H/zmPOnev4T5jQtgTz62yIvYvmKL3o5PnUppdcyIODdQg4tkKWaDG6OEqrfhdHZf5O2O3/O2tm5UJYWtUC6D67Op1wUDLSFStFGI+QuD21YDqRMGG1PemII40M4o730D4uP9XVeKnul6hFDkxogdCrDyKdyt6kjzNOnkTi6fewBR1CEgnfVsP6sEHc+exLfC7nxqSYWVzhLQamhrNCcgkyFz2lXmI41n/P+0LBG/+5ss/Z1Fn2egc8tupWsvDIdvSuUQAAfGebnnTKHzaPKr+jV98EUUWvzBunntKro8ckCBwToy+knM3ch4wjv2e/kXnoMuF4IVQ1r9vdgw+nb5ly6gnyPc5n70cYtnNQDrlm0A0t0IvpBOr/Yb4twnUmad/Qq3ehDeqR0vwYFzxJvrC3nzuuTcFdy56rp35zAunrKqcESiuciwAXd+1kI3RMoRPlR0Lr8CpLnVqm5r7STY6kAq+lh9YSZ1Wq/HU3gwzQgeK+M+CqNK+JRUxhsqjn9kzGXZ63+NcBt5FkuoUL0u1VaIZ04aklt/06dLvjaxrV82OPLU9YL+RH9rU4gXu1u8kcjV6LuncGtAo6sv3Yz2z+L3HUqK7aqshmRyW/nv4jPPBOGC2FGyXFScAVpPAMFIBeLM0HnUeCi+tunqKTUbCSOVNili88vrDMcF8FlSFR1MeiDIhWpni27muNhunG3ogtTI4pWCMRvQHeXfGa93h0CFSoEFFneoUYFQvQOFIem2lCVGho2ivvupWKk112QMjpNZ5Sl63eFI0bbZnshG2mnT/cEJN8S5+PH2m80+4jSpzZ7nS4r4N5npESAngEIC5xLP7q7kSEzabkVFSO/eAAXgQJ8k/Lw49J//Kmfl3e9gaxrs9EEOV13+WdiE6jIdF6701y3930Zp05O3S7Sv7s/5vXpR9Y6YmBtHIICMeWCuNQ8E6Nsr7IvKJHtV/PFIh4dAtVQV6WTj6+aqXXxWQ+PW2dKsszU6Mf8SGt/A4/X13S5k0yM3oybffLECzUAYP4Bh4uyTND+cFCL+TMS3KzA/43685346+hE//x0M/DegwoNRfFkvS3Hw//7P0Ds0XAnTds9ZhvixE4CLTVJuwvrDdJA9xBISR1ZjOO0Se4GxHLto2Mf+/Y38REfDU1hwpO9sJ4gneK/I2zk544R1tmnqL3U5W94AfZHjIv6Wz/t+4wA8J7apBeXwCKyW+j4E+pCPswCn73svqvm469pHKU9m2tqihAFzxCfTXYdFzldYA33x6v7eyoL2irb4x7H06gAb2M7g2P07/qCCsaHqsayA2mm+ZvpA4XtKOwFSK5n/4PytBy0hvVHllPxm3AGWKCl8ds9v2oSRl1LNojZa2GoCM6svrHiulv4ySpviT14xh8gUtP8ZG9mlnlldsR+aQoxa5hue/fODbrTQe+au+dJf9qShTU66XMJJ8Da6tMo7N2a4WostMzr4N9ztHhdgeJXf5QrJDoDwnxaUpfQlvzDXab2aHJ3QcdJXBQrOlin48V2DlJ7k3ZNrtq3AzZNT74zvF62X/Phxgfuc3gIIS5Dr/RzWzI9CwojIWQyPrKHjvqLIq+KXmpwHEuD6Q2s3gEuQzO0rhYQGcv8nmS+33XOiWek1WSMjfd+k/NOLKHHo0LOGa1DBCGvzddCjrTWudEHUH26SWlj6tSA7IK3VwxFzhgSODapRttUdGEwgYd6p+maFaajuqxTAv+bgZhvOVoVh/xc1XKVudi7zw0iA2ObMtLX5uZ/3UeYwxrd9Zqwm34IC/33Z0T7csq+BlXcEla3B9QKyvmiTSAnetYmbLa+UqXdg/T4bBmvgfqJGS/SzS3uij9Usr7JzqaEiKCZYx+gxbLtB+BkkjefEVhUrkmlet38tv7YMq6KtEuP41pzTRhrhLVZpD4W47HFPjepfF/jL0NaCew4XIdWGr0GDNuKkQrDBbhOMhU55sHgNK5Kd7F0sRJu090JmUqqLfdXIjBCwAAAAAAAAAAA" alt="Vigyapanwallah logo"><span><span class="v">V</span>igyapanwallah</span></a>
