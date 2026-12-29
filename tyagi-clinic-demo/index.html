@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dr Anuj Tyagi Clinic — Billing Demo</title>
+<style>
+:root{--ink:#14181d;--ink2:#1d232b;--paper:#f6f1e7;--card:#fffdf8;--line:#e7ddcb;
+--red:#c93b32;--red2:#a82c25;--teal:#14665a;--amber:#b97a1e;--txt:#23201b;--mut:#7a7264;
+--ok:#1c7a4d;--shadow:0 10px 30px rgba(30,25,15,.10)}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:var(--paper);color:var(--txt);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;
+transition:transform .06s,box-shadow .06s,background .15s;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+button:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn{background:var(--red);color:#fff}.btn:hover{background:var(--red2)}
+.btn2{background:#fff;color:var(--txt);border:1px solid var(--line)}
+.btn3{background:var(--teal);color:#fff}.btnS{padding:6px 12px;font-size:13px;border-radius:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+background:#fff;width:100%}input:focus,select:focus{outline:2px solid #e8b4ae;border-color:var(--red)}
+label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);
+display:block;margin:0 0 5px}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:232px;background:linear-gradient(180deg,var(--ink),var(--ink2));color:#e9e2d4;
+padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex:none}
+.brand{padding:2px 8px 16px;border-bottom:1px solid #ffffff1f;margin-bottom:12px}
+.brand .mark{width:40px;height:40px;border-radius:11px;background:var(--red);color:#fff;display:grid;
+place-items:center;font-weight:800;font-size:19px;margin-bottom:9px;box-shadow:0 6px 16px #c93b3255}
+.brand h1{font-size:16px;line-height:1.25;color:#fff}.brand p{font-size:12px;color:#b9b0a0}
+.nav button{width:100%;text-align:left;background:transparent;color:#cfc7b8;box-shadow:none;
+padding:10px 12px;border-radius:9px;font-weight:550}
+.nav button:hover{background:#ffffff14;color:#fff}.nav button.on{background:var(--red);color:#fff}
+.nav button:active{transform:none}
+.side .foot{margin-top:auto;font-size:11.5px;color:#98907f;padding:8px;line-height:1.5}
+/* main */
+.main{flex:1;min-width:0;padding:22px 26px 90px;max-width:1180px;margin:0 auto;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top h2{font-size:26px;letter-spacing:-.01em}.top .sub{color:var(--mut);font-size:13.5px}
+.demoTag{background:#fdf0d5;border:1px solid #ecd9a8;color:#7a5a12;border-radius:999px;
+padding:6px 13px;font-size:12.5px;font-weight:700}
+.role{display:flex;gap:6px;align-items:center}.role select{width:auto;padding:8px 10px}
+.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card .k{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.card .v{font-size:29px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.card .n{font-size:12.5px;color:var(--mut)}
+.v.red{color:var(--red)}.v.teal{color:var(--teal)}.v.amber{color:var(--amber)}
+.two{grid-template-columns:1.5fr 1fr}.mt{margin-top:14px}
+h3.sec{font-size:16.5px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);
+padding:8px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #efe7d6;vertical-align:middle}
+tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.p-paid{background:#e2f2e7;color:var(--ok)}.p-due{background:#fde8e5;color:var(--red2)}
+.p-part{background:#fdf0d5;color:#8a6414}.p-can{background:#e8e6e1;color:#6b665c}
+.bar{height:9px;background:#efe7d6;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.modeRow{display:flex;justify-content:space-between;font-size:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form .full{grid-column:1/-1}
+.lineRow{display:grid;grid-template-columns:2.2fr .6fr 1fr auto;gap:9px;margin-bottom:9px;align-items:end}
+.tot{background:#fbf6ea;border:1px dashed #dcc9a0;border-radius:13px;padding:15px 17px}
+.tot .r{display:flex;justify-content:space-between;padding:3px 0;font-size:14.5px}
+.tot .grand{font-size:20px;font-weight:800;border-top:1px solid var(--line);margin-top:7px;padding-top:9px}
+.hide{display:none!important}.muted{color:var(--mut);font-size:13px}
+.search{max-width:340px}.rowFlex{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;
+box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(20,17,12,.55);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}.sheet{background:var(--card);border-radius:18px;max-width:560px;width:100%;
+max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sheet h3{font-size:19px;margin-bottom:4px}
+/* receipt */
+.receipt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 28px;color:#222}
+.receipt.thermal{max-width:300px;margin:0 auto;padding:16px 14px;font-size:12.5px}
+.receipt .rh{text-align:center;border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:12px}
+.receipt .rh h4{font-size:19px}.receipt.thermal .rh h4{font-size:15px}
+.receipt table{font-size:13.5px}.receipt.thermal table{font-size:12px}
+.receipt .rf{border-top:1px dashed #999;margin-top:12px;padding-top:10px;font-size:12px;color:#555}
+.log li{padding:9px 2px;border-bottom:1px solid #efe7d6;font-size:13.5px;list-style:none}
+.log{padding:0}.log time{color:var(--mut);font-size:12px}
+.note{background:#eef5f2;border:1px solid #cfe3da;border-radius:12px;padding:13px 16px;font-size:13.5px}
+.warn{background:#fdf0d5;border-color:#ecd9a8}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+.side{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;
+padding:8px;z-index:40;overflow-x:auto}.brand,.side .foot{display:none}
+.nav{display:flex;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px 13px}
+.main{padding:18px 15px 96px}.form{grid-template-columns:1fr}.lineRow{grid-template-columns:1.6fr .5fr .9fr auto}
+.top h2{font-size:22px}.card .v{font-size:24px}table{font-size:13px}}
+
+/* --- premium polish + stable layout (role switch never changes layout) --- */
+html{scrollbar-gutter:stable}
+body{background:radial-gradient(900px 420px at 85% -80px,#f3e3d3 0,transparent 60%),var(--paper)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start}
+.side{width:auto}
+.main{max-width:1220px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);
+backdrop-filter:blur(8px);padding:14px 0 12px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.role{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.roleLbl{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.seg{display:inline-flex;background:#ece2d0;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{box-shadow:none;background:transparent;color:#6d6353;border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:active{transform:none}
+.card{transition:transform .18s,box-shadow .18s}
+.cards .card{position:relative;overflow:hidden}
+.cards .card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--line)}
+.cards .card:nth-child(1):before{background:var(--teal)}
+.cards .card:nth-child(3):before{background:var(--red)}
+.cards .card:nth-child(4):before{background:var(--amber)}
+@media(hover:hover){.cards .card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(30,25,15,.14)}}
+.heroStrip{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+background:linear-gradient(120deg,var(--ink),#24313a);color:#f2ead9;border-radius:18px;
+padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.heroStrip h3{font-size:20px;color:#fff;letter-spacing:-.01em}
+.heroStrip p{font-size:13px;color:#c9bda6;margin-top:2px}
+.heroStrip .acts{display:flex;gap:9px;flex-wrap:wrap}
+.nav button{display:flex;align-items:center;gap:10px}
+.nav button i{width:7px;height:7px;border-radius:99px;background:#ffffff38;flex:none;font-style:normal}
+.nav button.on i{background:#fff}
+@media(max-width:900px){
+ .app{display:block}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;
+  padding:8px;z-index:40;overflow-x:auto}
+ .brand,.side .foot{display:none}
+ .nav{display:flex;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px 13px}
+ .main{padding:14px 15px 96px}
+ .top{position:static;padding-top:4px}
+ .role{width:100%}.seg{flex:1}.seg button{flex:1;padding:8px 6px;font-size:12.5px}
+ .heroStrip{padding:16px}.heroStrip .acts{width:100%}.heroStrip .acts button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media print{body>*{display:none}.modal{position:static;background:none;padding:0}
+.modal .sheet{box-shadow:none;max-height:none}.noPrint{display:none!important}}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="mark">+</div>
+  <h1>Dr Anuj Tyagi<br>Piles Fistula Clinic</h1><p>Billing &amp; Patient Ledger</p></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="foot">Private staff dashboard.<br>Demo — fictional data only.<br>Resets on refresh.</div>
+</aside>
+<main class="main">
+ <div class="top"><div><h2 id="pageTitle">Dashboard</h2>
+  <div class="sub" id="pageSub"></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+   <span class="demoTag">DEMO — fictional data</span>
+   <div class="role" role="group" aria-label="Switch role"><span class="roleLbl">Viewing as</span>
+   <div class="seg" id="roleSeg">
+    <button type="button" data-role="owner" class="on" onclick="setRole('owner')">Doctor / Owner</button>
+    <button type="button" data-role="cashier" onclick="setRole('cashier')">Cashier</button>
+    <button type="button" data-role="reception" onclick="setRole('reception')">Reception</button>
+   </div></div>
+  </div></div>
+ <section id="view"></section>
+</main></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const Rs=p=>"₹"+(p/100).toLocaleString("en-IN",{minimumFractionDigits:p%100?2:0});
+const today=new Date().toISOString().slice(0,10);
+let role="owner", view="dashboard", billSeq=1048, advSeq=212, patSeq=1042;
+let rates=[
+ {id:"cons1",name:"First Consultation",price:50000},
+ {id:"cons2",name:"Repeat Consultation",price:30000},
+ {id:"follow",name:"Follow-up Visit",price:20000},
+ {id:"dress",name:"Dressing",price:30000},
+ {id:"proc",name:"Procedure (OPD)",price:450000},
+ {id:"pkg",name:"Surgery Package",price:2500000},
+ {id:"med",name:"Medicine",price:45000},
+ {id:"consu",name:"Consumable",price:15000}];
+let patients=[
+ {id:"PAT-1031",name:"Ramesh Kumar",age:46,mobile:"98XXXXXX21",credit:0},
+ {id:"PAT-1034",name:"Sunita Devi",age:39,mobile:"97XXXXXX08",credit:500000},
+ {id:"PAT-1036",name:"Mohd. Salim",age:52,mobile:"99XXXXXX64",credit:0},
+ {id:"PAT-1038",name:"Priya Sharma",age:31,mobile:"96XXXXXX47",credit:0},
+ {id:"PAT-1040",name:"Anil Verma",age:44,mobile:"98XXXXXX90",credit:200000},
+ {id:"PAT-1041",name:"Kavita Singh",age:35,mobile:"95XXXXXX33",credit:0}];
+let bills=[
+ {no:"BILL-1043",pat:"PAT-1031",date:today,items:[["First Consultation",1,50000]],disc:0,total:50000,paid:50000,status:"paid"},
+ {no:"BILL-1044",pat:"PAT-1034",date:today,items:[["Surgery Package",1,2500000],["Medicine",1,45000]],disc:100000,total:2445000,paid:1500000,status:"partial"},
+ {no:"BILL-1045",pat:"PAT-1036",date:today,items:[["Dressing",1,30000],["Medicine",1,45000]],disc:0,total:75000,paid:0,status:"due"},
+ {no:"BILL-1046",pat:"PAT-1038",date:today,items:[["Repeat Consultation",1,30000]],disc:0,total:30000,paid:30000,status:"paid"},
+ {no:"BILL-1047",pat:"PAT-1040",date:today,items:[["Procedure (OPD)",1,450000]],disc:0,total:450000,paid:250000,status:"partial"}];
+let payments=[
+ {bill:"BILL-1043",pat:"PAT-1031",amt:50000,mode:"Cash",date:today},
+ {bill:"BILL-1044",pat:"PAT-1034",amt:1000000,mode:"UPI",date:today},
+ {bill:"BILL-1044",pat:"PAT-1034",amt:500000,mode:"Cash",date:today},
+ {bill:"BILL-1046",pat:"PAT-1038",amt:30000,mode:"UPI",date:today},
+ {bill:"BILL-1047",pat:"PAT-1040",amt:250000,mode:"Cash",date:today}];
+let advances=[
+ {no:"ADV-0210",pat:"PAT-1034",amt:500000,mode:"UPI",date:today,used:0},
+ {no:"ADV-0211",pat:"PAT-1040",amt:200000,mode:"Cash",date:today,used:0}];
+let log=[
+ ["09:12","Reception","Patient PAT-1041 Kavita Singh registered"],
+ ["09:40","Cashier","BILL-1043 paid ₹500 Cash"],
+ ["10:05","Owner","Concession ₹1,000 approved on BILL-1044"],
+ ["10:31","Cashier","Advance ADV-0210 ₹5,000 received (UPI)"]];
+let settings={billType:"Receipt",clinic:"Dr Anuj Tyagi Piles Fistula Clinic",gstin:""};
+const pat=id=>patients.find(p=>p.id===id);
+const dueOf=b=>b.status==="cancelled"?0:b.total-b.paid;
+const nowT=()=>new Date().toTimeString().slice(0,5);
+function addLog(what){log.unshift([nowT(),role==="owner"?"Owner":role==="cashier"?"Cashier":"Reception",what])}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+const NAV=[["dashboard","Dashboard"],["newbill","New Bill"],["patients","Patients"],
+["advances","Advances"],["dues","Dues"],["bills","Bills"],["reports","Reports"],
+["ratecard","Rate Card"],["staff","Staff"],["log","Activity Log"],["settings","Settings"]];
+const TITLES={dashboard:["Dashboard","Today\u2019s billing at a glance"],newbill:["New Bill","Select a patient, add services, generate the bill"],
+patients:["Patients","Complete ledger for every patient"],advances:["Advances","Advance payments held as patient credit"],
+dues:["Dues","Outstanding balances, collected in one tap"],bills:["Bills","All bills, reprints and owner-only cancellation"],
+reports:["Reports","Daily summary by payment mode and service"],ratecard:["Rate Card","Rates managed by the doctor"],
+staff:["Staff & Roles","Who can do what"],log:["Activity Log","Every action recorded — nothing can be deleted"],
+settings:["Settings","Bill type, clinic details and privacy notice"]};
+function go(v){view=v;document.getElementById("nav").innerHTML=NAV.map(n=>
+ `<button class="${v===n[0]?"on":""}" onclick="go('${n[0]}')"><i></i>${n[1]}</button>`).join("");
+ document.getElementById("pageTitle").textContent=TITLES[v][0];
+ document.getElementById("pageSub").textContent=TITLES[v][1];
+ ({dashboard:vDash,newbill:vBill,patients:vPatients,advances:vAdv,dues:vDues,bills:vBills,
+   reports:vReports,ratecard:vRates,staff:vStaff,log:vLog,settings:vSettings}[v])();
+ window.scrollTo(0,0)}
+function setRole(r){role=r;document.querySelectorAll("#roleSeg button").forEach(b=>b.classList.toggle("on",b.dataset.role===r));toast("Viewing as "+(r==="owner"?"Doctor / Owner":r==="cashier"?"Cashier":"Reception")+" — permissions updated");go(view)}
+const canDiscount=()=>role==="owner", canPay=()=>role!=="reception";
+function stats(){const coll=payments.filter(p=>p.date===today).reduce((s,p)=>s+p.amt,0);
+ const billed=bills.filter(b=>b.date===today&&b.status!=="cancelled").reduce((s,b)=>s+b.total,0);
+ const out=bills.reduce((s,b)=>s+dueOf(b),0);
+ const adv=patients.reduce((s,p)=>s+p.credit,0);
+ const modes={Cash:0,UPI:0,Card:0};payments.filter(p=>p.date===today).forEach(p=>modes[p.mode]+=p.amt);
+ return{coll,billed,out,adv,modes}}
+function vDash(){const s=stats();const dues=bills.filter(b=>dueOf(b)>0);
+ document.getElementById("view").innerHTML=`
+ <div class="heroStrip"><div><h3>Clinic billing, under control.</h3>
+ <p>Every rupee tracked — billed, collected and advance stay separate, always.</p></div>
+ <div class="acts"><button class="btn" onclick="go('newbill')">+ New Bill</button>
+ <button class="btn2" onclick="go('dues')">Collect Dues</button></div></div>
+ <div class="grid cards">
+  <div class="card"><div class="k">Collected Today</div><div class="v teal" id="stColl">${Rs(s.coll)}</div><div class="n">Confirmed cash, UPI and card receipts</div></div>
+  <div class="card"><div class="k">Billed Today</div><div class="v" id="stBilled">${Rs(s.billed)}</div><div class="n">Total invoiced, separate from collection</div></div>
+  <div class="card"><div class="k">Outstanding Dues</div><div class="v red" id="stOut">${Rs(s.out)}</div><div class="n">${dues.length} bills with a balance pending</div></div>
+  <div class="card"><div class="k">Unused Advance</div><div class="v amber" id="stAdv">${Rs(s.adv)}</div><div class="n">Patient credit, adjusted against bills</div></div>
+ </div>
+ <div class="grid two mt">
+  <div class="card"><h3 class="sec">Outstanding dues — action needed</h3>
+   ${dues.length?`<table><tr><th>Patient</th><th>Bill</th><th class="num">Balance</th><th></th></tr>
+   ${dues.map(b=>`<tr><td><b>${pat(b.pat).name}</b><br><span class="muted">${b.pat}</span></td>
+    <td>${b.no}</td><td class="num"><b>${Rs(dueOf(b))}</b></td>
+    <td class="num"><button class="btn3 btnS" ${canPay()?"":"disabled"} onclick="collectModal('${b.no}')">Collect</button></td></tr>`).join("")}</table>`
+   :`<p class="muted">No outstanding dues. Everything is settled.</p>`}
+   <div class="mt"><button class="btn" onclick="go('newbill')">+ New Bill</button>
+   <button class="btn2" onclick="go('advances')">Record Advance</button></div></div>
+  <div><div class="card"><h3 class="sec">Payment mix today</h3>
+   ${Object.entries(s.modes).map(([m,a])=>`<div class="modeRow"><span>${m}</span><b>${Rs(a)}</b></div>
+    <div class="bar"><i style="width:${s.coll?Math.round(a/s.coll*100):0}%;background:${m==="Cash"?"var(--teal)":m==="UPI"?"var(--red)":"var(--amber)"}"></i></div>`).join("")}
+   <p class="muted">Pending or failed UPI is never counted as collection.</p></div>
+  <div class="card mt"><h3 class="sec">Daily Close</h3>
+   <div class="modeRow"><span>Cash as per system</span><b>${Rs(s.modes.Cash)}</b></div>
+   <label style="margin-top:10px">Cash counted in drawer (₹)</label>
+   <input id="closeCash" type="number" min="0" placeholder="0" oninput="closeDiff(${s.modes.Cash})">
+   <div class="modeRow" style="margin-top:10px"><span>Difference</span><b id="closeDiff">—</b></div>
+   <button class="btn2 btnS mt" onclick="toast('Demo: day closed. In the live version, entries lock after closing.');addLog('Daily close completed')">Close Day</button>
+  </div></div>
+ </div>`}
+function closeDiff(sys){const v=Math.round((+document.getElementById("closeCash").value||0)*100);
+ const d=v-sys;const el=document.getElementById("closeDiff");
+ el.textContent=(d===0?"₹0 — tallies exactly":(d>0?"+":"−")+Rs(Math.abs(d))+(d>0?" excess":" short"));
+ el.style.color=d===0?"var(--ok)":"var(--red)"}
+/* ---- New Bill ---- */
+let draft=null;
+function vBill(){draft={lines:[{rate:"cons1",qty:1}]};
+ document.getElementById("view").innerHTML=`
+ <div class="grid two"><div class="card"><h3 class="sec">1 · Patient</h3>
+  <div class="form">
+   <div class="full"><label>Existing patient</label>
+    <select id="bPat" onchange="billCalc()"><option value="">— Or add a new patient below —</option>
+    ${patients.map(p=>`<option value="${p.id}">${p.name} · ${p.id}${p.credit?" · credit "+Rs(p.credit):""}</option>`).join("")}</select></div>
+   <div><label>New patient — full name</label><input id="bName" placeholder="Full name"></div>
+   <div><label>Mobile</label><input id="bMob" inputmode="tel" placeholder="10 digit"></div>
+   <div><label>Age</label><input id="bAge" type="number" min="0" max="120" placeholder="—"></div>
+   <div><label>Visit type</label><select id="bVisit"><option>OPD</option><option>Procedure</option>
+    <option>Dressing / Follow-up</option><option>Package settlement</option></select></div>
+  </div>
+  <p class="muted mt">Mobile numbers are not treated as unique — one number is often shared by a family.
+  Aadhaar and medical history are never asked for billing.</p>
+  <h3 class="sec" style="margin-top:20px">2 · Services</h3>
+  <div id="bLines"></div>
+  <button class="btn2 btnS" onclick="addLine()">+ Add Service</button>
+ </div>
+ <div><div class="card"><h3 class="sec">3 · Discount & payment</h3>
+  <div class="form">
+   <div><label>Discount / concession (₹)</label>
+    <input id="bDisc" type="number" min="0" value="0" ${canDiscount()?"":"disabled"} oninput="billCalc()">
+    ${canDiscount()?"":'<span class="muted">Owner only</span>'}</div>
+   <div><label>Approved by</label><input id="bAppr" placeholder="Doctor\u2019s name" ${canDiscount()?"":"disabled"}></div>
+   <div><label>Cash (₹)</label><input id="bCash" type="number" min="0" value="0" oninput="billCalc()"></div>
+   <div><label>UPI (₹)</label><input id="bUpi" type="number" min="0" value="0" oninput="billCalc()"></div>
+   <div class="full"><label>Advance to adjust (₹) <span id="bCreditNote" class="muted"></span></label>
+    <input id="bAdv" type="number" min="0" value="0" oninput="billCalc()"></div>
+   <div class="full"><label>Reason (required for a free / ₹0 bill)</label>
+    <input id="bReason" placeholder="e.g. dressing included in package"></div>
+  </div>
+  <div class="tot mt" id="bTot"></div>
+  <button class="btn mt" style="width:100%;padding:14px;font-size:16px" onclick="saveBill()">Generate Bill & Receipt</button>
+  <p class="muted mt">Adjusted advance is never counted as collection twice.</p>
+ </div></div></div>`;
+ renderLines()}
+function renderLines(){document.getElementById("bLines").innerHTML=draft.lines.map((l,i)=>`
+ <div class="lineRow"><div><label>Service</label><select onchange="draft.lines[${i}].rate=this.value;billCalc()">
+  ${rates.map(r=>`<option value="${r.id}" ${r.id===l.rate?"selected":""}>${r.name} — ${Rs(r.price)}</option>`).join("")}</select></div>
+ <div><label>Qty</label><input type="number" min="1" value="${l.qty}" onchange="draft.lines[${i}].qty=Math.max(1,+this.value||1);billCalc()"></div>
+ <div><label>Amount</label><input disabled value="${Rs(rates.find(r=>r.id===l.rate).price*l.qty)}"></div>
+ <button class="btn2 btnS" onclick="draft.lines.splice(${i},1);if(!draft.lines.length)draft.lines=[{rate:'cons1',qty:1}];renderLines()">✕</button></div>`).join("");
+ billCalc()}
+function addLine(){draft.lines.push({rate:"dress",qty:1});renderLines()}
+function billMath(){const sub=draft.lines.reduce((s,l)=>s+rates.find(r=>r.id===l.rate).price*l.qty,0);
+ const disc=Math.min(sub,Math.round((+document.getElementById("bDisc").value||0)*100));
+ const total=sub-disc;
+ const cash=Math.round((+document.getElementById("bCash").value||0)*100);
+ const upi=Math.round((+document.getElementById("bUpi").value||0)*100);
+ const pid=document.getElementById("bPat").value;
+ const credit=pid?pat(pid).credit:0;
+ const adv=Math.min(credit,total,Math.round((+document.getElementById("bAdv").value||0)*100));
+ const paid=Math.min(total,cash+upi+adv);
+ return{sub,disc,total,cash,upi,adv,credit,paid,due:total-paid,
+  excess:Math.max(0,cash+upi+adv-total)}}
+function billCalc(){if(!document.getElementById("bTot"))return;const m=billMath();
+ document.getElementById("bCreditNote").textContent=m.credit?"(credit available "+Rs(m.credit)+")":"(no credit)";
+ document.getElementById("bTot").innerHTML=`
+  <div class="r"><span>Subtotal</span><span>${Rs(m.sub)}</span></div>
+  <div class="r"><span>Discount</span><span>− ${Rs(m.disc)}</span></div>
+  <div class="r grand"><span>Bill total</span><span>${Rs(m.total)}</span></div>
+  <div class="r"><span>Cash + UPI</span><span>${Rs(m.cash+m.upi)}</span></div>
+  <div class="r"><span>Advance adjust</span><span>${Rs(m.adv)}</span></div>
+  <div class="r"><b>${m.due>0?"Balance due":m.excess>0?"Excess (becomes credit)":"Paid in full"}</b>
+  <b style="color:${m.due>0?"var(--red)":"var(--ok)"}">${Rs(m.due||m.excess)}</b></div>`}
+function saveBill(){const m=billMath();let pid=document.getElementById("bPat").value;
+ if(!pid){const name=document.getElementById("bName").value.trim();
+  if(!name){toast("Select a patient or enter a new name");return}
+  pid="PAT-"+(++patSeq);
+  patients.push({id:pid,name,age:+document.getElementById("bAge").value||"—",
+   mobile:document.getElementById("bMob").value.trim()||"—",credit:0});
+  addLog("Patient "+pid+" "+name+" registered")}
+ if(m.total===0&&!document.getElementById("bReason").value.trim()){
+  toast("A reason is required for a ₹0 bill");return}
+ const no="BILL-"+(++billSeq);
+ const items=draft.lines.map(l=>{const r=rates.find(x=>x.id===l.rate);return[r.name,l.qty,r.price]});
+ const bill={no,pat:pid,date:today,items,disc:m.disc,total:m.total,paid:m.paid,
+  status:m.due===0?"paid":m.paid>0?"partial":"due"};
+ bills.unshift(bill);
+ if(m.cash>0)payments.push({bill:no,pat:pid,amt:Math.min(m.cash,m.total),mode:"Cash",date:today});
+ if(m.upi>0)payments.push({bill:no,pat:pid,amt:Math.min(m.upi,Math.max(0,m.total-m.cash)),mode:"UPI",date:today});
+ if(m.adv>0){pat(pid).credit-=m.adv;
+  let left=m.adv;advances.filter(a=>a.pat===pid&&a.amt>a.used).forEach(a=>{
+   const use=Math.min(left,a.amt-a.used);a.used+=use;left-=use})}
+ if(m.excess>0)pat(pid).credit+=m.excess;
+ addLog(no+" created "+Rs(m.total)+" ("+pat(pid).name+")"+(m.disc?", discount "+Rs(m.disc):""));
+ toast(no+" created — "+(m.due>0?"balance due "+Rs(m.due):"paid in full"));
+ receiptModal(bill)}
+/* ---- Patients / ledger ---- */
+function vPatients(){document.getElementById("view").innerHTML=`
+ <div class="rowFlex"><input class="search" id="pSearch" placeholder="Search by name or mobile…"
+  oninput="renderPatients(this.value)"><button class="btn" onclick="go('newbill')">+ New Patient / Bill</button></div>
+ <div class="card mt" id="pList"></div>`;renderPatients("")}
+function renderPatients(q){q=(q||"").toLowerCase();
+ const list=patients.filter(p=>p.name.toLowerCase().includes(q)||String(p.mobile).includes(q));
+ document.getElementById("pList").innerHTML=list.length?`<table>
+ <tr><th>Patient</th><th>Mobile</th><th class="num">Credit</th><th class="num">Dues</th><th></th></tr>
+ ${list.map(p=>{const d=bills.filter(b=>b.pat===p.id).reduce((s,b)=>s+dueOf(b),0);
+  return`<tr><td><b>${p.name}</b><br><span class="muted">${p.id} · age ${p.age}</span></td>
+  <td>${p.mobile}</td><td class="num">${p.credit?Rs(p.credit):"—"}</td>
+  <td class="num" style="color:${d?"var(--red)":"inherit"}"><b>${d?Rs(d):"—"}</b></td>
+  <td class="num"><button class="btn2 btnS" onclick="ledgerModal('${p.id}')">Ledger</button></td></tr>`}).join("")}</table>`
+ :`<p class="muted">No patient found.</p>`}
+function ledgerModal(pid){const p=pat(pid);const pb=bills.filter(b=>b.pat===pid);
+ const pp=payments.filter(x=>x.pat===pid);const pa=advances.filter(a=>a.pat===pid);
+ openSheet(`<h3>${p.name}</h3><p class="muted">${p.id} · age ${p.age} · ${p.mobile} ·
+  credit <b>${Rs(p.credit)}</b></p>
+ <h3 class="sec" style="margin-top:16px">Bills</h3>
+ ${pb.length?`<table><tr><th>Bill</th><th class="num">Total</th><th class="num">Paid</th><th>Status</th></tr>
+ ${pb.map(b=>`<tr><td>${b.no}<br><span class="muted">${b.date}</span></td>
+  <td class="num">${Rs(b.total)}</td><td class="num">${Rs(b.paid)}</td>
+  <td><span class="pill p-${b.status==="paid"?"paid":b.status==="partial"?"part":b.status==="cancelled"?"can":"due"}">${b.status}</span></td></tr>`).join("")}</table>`
+ :'<p class="muted">No bills yet.</p>'}
+ <h3 class="sec" style="margin-top:16px">Payments & advances</h3>
+ ${[...pp.map(x=>["Payment · "+x.bill,x.mode,x.amt]),...pa.map(a=>["Advance · "+a.no,a.mode,a.amt])]
+  .map(r=>`<div class="modeRow"><span>${r[0]} <span class="muted">(${r[1]})</span></span><b>${Rs(r[2])}</b></div>`).join("")
+  ||'<p class="muted">No payments yet.</p>'}
+ <div class="mt"><button class="btn" onclick="closeSheet();go('newbill')">New Bill</button>
+ <button class="btn2" onclick="closeSheet()">Close</button></div>`)}
+/* ---- Advances / Dues ---- */
+function vAdv(){document.getElementById("view").innerHTML=`
+ <div class="grid two"><div class="card"><h3 class="sec">Record Advance</h3>
+  <div class="form"><div class="full"><label>Patient</label><select id="aPat">
+   ${patients.map(p=>`<option value="${p.id}">${p.name} · ${p.id}</option>`).join("")}</select></div>
+  <div><label>Amount (₹)</label><input id="aAmt" type="number" min="0" placeholder="5000"></div>
+  <div><label>Mode</label><select id="aMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div>
+  <button class="btn3 mt" ${canPay()?"":"disabled"} onclick="saveAdvance()">Generate Advance Receipt</button>
+  ${canPay()?"":'<p class="muted mt">Reception cannot accept payments.</p>'}</div>
+ <div class="card"><h3 class="sec">Advance register</h3>
+  <table><tr><th>Receipt</th><th>Patient</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+  ${advances.map(a=>`<tr><td>${a.no}<br><span class="muted">${a.mode} · ${a.date}</span></td>
+   <td>${pat(a.pat).name}</td><td class="num">${Rs(a.amt)}</td>
+   <td class="num"><b>${Rs(a.amt-a.used)}</b></td></tr>`).join("")}</table></div></div>`}
+function saveAdvance(){const amt=Math.round((+document.getElementById("aAmt").value||0)*100);
+ if(amt<=0){toast("Enter an amount");return}
+ const pid=document.getElementById("aPat").value,mode=document.getElementById("aMode").value;
+ const no="ADV-0"+(++advSeq);
+ advances.unshift({no,pat:pid,amt,mode,date:today,used:0});pat(pid).credit+=amt;
+ payments.push({bill:no,pat:pid,amt,mode,date:today});
+ addLog("Advance "+no+" "+Rs(amt)+" ("+mode+") — "+pat(pid).name);
+ toast(no+" created — credit "+Rs(pat(pid).credit));go("advances")}
+function vDues(){const dues=bills.filter(b=>dueOf(b)>0);
+ document.getElementById("view").innerHTML=`<div class="card">
+ <h3 class="sec">Total outstanding: ${Rs(dues.reduce((s,b)=>s+dueOf(b),0))}</h3>
+ ${dues.length?`<table><tr><th>Patient</th><th>Bill</th><th class="num">Total</th>
+ <th class="num">Paid</th><th class="num">Balance</th><th></th></tr>
+ ${dues.map(b=>`<tr><td><b>${pat(b.pat).name}</b><br><span class="muted">${pat(b.pat).mobile}</span></td>
+ <td>${b.no}</td><td class="num">${Rs(b.total)}</td><td class="num">${Rs(b.paid)}</td>
+ <td class="num"><b>${Rs(dueOf(b))}</b></td>
+ <td class="num"><button class="btn3 btnS" ${canPay()?"":"disabled"} onclick="collectModal('${b.no}')">Collect</button></td></tr>`).join("")}</table>`
+ :'<p class="muted">No outstanding dues.</p>'}
+ <p class="muted mt">Write-offs require owner approval and are recorded in the activity log.</p></div>`}
+function collectModal(no){const b=bills.find(x=>x.no===no);
+ openSheet(`<h3>Dues collect — ${no}</h3>
+ <p class="muted">${pat(b.pat).name} · balance <b>${Rs(dueOf(b))}</b></p>
+ <div class="form mt"><div><label>Amount (₹)</label>
+ <input id="cAmt" type="number" min="0" value="${dueOf(b)/100}"></div>
+ <div><label>Mode</label><select id="cMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div>
+ <div class="mt"><button class="btn3" onclick="doCollect('${no}')">Record Payment</button>
+ <button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function doCollect(no){const b=bills.find(x=>x.no===no);
+ const amt=Math.min(dueOf(b),Math.round((+document.getElementById("cAmt").value||0)*100));
+ if(amt<=0){toast("Enter an amount");return}
+ const mode=document.getElementById("cMode").value;
+ b.paid+=amt;b.status=dueOf(b)===0?"paid":"partial";
+ payments.push({bill:no,pat:b.pat,amt,mode,date:today});
+ addLog(no+" par "+Rs(amt)+" collect ("+mode+")");
+ closeSheet();toast(Rs(amt)+" received — "+(dueOf(b)?"balance "+Rs(dueOf(b)):"bill paid in full"));go(view)}
+/* ---- Bills / receipt ---- */
+function vBills(){document.getElementById("view").innerHTML=`<div class="card">
+ <table><tr><th>Bill</th><th>Patient</th><th class="num">Total</th><th class="num">Paid</th><th>Status</th><th></th></tr>
+ ${bills.map(b=>`<tr><td><b>${b.no}</b><br><span class="muted">${b.date}</span></td>
+ <td>${pat(b.pat).name}</td><td class="num">${Rs(b.total)}</td><td class="num">${Rs(b.paid)}</td>
+ <td><span class="pill p-${b.status==="paid"?"paid":b.status==="partial"?"part":b.status==="cancelled"?"can":"due"}">${b.status}</span></td>
+ <td class="num"><button class="btn2 btnS" onclick="receiptModal(bills.find(x=>x.no==='${b.no}'),true)">Receipt</button>
+ ${b.status!=="cancelled"?`<button class="btn2 btnS" ${role==="owner"?"":"disabled"} onclick="cancelBill('${b.no}')">Cancel</button>`:""}</td></tr>`).join("")}</table>
+ <p class="muted mt">Cancellation is owner-only, with a reason. Cancelled numbers are never reused and bills are never deleted.</p></div>`}
+function cancelBill(no){const b=bills.find(x=>x.no===no);b.status="cancelled";
+ addLog(no+" cancelled by owner");toast(no+" cancelled — number will not be reused");go("bills")}
+function receiptModal(b,reprint){openSheet(`
+ <div class="noPrint rowFlex" style="margin-bottom:12px"><b>Receipt preview</b>
+ <span><button class="btn2 btnS" onclick="document.getElementById('rc').classList.remove('thermal')">A4</button>
+ <button class="btn2 btnS" onclick="document.getElementById('rc').classList.add('thermal')">Thermal</button>
+ <button class="btn btnS" onclick="window.print()">Print</button></span></div>
+ <div class="receipt" id="rc">
+  <div class="rh"><h4>${settings.clinic}</h4>
+  <div>${settings.billType}${settings.gstin?" · GSTIN "+settings.gstin:""} · ${b.no}${reprint?" · REPRINT":""}</div>
+  <div>${b.date} · ${pat(b.pat).name} (${b.pat})</div></div>
+  <table><tr><th>Service</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+  ${b.items.map(i=>`<tr><td>${i[0]}</td><td class="num">${i[1]}</td><td class="num">${Rs(i[2])}</td>
+  <td class="num">${Rs(i[1]*i[2])}</td></tr>`).join("")}
+  ${b.disc?`<tr><td>Discount / concession</td><td></td><td></td><td class="num">− ${Rs(b.disc)}</td></tr>`:""}
+  <tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${Rs(b.total)}</b></td></tr>
+  <tr><td>Paid</td><td></td><td></td><td class="num">${Rs(b.paid)}</td></tr>
+  ${dueOf(b)>0?`<tr><td><b>Balance due</b></td><td></td><td></td><td class="num"><b>${Rs(dueOf(b))}</b></td></tr>`:""}
+  </table>
+  <div class="rf">Thank you. This receipt is for billing only and does not contain any treatment or
+  diagnosis information. DEMO — fictional data.</div></div>
+ <div class="noPrint mt"><button class="btn" onclick="closeSheet();go('dashboard')">Go to Dashboard</button>
+ <button class="btn2" onclick="closeSheet();go('newbill')">Another Bill</button></div>`)}
+/* ---- Reports / rates / staff / log / settings ---- */
+function vReports(){const s=stats();const svc={};
+ bills.filter(b=>b.status!=="cancelled").forEach(b=>b.items.forEach(i=>svc[i[0]]=(svc[i[0]]||0)+i[1]*i[2]));
+ document.getElementById("view").innerHTML=`<div class="grid two">
+ <div class="card"><h3 class="sec">Today\u2019s summary</h3>
+  ${[["Billed",s.billed],["Collection",s.coll],["Outstanding dues",s.out],["Unused advance",s.adv]]
+   .map(r=>`<div class="modeRow"><span>${r[0]}</span><b>${Rs(r[1])}</b></div>`).join("")}
+  <h3 class="sec" style="margin-top:18px">By payment mode</h3>
+  ${Object.entries(s.modes).map(([m,a])=>`<div class="modeRow"><span>${m}</span><b>${Rs(a)}</b></div>`).join("")}
+  <p class="muted mt">Billed, collected and advance are three separate figures — adjusted advance is never counted as collection again.</p></div>
+ <div class="card"><h3 class="sec">Billed by service</h3>
+  ${Object.entries(svc).sort((a,b)=>b[1]-a[1]).map(([n,a])=>
+   `<div class="modeRow"><span>${n}</span><b>${Rs(a)}</b></div>`).join("")}
+  <div class="note mt">Monthly and financial-year reports for your CA will export to Excel/PDF in the live version.</div>
+ </div></div>`}
+function vRates(){document.getElementById("view").innerHTML=`<div class="card">
+ <h3 class="sec">Rate card ${role==="owner"?"":"(owner only)"}</h3>
+ <table><tr><th>Service</th><th class="num">Rate (₹)</th><th></th></tr>
+ ${rates.map((r,i)=>`<tr><td>${r.name}</td>
+ <td class="num"><input style="width:130px;text-align:right" type="number" min="0"
+  value="${r.price/100}" id="rate${i}" ${role==="owner"?"":"disabled"}></td>
+ <td class="num"><button class="btn2 btnS" ${role==="owner"?"":"disabled"}
+  onclick="rates[${i}].price=Math.round((+document.getElementById('rate${i}').value||0)*100);
+  addLog('Rate updated: ${r.name}');toast('Rate saved — existing bills stay unchanged')">Save</button></td></tr>`).join("")}</table>
+ <p class="muted mt">Changing a rate never alters old bills — each bill keeps the rate from its own day.</p></div>`}
+function vStaff(){const rows=[["Register patients, create bills","Yes","Yes","Yes"],
+ ["Accept payments","No","Yes","Yes"],["Discount / concession","No","No","Yes"],
+ ["Refund / cancel / write-off","No","No","Yes"],["View reports","No","Yes","Yes"],
+ ["Change rate card","No","No","Yes"],["Delete activity log","Nobody","Nobody","Nobody"]];
+ document.getElementById("view").innerHTML=`<div class="card"><h3 class="sec">Permission table</h3>
+ <table><tr><th>Action</th><th>Reception</th><th>Cashier</th><th>Doctor / Owner</th></tr>
+ ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>
+ <div class="note mt">Try switching the role above — discount, cancel and payment controls lock according
+ to permission. In the live version, every staff member gets an individual login with MFA.</div></div>`}
+function vLog(){document.getElementById("view").innerHTML=`<div class="card">
+ <h3 class="sec">Activity log</h3><ul class="log">
+ ${log.map(l=>`<li><time>${l[0]}</time> · <b>${l[1]}</b> — ${l[2]}</li>`).join("")}</ul>
+ <p class="muted mt">The log cannot be deleted by anyone, including the owner.</p></div>`}
+function vSettings(){document.getElementById("view").innerHTML=`<div class="grid two">
+ <div class="card"><h3 class="sec">Billing settings</h3><div class="form">
+  <div class="full"><label>Clinic name</label><input id="sClinic" value="${settings.clinic}"></div>
+  <div><label>Bill type</label><select id="sType">
+   ${["Receipt","Bill of Supply","Tax Invoice"].map(t=>
+    `<option ${settings.billType===t?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div><label>GSTIN (if applicable)</label><input id="sGst" value="${settings.gstin}" placeholder="Confirm with your CA"></div></div>
+  <button class="btn mt" onclick="settings.clinic=document.getElementById('sClinic').value;
+   settings.billType=document.getElementById('sType').value;
+   settings.gstin=document.getElementById('sGst').value.trim();
+   addLog('Settings updated');toast('Settings saved')">Save Settings</button>
+  <div class="note warn mt">Healthcare services are generally GST-exempt — the final bill type will be confirmed
+  with the clinic\u2019s CA before go-live.</div></div>
+ <div class="card"><h3 class="sec">Patient privacy notice (shown at registration)</h3>
+  <p><b>Hindi:</b> Hum aapka naam, umar aur mobile sirf ilaaj, billing aur record ke liye
+  istemal karte hain. Marketing message ke liye alag se aapki permission li jayegi.
+  Aapka data clinic ke bahar kisi ko nahi diya jata.</p>
+  <p class="mt"><b>English:</b> We use your name, age and mobile only for treatment, billing
+  and records. Marketing messages need your separate permission. Your data is not shared
+  outside the clinic.</p>
+  <div class="note mt">WhatsApp receipts never mention a diagnosis — only the clinic name, bill number and
+  amount. Phones are often shared within families; privacy comes first.</div></div></div>`}
+function openSheet(h){document.getElementById("sheet").innerHTML=h;
+ document.getElementById("modal").classList.add("open")}
+function closeSheet(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeSheet()});
+go("dashboard");
+</script></body></html>
