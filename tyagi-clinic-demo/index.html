@@ -4,29 +4,29 @@
 <meta name="robots" content="noindex">
 <title>Star Health Care &amp; Lab — Billing Demo</title>
 <style>
-:root{--ink:#14181d;--ink2:#1d232b;--paper:#f6f1e7;--card:#fffdf8;--line:#e7ddcb;
---red:#c93b32;--red2:#a82c25;--teal:#14665a;--amber:#b97a1e;--txt:#23201b;--mut:#7a7264;
+:root{--ink:#12242f;--ink2:#18303f;--paper:#f6f1e7;--card:#fffdf8;--line:#e7ddcb;
+--red:#c93b32;--red2:#a82c25;--teal:#0f6b8a;--amber:#b97a1e;--txt:#23201b;--mut:#7a7264;
 --ok:#1c7a4d;--shadow:0 10px 30px rgba(30,25,15,.10)}
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 background:var(--paper);color:var(--txt);font-size:15px;line-height:1.5}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;
 transition:transform .06s,box-shadow .06s,background .15s;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 button:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.btn{background:var(--teal);color:#fff}.btn:hover{background:#0f5247}
+.btn{background:var(--teal);color:#fff}.btn:hover{background:#0b5670}
 .btn2{background:#fff;color:var(--txt);border:1px solid var(--line)}
 .btn3{background:var(--teal);color:#fff}.btnS{padding:6px 12px;font-size:13px;border-radius:8px}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
-background:#fff;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #bcd8d1;border-color:var(--teal)}
+background:#fff;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #bcd9e4;border-color:var(--teal)}
 label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);
 display:block;margin:0 0 5px}
 .app{display:flex;min-height:100vh}
 /* sidebar */
-.side{width:232px;background:linear-gradient(180deg,var(--ink),var(--ink2));color:#e9e2d4;
+.side{width:232px;background:var(--ink);color:#e9e2d4;
 padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex:none}
 .brand{padding:2px 8px 16px;border-bottom:1px solid #ffffff1f;margin-bottom:12px}
 .brand .mark{width:40px;height:40px;border-radius:11px;background:var(--teal);color:#fff;display:grid;
-place-items:center;font-weight:800;font-size:19px;margin-bottom:9px;box-shadow:0 6px 16px rgba(20,102,90,.35)}
+place-items:center;font-weight:800;font-size:19px;margin-bottom:9px;box-shadow:0 6px 16px rgba(15,107,138,.35)}
 .brand h1{font-size:16px;line-height:1.25;color:#fff}.brand p{font-size:12px;color:#b9b0a0}
 .nav button{width:100%;text-align:left;background:transparent;color:#cfc7b8;box-shadow:none;
 padding:10px 12px;border-radius:9px;font-weight:550}
@@ -90,7 +90,7 @@ max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35
 .receipt .rsign .line{border-top:1px solid #888;padding-top:5px;min-width:150px;text-align:center}
 .log li{padding:9px 2px;border-bottom:1px solid #efe7d6;font-size:13.5px;list-style:none}
 .log{padding:0}.log time{color:var(--mut);font-size:12px}
-.note{background:#eef5f2;border:1px solid #cfe3da;border-radius:12px;padding:13px 16px;font-size:13.5px}
+.note{background:#eaf2f6;border:1px solid #c8dde6;border-radius:12px;padding:13px 16px;font-size:13.5px}
 .warn{background:#fdf0d5;border-color:#ecd9a8}
 @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
 .form{grid-template-columns:1fr}.lineRow{grid-template-columns:1.6fr .5fr .9fr auto}
@@ -98,7 +98,7 @@ max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35
 
 /* --- premium polish + stable layout (role switch never changes layout) --- */
 html{scrollbar-gutter:stable}
-body{background:radial-gradient(900px 420px at 85% -80px,#f3e3d3 0,transparent 60%),var(--paper)}
+body{background:var(--paper)}
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start}
 .side{width:auto}
 .main{max-width:1220px}
@@ -119,7 +119,7 @@ backdrop-filter:blur(8px);padding:14px 0 12px;margin-bottom:18px;border-bottom:1
 .cards .card:nth-child(4):before{background:var(--amber)}
 @media(hover:hover){.cards .card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(30,25,15,.14)}}
 .heroStrip{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
-background:linear-gradient(120deg,var(--ink),#24313a);color:#f2ead9;border-radius:18px;
+background:var(--ink);color:#f2ead9;border-radius:18px;
 padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
 .heroStrip h3{font-size:20px;color:#fff;letter-spacing:-.01em}
 .heroStrip p{font-size:13px;color:#c9bda6;margin-top:2px}
@@ -180,7 +180,7 @@ body.drawerOpen{overflow:hidden}
  <div class="brand"><div class="mark">+</div>
   <h1>Star Health Care &amp; Lab</h1>
   <p>Ayusanskriti Health Care Pvt. Ltd. · Estd 2008</p>
-  <p style="margin-top:6px">Dr Anuj Tyagi — B.A.M.S., Proctologist</p>
+  <p style="margin-top:6px">Dr Anuj Tyagi — B.A.M.S., Proctologist<br>Kshar Sutra Specialist · 18 years experience</p>
   <p>Dr Payal Tyagi — MBBS, DGO (OPD, on call)</p>
   <p style="margin-top:6px">Billing &amp; Patient Ledger</p></div>
  <nav class="nav" id="nav"></nav>
@@ -208,10 +208,10 @@ const Rs=p=>"₹"+(p/100).toLocaleString("en-IN",{minimumFractionDigits:p%100?2:
 const today=new Date().toISOString().slice(0,10);
 let role="owner", view="dashboard", billSeq=1048, advSeq=212, patSeq=1042;
 let rates=[
- {id:"cons1",cat:"Consultation",name:"First Consultation",price:50000},
+ {id:"cons1",cat:"Consultation",name:"First Consultation",price:30000},
  {id:"cons2",cat:"Consultation",name:"Repeat Consultation",price:30000},
  {id:"follow",cat:"Consultation",name:"Follow-up Visit",price:20000},
- {id:"online",cat:"Consultation",name:"Online Consultation",price:50000},
+ {id:"online",cat:"Consultation",name:"Online Consultation",price:30000},
  {id:"piles",cat:"Proctology",name:"Piles Treatment",price:1500000},
  {id:"fistula",cat:"Proctology",name:"Fistula Treatment",price:2000000},
  {id:"fissure",cat:"Proctology",name:"Fissure Treatment",price:800000},
@@ -262,9 +262,10 @@ let log=[
 let settings={billType:"Receipt",clinic:"Star Health Care & Lab",
  company:"Ayusanskriti Health Care Pvt. Ltd. · Estd 2008",
  address:"P-86, Sec-23, Sanjay Nagar, Near P-Block Chowk, ALT Centre, Ghaziabad",
- doctor1:"Dr Anuj Tyagi — B.A.M.S., Proctologist",
+ doctor1:"Dr Anuj Tyagi — B.A.M.S., Proctologist · Kshar Sutra Specialist · 18 years experience",
  doctor2:"Dr Payal Tyagi — MBBS, DGO (OPD only, on call)",
  timings:"Morning 10 AM–2 PM · Evening 5:30–8 PM · Sunday evening closed",
+ branch:"Main: Sanjay Nagar, Ghaziabad · Branch: Modinagar (Pillar 1183)",
  phone:"to be confirmed",website:"pilesfistulaclinic.com / lifewin.co",gstin:""};
 const pat=id=>patients.find(p=>p.id===id);
 const dueOf=b=>b.status==="cancelled"?0:b.total-b.paid;
@@ -305,7 +306,8 @@ function vDash(){const s=stats();const dues=bills.filter(b=>dueOf(b)>0);
  document.getElementById("view").innerHTML=`
  <div class="heroStrip"><div><h3>Clinic billing, under control.</h3>
  <p>Every rupee tracked — billed, collected and advance stay separate, always.</p>
- <p style="margin-top:6px">${settings.timings} · Online consultation available · Medical policies accepted</p></div>
+ <p style="margin-top:6px">${settings.timings} · Online consultation available · Medical policies accepted</p>
+ <p style="margin-top:2px">${settings.branch}</p></div>
  <div class="acts"><button class="btn" onclick="go('newbill')">+ New Bill</button>
  <button class="btn2" onclick="go('dues')">Collect Dues</button></div></div>
  <div class="grid cards">
@@ -545,6 +547,7 @@ function receiptModal(b,reprint){const pays=payments.filter(x=>x.bill===b.no);
   <div>${settings.address}</div>
   <div>${settings.doctor1} · ${settings.doctor2}</div>
   <div>${settings.timings}</div>
+  <div>${settings.branch}</div>
   <div>Phone: ${settings.phone} · ${settings.website}</div>
   <div style="margin-top:6px"><b>${settings.billType}</b>${reprint?" · REPRINT":""}${settings.gstin?" · GSTIN "+settings.gstin:""}</div></div>
   <div class="rmeta">
@@ -588,7 +591,7 @@ function vRates(){document.getElementById("view").innerHTML=`<div class="card">
  <div class="note" style="margin-bottom:14px">Treatments as listed by the clinic. Rates shown are
  <b>demo rates</b> — final rates will be confirmed by the clinic before go-live.</div>
  <table><tr><th>Service</th><th class="num">Demo rate (₹)</th><th></th></tr>
- ${rates.map((r,i)=>`${i===0||rates[i-1].cat!==r.cat?`<tr><td colspan="3" style="background:#f3ecdc;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12px">${r.cat}</td></tr>`:""}<tr><td>${r.name}</td>
+ ${rates.map((r,i)=>`${i===0||rates[i-1].cat!==r.cat?`<tr><td colspan="3" style="background:#eaf2f6;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12px">${r.cat}</td></tr>`:""}<tr><td>${r.name}</td>
  <td class="num"><input style="width:130px;text-align:right" type="number" min="0"
   value="${r.price/100}" id="rate${i}" ${role==="owner"?"":"disabled"}></td>
  <td class="num"><button class="btn2 btnS" ${role==="owner"?"":"disabled"}
@@ -616,6 +619,7 @@ function vSettings(){document.getElementById("view").innerHTML=`<div class="grid
   <div class="full"><label>Doctor 1</label><input id="sDoc1" value="${settings.doctor1}"></div>
   <div class="full"><label>Doctor 2</label><input id="sDoc2" value="${settings.doctor2}"></div>
   <div class="full"><label>Timings</label><input id="sTimings" value="${settings.timings}"></div>
+  <div class="full"><label>Branches</label><input id="sBranch" value="${settings.branch}"></div>
   <div><label>Phone</label><input id="sPhone" value="${settings.phone}"></div>
   <div><label>Website</label><input id="sWebsite" value="${settings.website}"></div>
   <div><label>Bill type</label><select id="sType">
@@ -628,6 +632,7 @@ function vSettings(){document.getElementById("view").innerHTML=`<div class="grid
    settings.doctor1=document.getElementById('sDoc1').value;
    settings.doctor2=document.getElementById('sDoc2').value;
    settings.timings=document.getElementById('sTimings').value;
+   settings.branch=document.getElementById('sBranch').value;
    settings.phone=document.getElementById('sPhone').value;
    settings.website=document.getElementById('sWebsite').value;
    settings.billType=document.getElementById('sType').value;
