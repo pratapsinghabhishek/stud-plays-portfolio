@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Dr Anuj Tyagi Clinic — Billing Demo</title>
+<title>Star Health Care &amp; Lab — Billing Demo</title>
 <style>
 :root{--ink:#14181d;--ink2:#1d232b;--paper:#f6f1e7;--card:#fffdf8;--line:#e7ddcb;
 --red:#c93b32;--red2:#a82c25;--teal:#14665a;--amber:#b97a1e;--txt:#23201b;--mut:#7a7264;
@@ -12,12 +12,12 @@ background:var(--paper);color:var(--txt);font-size:15px;line-height:1.5}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;
 transition:transform .06s,box-shadow .06s,background .15s;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 button:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
-.btn{background:var(--red);color:#fff}.btn:hover{background:var(--red2)}
+.btn{background:var(--teal);color:#fff}.btn:hover{background:#0f5247}
 .btn2{background:#fff;color:var(--txt);border:1px solid var(--line)}
 .btn3{background:var(--teal);color:#fff}.btnS{padding:6px 12px;font-size:13px;border-radius:8px}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
-background:#fff;width:100%}input:focus,select:focus{outline:2px solid #e8b4ae;border-color:var(--red)}
+background:#fff;width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #bcd8d1;border-color:var(--teal)}
 label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);
 display:block;margin:0 0 5px}
 .app{display:flex;min-height:100vh}
@@ -25,12 +25,12 @@ display:block;margin:0 0 5px}
 .side{width:232px;background:linear-gradient(180deg,var(--ink),var(--ink2));color:#e9e2d4;
 padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex:none}
 .brand{padding:2px 8px 16px;border-bottom:1px solid #ffffff1f;margin-bottom:12px}
-.brand .mark{width:40px;height:40px;border-radius:11px;background:var(--red);color:#fff;display:grid;
-place-items:center;font-weight:800;font-size:19px;margin-bottom:9px;box-shadow:0 6px 16px #c93b3255}
+.brand .mark{width:40px;height:40px;border-radius:11px;background:var(--teal);color:#fff;display:grid;
+place-items:center;font-weight:800;font-size:19px;margin-bottom:9px;box-shadow:0 6px 16px rgba(20,102,90,.35)}
 .brand h1{font-size:16px;line-height:1.25;color:#fff}.brand p{font-size:12px;color:#b9b0a0}
 .nav button{width:100%;text-align:left;background:transparent;color:#cfc7b8;box-shadow:none;
 padding:10px 12px;border-radius:9px;font-weight:550}
-.nav button:hover{background:#ffffff14;color:#fff}.nav button.on{background:var(--red);color:#fff}
+.nav button:hover{background:#ffffff14;color:#fff}.nav button.on{background:var(--teal);color:#fff}
 .nav button:active{transform:none}
 .side .foot{margin-top:auto;font-size:11.5px;color:#98907f;padding:8px;line-height:1.5}
 /* main */
@@ -81,15 +81,19 @@ max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35
 .receipt .rh h4{font-size:19px}.receipt.thermal .rh h4{font-size:15px}
 .receipt table{font-size:13.5px}.receipt.thermal table{font-size:12px}
 .receipt .rf{border-top:1px dashed #999;margin-top:12px;padding-top:10px;font-size:12px;color:#555}
+.receipt .rmeta{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:13px;
+ border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:10px}
+.receipt .rmeta b{color:#555;font-weight:600}
+.receipt.thermal .rmeta{grid-template-columns:1fr;font-size:12px}
+.receipt .rwords{font-size:12.5px;color:#444;margin-top:10px;text-transform:capitalize}
+.receipt .rsign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;font-size:12px;color:#555}
+.receipt .rsign .line{border-top:1px solid #888;padding-top:5px;min-width:150px;text-align:center}
 .log li{padding:9px 2px;border-bottom:1px solid #efe7d6;font-size:13.5px;list-style:none}
 .log{padding:0}.log time{color:var(--mut);font-size:12px}
 .note{background:#eef5f2;border:1px solid #cfe3da;border-radius:12px;padding:13px 16px;font-size:13.5px}
 .warn{background:#fdf0d5;border-color:#ecd9a8}
 @media(max-width:860px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
-.side{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;
-padding:8px;z-index:40;overflow-x:auto}.brand,.side .foot{display:none}
-.nav{display:flex;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px 13px}
-.main{padding:18px 15px 96px}.form{grid-template-columns:1fr}.lineRow{grid-template-columns:1.6fr .5fr .9fr auto}
+.form{grid-template-columns:1fr}.lineRow{grid-template-columns:1.6fr .5fr .9fr auto}
 .top h2{font-size:22px}.card .v{font-size:24px}table{font-size:13px}}
 
 /* --- premium polish + stable layout (role switch never changes layout) --- */
@@ -120,29 +124,65 @@ padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
 .heroStrip h3{font-size:20px;color:#fff;letter-spacing:-.01em}
 .heroStrip p{font-size:13px;color:#c9bda6;margin-top:2px}
 .heroStrip .acts{display:flex;gap:9px;flex-wrap:wrap}
+.heroStrip .btn{background:#f2ead9;color:var(--ink)}
+.heroStrip .btn:hover{background:#fff}
 .nav button{display:flex;align-items:center;gap:10px}
 .nav button i{width:7px;height:7px;border-radius:99px;background:#ffffff38;flex:none;font-style:normal}
 .nav button.on i{background:#fff}
+/* mobile top bar + hamburger drawer */
+.mobileBar{display:none}
+.drawerBack{display:none}
 @media(max-width:900px){
  .app{display:block}
- .side{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;
-  padding:8px;z-index:40;overflow-x:auto}
- .brand,.side .foot{display:none}
- .nav{display:flex;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px 13px}
- .main{padding:14px 15px 96px}
- .top{position:static;padding-top:4px}
+ .mobileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:sticky;top:0;z-index:45;background:var(--ink);color:#fff;
+  padding:12px 16px;box-shadow:0 6px 18px rgba(20,17,12,.22)}
+ .mobileBar .mbName{font-weight:800;font-size:15px;line-height:1.2}
+ .mobileBar .mbSub{font-size:11.5px;color:#b9b0a0}
+ .burger{width:44px;height:44px;flex:none;display:grid;place-items:center;gap:0;
+  background:#ffffff14;border:1px solid #ffffff2a;border-radius:11px;box-shadow:none;padding:0}
+ .burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:2.5px 0}
+ .side{position:fixed;top:0;bottom:0;left:0;width:min(280px,86vw);height:100dvh;z-index:70;
+  transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;
+  box-shadow:24px 0 50px rgba(20,17,12,.35)}
+ .side.open{transform:translateX(0)}
+ .drawerBack{display:block;position:fixed;inset:0;background:rgba(20,17,12,.5);z-index:65;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+ .drawerBack.open{opacity:1;pointer-events:auto}
+ .drawerClose{display:grid!important}
+ .nav button{white-space:normal;width:100%;padding:12px}
+ .main{padding:16px 15px 44px}
+ .top{position:static;padding-top:2px}
  .role{width:100%}.seg{flex:1}.seg button{flex:1;padding:8px 6px;font-size:12.5px}
  .heroStrip{padding:16px}.heroStrip .acts{width:100%}.heroStrip .acts button{flex:1}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .receipt table{display:table;overflow:visible}
 }
+.drawerClose{display:none;position:absolute;top:14px;right:14px;width:38px;height:38px;
+ place-items:center;background:#ffffff14;color:#fff;border:1px solid #ffffff2a;
+ border-radius:10px;box-shadow:none;padding:0;font-size:17px}
+.side{position:sticky}
+@media(max-width:900px){.side{position:fixed}}
+body.drawerOpen{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 @media print{body>*{display:none}.modal{position:static;background:none;padding:0}
 .modal .sheet{box-shadow:none;max-height:none}.noPrint{display:none!important}}
 </style></head><body>
+<div class="mobileBar"><div><div class="mbName">Star Health Care &amp; Lab</div>
+ <div class="mbSub">Billing &amp; Patient Ledger · Demo</div></div>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" onclick="toggleDrawer(true)">
+ <span></span><span></span><span></span></button></div>
+<div class="drawerBack" id="drawerBack" onclick="toggleDrawer(false)"></div>
 <div class="app">
-<aside class="side">
+<aside class="side" id="side">
+ <button class="drawerClose" aria-label="Close menu" onclick="toggleDrawer(false)">✕</button>
  <div class="brand"><div class="mark">+</div>
-  <h1>Dr Anuj Tyagi<br>Piles Fistula Clinic</h1><p>Billing &amp; Patient Ledger</p></div>
+  <h1>Star Health Care &amp; Lab</h1>
+  <p>Ayusanskriti Health Care Pvt. Ltd. · Estd 2008</p>
+  <p style="margin-top:6px">Dr Anuj Tyagi — B.A.M.S., Proctologist</p>
+  <p>Dr Payal Tyagi — MBBS, DGO (OPD, on call)</p>
+  <p style="margin-top:6px">Billing &amp; Patient Ledger</p></div>
  <nav class="nav" id="nav"></nav>
  <div class="foot">Private staff dashboard.<br>Demo — fictional data only.<br>Resets on refresh.</div>
 </aside>
@@ -168,14 +208,30 @@ const Rs=p=>"₹"+(p/100).toLocaleString("en-IN",{minimumFractionDigits:p%100?2:
 const today=new Date().toISOString().slice(0,10);
 let role="owner", view="dashboard", billSeq=1048, advSeq=212, patSeq=1042;
 let rates=[
- {id:"cons1",name:"First Consultation",price:50000},
- {id:"cons2",name:"Repeat Consultation",price:30000},
- {id:"follow",name:"Follow-up Visit",price:20000},
- {id:"dress",name:"Dressing",price:30000},
- {id:"proc",name:"Procedure (OPD)",price:450000},
- {id:"pkg",name:"Surgery Package",price:2500000},
- {id:"med",name:"Medicine",price:45000},
- {id:"consu",name:"Consumable",price:15000}];
+ {id:"cons1",cat:"Consultation",name:"First Consultation",price:50000},
+ {id:"cons2",cat:"Consultation",name:"Repeat Consultation",price:30000},
+ {id:"follow",cat:"Consultation",name:"Follow-up Visit",price:20000},
+ {id:"online",cat:"Consultation",name:"Online Consultation",price:50000},
+ {id:"piles",cat:"Proctology",name:"Piles Treatment",price:1500000},
+ {id:"fistula",cat:"Proctology",name:"Fistula Treatment",price:2000000},
+ {id:"fissure",cat:"Proctology",name:"Fissure Treatment",price:800000},
+ {id:"sclero",cat:"Proctology",name:"Sclerotherapy",price:350000},
+ {id:"rf",cat:"Proctology",name:"Radio Frequency Treatment",price:600000},
+ {id:"procto",cat:"Proctology",name:"Digital Proctoscopy",price:100000},
+ {id:"dress",cat:"Proctology",name:"Dressing",price:30000},
+ {id:"proc",cat:"Proctology",name:"Procedure (OPD)",price:450000},
+ {id:"pkg",cat:"Proctology",name:"Surgery Package",price:2500000},
+ {id:"leech",cat:"Ayurveda & Panchkarma",name:"Leech Therapy",price:120000},
+ {id:"wound",cat:"Ayurveda & Panchkarma",name:"Chronic Wound Management",price:150000},
+ {id:"panchpain",cat:"Ayurveda & Panchkarma",name:"Pain Management by Panchkarma",price:180000},
+ {id:"cupping",cat:"Ayurveda & Panchkarma",name:"Cupping Therapy",price:80000},
+ {id:"nasal",cat:"Ayurveda & Panchkarma",name:"Nasal Polyp Treatment",price:250000},
+ {id:"panch",cat:"Ayurveda & Panchkarma",name:"Ayurvedic Panchkarma",price:300000},
+ {id:"physio",cat:"Therapy & Wellness",name:"Physiotherapy & Exercise",price:60000},
+ {id:"yoga",cat:"Therapy & Wellness",name:"Yoga & Meditation",price:40000},
+ {id:"lab",cat:"Lab",name:"Lab Tests",price:70000},
+ {id:"med",cat:"Pharmacy & Consumables",name:"Medicine",price:45000},
+ {id:"consu",cat:"Pharmacy & Consumables",name:"Consumable",price:15000}];
 let patients=[
  {id:"PAT-1031",name:"Ramesh Kumar",age:46,mobile:"98XXXXXX21",credit:0},
  {id:"PAT-1034",name:"Sunita Devi",age:39,mobile:"97XXXXXX08",credit:500000},
@@ -203,7 +259,13 @@ let log=[
  ["09:40","Cashier","BILL-1043 paid ₹500 Cash"],
  ["10:05","Owner","Concession ₹1,000 approved on BILL-1044"],
  ["10:31","Cashier","Advance ADV-0210 ₹5,000 received (UPI)"]];
-let settings={billType:"Receipt",clinic:"Dr Anuj Tyagi Piles Fistula Clinic",gstin:""};
+let settings={billType:"Receipt",clinic:"Star Health Care & Lab",
+ company:"Ayusanskriti Health Care Pvt. Ltd. · Estd 2008",
+ address:"P-86, Sec-23, Sanjay Nagar, Near P-Block Chowk, ALT Centre, Ghaziabad",
+ doctor1:"Dr Anuj Tyagi — B.A.M.S., Proctologist",
+ doctor2:"Dr Payal Tyagi — MBBS, DGO (OPD only, on call)",
+ timings:"Morning 10 AM–2 PM · Evening 5:30–8 PM · Sunday evening closed",
+ phone:"to be confirmed",website:"pilesfistulaclinic.com / lifewin.co",gstin:""};
 const pat=id=>patients.find(p=>p.id===id);
 const dueOf=b=>b.status==="cancelled"?0:b.total-b.paid;
 const nowT=()=>new Date().toTimeString().slice(0,5);
@@ -219,7 +281,12 @@ dues:["Dues","Outstanding balances, collected in one tap"],bills:["Bills","All b
 reports:["Reports","Daily summary by payment mode and service"],ratecard:["Rate Card","Rates managed by the doctor"],
 staff:["Staff & Roles","Who can do what"],log:["Activity Log","Every action recorded — nothing can be deleted"],
 settings:["Settings","Bill type, clinic details and privacy notice"]};
-function go(v){view=v;document.getElementById("nav").innerHTML=NAV.map(n=>
+function toggleDrawer(open){document.getElementById("side").classList.toggle("open",open);
+ document.getElementById("drawerBack").classList.toggle("open",open);
+ document.body.classList.toggle("drawerOpen",open);
+ document.getElementById("burger").setAttribute("aria-expanded",open)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){toggleDrawer(false);closeSheet()}});
+function go(v){view=v;toggleDrawer(false);document.getElementById("nav").innerHTML=NAV.map(n=>
  `<button class="${v===n[0]?"on":""}" onclick="go('${n[0]}')"><i></i>${n[1]}</button>`).join("");
  document.getElementById("pageTitle").textContent=TITLES[v][0];
  document.getElementById("pageSub").textContent=TITLES[v][1];
@@ -237,7 +304,8 @@ function stats(){const coll=payments.filter(p=>p.date===today).reduce((s,p)=>s+p
 function vDash(){const s=stats();const dues=bills.filter(b=>dueOf(b)>0);
  document.getElementById("view").innerHTML=`
  <div class="heroStrip"><div><h3>Clinic billing, under control.</h3>
- <p>Every rupee tracked — billed, collected and advance stay separate, always.</p></div>
+ <p>Every rupee tracked — billed, collected and advance stay separate, always.</p>
+ <p style="margin-top:6px">${settings.timings} · Online consultation available · Medical policies accepted</p></div>
  <div class="acts"><button class="btn" onclick="go('newbill')">+ New Bill</button>
  <button class="btn2" onclick="go('dues')">Collect Dues</button></div></div>
  <div class="grid cards">
@@ -257,7 +325,7 @@ function vDash(){const s=stats();const dues=bills.filter(b=>dueOf(b)>0);
    <button class="btn2" onclick="go('advances')">Record Advance</button></div></div>
   <div><div class="card"><h3 class="sec">Payment mix today</h3>
    ${Object.entries(s.modes).map(([m,a])=>`<div class="modeRow"><span>${m}</span><b>${Rs(a)}</b></div>
-    <div class="bar"><i style="width:${s.coll?Math.round(a/s.coll*100):0}%;background:${m==="Cash"?"var(--teal)":m==="UPI"?"var(--red)":"var(--amber)"}"></i></div>`).join("")}
+    <div class="bar"><i style="width:${s.coll?Math.round(a/s.coll*100):0}%;background:${m==="Cash"?"var(--teal)":m==="UPI"?"#38618c":"var(--amber)"}"></i></div>`).join("")}
    <p class="muted">Pending or failed UPI is never counted as collection.</p></div>
   <div class="card mt"><h3 class="sec">Daily Close</h3>
    <div class="modeRow"><span>Cash as per system</span><b>${Rs(s.modes.Cash)}</b></div>
@@ -312,7 +380,8 @@ function vBill(){draft={lines:[{rate:"cons1",qty:1}]};
  renderLines()}
 function renderLines(){document.getElementById("bLines").innerHTML=draft.lines.map((l,i)=>`
  <div class="lineRow"><div><label>Service</label><select onchange="draft.lines[${i}].rate=this.value;billCalc()">
-  ${rates.map(r=>`<option value="${r.id}" ${r.id===l.rate?"selected":""}>${r.name} — ${Rs(r.price)}</option>`).join("")}</select></div>
+  ${[...new Set(rates.map(r=>r.cat))].map(c=>`<optgroup label="${c}">${
+   rates.filter(r=>r.cat===c).map(r=>`<option value="${r.id}" ${r.id===l.rate?"selected":""}>${r.name} — ${Rs(r.price)}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div><label>Qty</label><input type="number" min="1" value="${l.qty}" onchange="draft.lines[${i}].qty=Math.max(1,+this.value||1);billCalc()"></div>
  <div><label>Amount</label><input disabled value="${Rs(rates.find(r=>r.id===l.rate).price*l.qty)}"></div>
  <button class="btn2 btnS" onclick="draft.lines.splice(${i},1);if(!draft.lines.length)draft.lines=[{rate:'cons1',qty:1}];renderLines()">✕</button></div>`).join("");
@@ -440,7 +509,7 @@ function doCollect(no){const b=bills.find(x=>x.no===no);
  const mode=document.getElementById("cMode").value;
  b.paid+=amt;b.status=dueOf(b)===0?"paid":"partial";
  payments.push({bill:no,pat:b.pat,amt,mode,date:today});
- addLog(no+" par "+Rs(amt)+" collect ("+mode+")");
+ addLog(no+" — "+Rs(amt)+" collected ("+mode+")");
  closeSheet();toast(Rs(amt)+" received — "+(dueOf(b)?"balance "+Rs(dueOf(b)):"bill paid in full"));go(view)}
 /* ---- Bills / receipt ---- */
 function vBills(){document.getElementById("view").innerHTML=`<div class="card">
@@ -453,15 +522,37 @@ function vBills(){document.getElementById("view").innerHTML=`<div class="card">
  <p class="muted mt">Cancellation is owner-only, with a reason. Cancelled numbers are never reused and bills are never deleted.</p></div>`}
 function cancelBill(no){const b=bills.find(x=>x.no===no);b.status="cancelled";
  addLog(no+" cancelled by owner");toast(no+" cancelled — number will not be reused");go("bills")}
-function receiptModal(b,reprint){openSheet(`
+function amtWords(p){let n=Math.round(p/100);if(!n)return "Zero rupees only";
+ const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve",
+ "Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+ const t=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+ const two=x=>x<20?a[x]:t[Math.floor(x/10)]+(x%10?" "+a[x%10]:"");
+ const three=x=>(Math.floor(x/100)?a[Math.floor(x/100)]+" Hundred"+(x%100?" ":""):"")+(x%100?two(x%100):"");
+ let out="";const cr=Math.floor(n/1e7);n%=1e7;const lk=Math.floor(n/1e5);n%=1e5;
+ const th=Math.floor(n/1e3);n%=1e3;
+ if(cr)out+=three(cr)+" Crore ";if(lk)out+=two(lk)+" Lakh ";
+ if(th)out+=two(th)+" Thousand ";if(n)out+=three(n);
+ return out.trim()+" rupees only"}
+function receiptModal(b,reprint){const pays=payments.filter(x=>x.bill===b.no);
+ const payLine=pays.length?pays.map(x=>x.mode+" "+Rs(x.amt)).join(" · "):"—";openSheet(`
  <div class="noPrint rowFlex" style="margin-bottom:12px"><b>Receipt preview</b>
  <span><button class="btn2 btnS" onclick="document.getElementById('rc').classList.remove('thermal')">A4</button>
  <button class="btn2 btnS" onclick="document.getElementById('rc').classList.add('thermal')">Thermal</button>
  <button class="btn btnS" onclick="window.print()">Print</button></span></div>
  <div class="receipt" id="rc">
   <div class="rh"><h4>${settings.clinic}</h4>
-  <div>${settings.billType}${settings.gstin?" · GSTIN "+settings.gstin:""} · ${b.no}${reprint?" · REPRINT":""}</div>
-  <div>${b.date} · ${pat(b.pat).name} (${b.pat})</div></div>
+  <div>${settings.company}</div>
+  <div>${settings.address}</div>
+  <div>${settings.doctor1} · ${settings.doctor2}</div>
+  <div>${settings.timings}</div>
+  <div>Phone: ${settings.phone} · ${settings.website}</div>
+  <div style="margin-top:6px"><b>${settings.billType}</b>${reprint?" · REPRINT":""}${settings.gstin?" · GSTIN "+settings.gstin:""}</div></div>
+  <div class="rmeta">
+   <div><b>Receipt No:</b> ${b.no}</div><div><b>Date:</b> ${b.date}</div>
+   <div><b>Patient:</b> ${pat(b.pat).name}</div><div><b>Patient ID:</b> ${b.pat}</div>
+   <div><b>Payment:</b> ${payLine}</div>
+   <div><b>Status:</b> ${b.status==="paid"?"Paid in full":b.status==="partial"?"Part paid":b.status}</div>
+  </div>
   <table><tr><th>Service</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
   ${b.items.map(i=>`<tr><td>${i[0]}</td><td class="num">${i[1]}</td><td class="num">${Rs(i[2])}</td>
   <td class="num">${Rs(i[1]*i[2])}</td></tr>`).join("")}
@@ -470,8 +561,11 @@ function receiptModal(b,reprint){openSheet(`
   <tr><td>Paid</td><td></td><td></td><td class="num">${Rs(b.paid)}</td></tr>
   ${dueOf(b)>0?`<tr><td><b>Balance due</b></td><td></td><td></td><td class="num"><b>${Rs(dueOf(b))}</b></td></tr>`:""}
   </table>
+  <div class="rwords"><b>Amount in words:</b> ${amtWords(b.total)}</div>
+  <div class="rsign"><span>Received with thanks</span>
+  <span class="line">Authorised signature</span></div>
   <div class="rf">Thank you. This receipt is for billing only and does not contain any treatment or
-  diagnosis information. DEMO — fictional data.</div></div>
+  diagnosis information. Please keep it for your records. DEMO — fictional data.</div></div>
  <div class="noPrint mt"><button class="btn" onclick="closeSheet();go('dashboard')">Go to Dashboard</button>
  <button class="btn2" onclick="closeSheet();go('newbill')">Another Bill</button></div>`)}
 /* ---- Reports / rates / staff / log / settings ---- */
@@ -491,8 +585,10 @@ function vReports(){const s=stats();const svc={};
  </div></div>`}
 function vRates(){document.getElementById("view").innerHTML=`<div class="card">
  <h3 class="sec">Rate card ${role==="owner"?"":"(owner only)"}</h3>
- <table><tr><th>Service</th><th class="num">Rate (₹)</th><th></th></tr>
- ${rates.map((r,i)=>`<tr><td>${r.name}</td>
+ <div class="note" style="margin-bottom:14px">Treatments as listed by the clinic. Rates shown are
+ <b>demo rates</b> — final rates will be confirmed by the clinic before go-live.</div>
+ <table><tr><th>Service</th><th class="num">Demo rate (₹)</th><th></th></tr>
+ ${rates.map((r,i)=>`${i===0||rates[i-1].cat!==r.cat?`<tr><td colspan="3" style="background:#f3ecdc;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12px">${r.cat}</td></tr>`:""}<tr><td>${r.name}</td>
  <td class="num"><input style="width:130px;text-align:right" type="number" min="0"
   value="${r.price/100}" id="rate${i}" ${role==="owner"?"":"disabled"}></td>
  <td class="num"><button class="btn2 btnS" ${role==="owner"?"":"disabled"}
@@ -515,11 +611,25 @@ function vLog(){document.getElementById("view").innerHTML=`<div class="card">
 function vSettings(){document.getElementById("view").innerHTML=`<div class="grid two">
  <div class="card"><h3 class="sec">Billing settings</h3><div class="form">
   <div class="full"><label>Clinic name</label><input id="sClinic" value="${settings.clinic}"></div>
+  <div class="full"><label>Company</label><input id="sCompany" value="${settings.company}"></div>
+  <div class="full"><label>Address</label><input id="sAddress" value="${settings.address}"></div>
+  <div class="full"><label>Doctor 1</label><input id="sDoc1" value="${settings.doctor1}"></div>
+  <div class="full"><label>Doctor 2</label><input id="sDoc2" value="${settings.doctor2}"></div>
+  <div class="full"><label>Timings</label><input id="sTimings" value="${settings.timings}"></div>
+  <div><label>Phone</label><input id="sPhone" value="${settings.phone}"></div>
+  <div><label>Website</label><input id="sWebsite" value="${settings.website}"></div>
   <div><label>Bill type</label><select id="sType">
    ${["Receipt","Bill of Supply","Tax Invoice"].map(t=>
     `<option ${settings.billType===t?"selected":""}>${t}</option>`).join("")}</select></div>
   <div><label>GSTIN (if applicable)</label><input id="sGst" value="${settings.gstin}" placeholder="Confirm with your CA"></div></div>
   <button class="btn mt" onclick="settings.clinic=document.getElementById('sClinic').value;
+   settings.company=document.getElementById('sCompany').value;
+   settings.address=document.getElementById('sAddress').value;
+   settings.doctor1=document.getElementById('sDoc1').value;
+   settings.doctor2=document.getElementById('sDoc2').value;
+   settings.timings=document.getElementById('sTimings').value;
+   settings.phone=document.getElementById('sPhone').value;
+   settings.website=document.getElementById('sWebsite').value;
    settings.billType=document.getElementById('sType').value;
    settings.gstin=document.getElementById('sGst').value.trim();
    addLog('Settings updated');toast('Settings saved')">Save Settings</button>
