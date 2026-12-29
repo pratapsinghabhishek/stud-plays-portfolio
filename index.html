@@ -227,80 +227,28 @@ footer{padding:34px 0 110px;text-align:left}
 .wa-float:hover{transform:translateY(-3px)}
 .wa-float:active{transform:scale(.95)}
 .pull-outline{position:absolute;inset:24px 8px;border:2px solid rgba(116,181,249,0);border-radius:20px;pointer-events:none;z-index:6}
-h2 .tch{opacity:0}
+h2 .tch{opacity:0;white-space:pre-wrap}
 h2.typed .tch{opacity:1}
 html.anim h2[data-type]{opacity:0}
 html.anim h2[data-type].typing,html.anim h2[data-type].typed{opacity:1}
 @media(max-width:760px){.sec{padding:64px 0 52px}.wbody p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
 
-/* ===== background polish: Indian Noir light (29 Dec 2026) =====
-   Kaala background zinda karo: garam roshni ke naram dhaabe dheere sarakte hue,
-   halki grain, bareek dot-grid. Sirf transform/opacity animation, koi JS nahi.
-   Rang brand ke hi hain (sindoor laal, peach, kesariya) — purple/orb slop nahi. */
-body{background-image:none}
-.bg-aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--ink)}
-.bg-aurora i{position:absolute;border-radius:50%;display:block;will-change:transform}
-.bg-aurora .b1{width:72vmax;height:72vmax;left:-18vmax;top:-30vmax;
-  background:radial-gradient(circle,rgba(243,78,63,.26),rgba(243,78,63,.09) 42%,transparent 68%);
-  animation:drift1 27s ease-in-out infinite alternate}
-.bg-aurora .b2{width:60vmax;height:60vmax;right:-22vmax;top:8vmax;
-  background:radial-gradient(circle,rgba(255,171,137,.16),rgba(255,171,137,.06) 45%,transparent 70%);
-  animation:drift2 34s ease-in-out infinite alternate}
-.bg-aurora .b3{width:56vmax;height:56vmax;left:22vmax;bottom:-34vmax;
-  background:radial-gradient(circle,rgba(213,166,93,.17),rgba(213,166,93,.06) 45%,transparent 70%);
-  animation:drift3 41s ease-in-out infinite alternate}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(9vmax,7vmax,0) scale(1.14)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-8vmax,10vmax,0) scale(.94)}}
-@keyframes drift3{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-10vmax,-8vmax,0) scale(1.16)}}
-.bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(rgba(246,234,219,.055) 1px,transparent 1.5px);
-  background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%);
-          mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%)}
-.bg-grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-/* content roshni ke upar */
+/* ===== background: Vigyapan Ki Deewar (Abhishek choice, 29 Dec 2026) =====
+   Matte kagaz, halke poster fragment, registration mark — canvas par.
+   Gradient dhaabe/shine hata diye. Idle shaant, reduced-motion sthir. */
+body{background-image:none;background:#141013}
+#bgDeewar{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 .hero,.sec,.marquee,footer{position:relative;z-index:2}
-.sec{z-index:2}
-/* har section ka rang-mood: upar se halki garam roshni */
-.sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-#work::before{background:radial-gradient(880px 460px at 88% -6%,rgba(255,171,137,.13),transparent 65%)}
-#services::before{background:radial-gradient(880px 460px at 6% -6%,rgba(243,78,63,.14),transparent 65%)}
-#process::before{background:radial-gradient(820px 440px at 50% -8%,rgba(213,166,93,.12),transparent 65%)}
-#pricing::before{background:radial-gradient(920px 500px at 50% -4%,rgba(213,166,93,.17),transparent 68%)}
-#faq::before{background:radial-gradient(820px 440px at 92% -6%,rgba(255,171,137,.10),transparent 65%)}
-#contact::before{background:radial-gradient(900px 520px at 50% 0%,rgba(243,78,63,.16),transparent 68%)}
-/* heading par kabhi-kabhi shiny sweep */
-h1 .accent{background:linear-gradient(100deg,var(--red) 38%,#FFC4A3 50%,var(--red) 62%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  animation:shine 7s ease-in-out infinite}
-.sec-head h2{background:linear-gradient(100deg,var(--ivory) 40%,#FFD9BE 50%,var(--ivory) 60%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  animation:shine 9s ease-in-out infinite}
-@keyframes shine{0%,55%{background-position:115% 0}85%,100%{background-position:-15% 0}}
-/* card kinare garam glow hover/tap par */
 .wcard,.scard,.pcard{transition:border-color .3s,box-shadow .35s}
 .wcard:hover,.wcard:active,.scard:hover,.scard:active,.pcard:hover,.pcard:active{
   border-color:rgba(255,171,137,.65);
-  box-shadow:0 0 0 1px rgba(255,171,137,.25),0 18px 44px rgba(243,78,63,.16)}
-.pcard.hot{box-shadow:0 0 0 1px rgba(243,78,63,.25),0 22px 54px rgba(243,78,63,.18)}
-/* phone: kam dhaabe, halka kaam */
-@media(max-width:760px){
-  .bg-aurora .b3{display:none}
-  .bg-aurora .b1{width:96vmax;height:96vmax}
-  .bg-aurora .b2{width:84vmax;height:84vmax}
-  .bg-grain{opacity:.04}
-}
-@media(prefers-reduced-motion:reduce){
-  .bg-aurora i,h1 .accent,.sec-head h2{animation:none}
-}
+  box-shadow:0 0 0 1px rgba(255,171,137,.25),0 18px 44px rgba(0,0,0,.45)}
+.pcard.hot{box-shadow:0 0 0 1px rgba(243,78,63,.25),0 22px 54px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div class="bg-aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="bg-dots" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div>
+<canvas id="bgDeewar" aria-hidden="true"></canvas>
 
 <header>
   <a class="brand" href="#" id="brand"><img src="data:image/webp;base64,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" alt="Vigyapanwallah logo"><span><span class="v">V</span>igyapanwallah</span></a>
@@ -953,7 +901,7 @@ function placeItems(tasks,items,cursorNames,start,per,fromFn){
 }
 function typeHeading(tasks,h2,start){
   var text=h2.textContent;h2.setAttribute('aria-label',text);h2.classList.add('typing');
-  h2.innerHTML=text.split('').map(function(c){return '<span class="tch" aria-hidden="true">'+(c===' '?'&nbsp;':c)+'</span>';}).join('');
+  h2.innerHTML=text.split('').map(function(c){return '<span class="tch" aria-hidden="true">'+(c===' '?' ':c)+'</span>';}).join('');
   var chars=[].slice.call(h2.querySelectorAll('.tch'));
   var pos=chars.map(function(s){var r=s.getBoundingClientRect();return{x:r.right,y:r.bottom-4};});
   var cur=window.__vw.makeCursor('Copy'),dur=Math.min(520,Math.max(300,text.length*15)),last=-1;
@@ -1081,6 +1029,112 @@ if(anim&&window.__vw){
   var pl=document.getElementById('procLine');if(pl)pl.style.transform='scaleX(1)';
 }
 
+})();
+</script>
+
+<script>
+/* Vigyapan Ki Deewar background — preview-canvas-deewar se, poori site par.
+   Har section-band me alag poster shabd; mouse par parat shift, touch par kone uthe.
+   Idle par rAF band; reduced-motion par ek static frame. */
+(function(){
+"use strict";
+var cv=document.getElementById('bgDeewar'); if(!cv)return;
+var ctx=cv.getContext('2d');
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,DPR=1,layers=[],grain=null;
+var pointer={x:-9999,y:-9999,active:false};
+var px=0,py=0,lift=0,running=false,raf=0,last=0,scrollYv=scrollY,frames=0,ftSum=0,ftMax=0;
+window.__bgStats={count:0,avgFrameMs:0,maxFrameMs:0,frames:0,running:false};
+var SETS=[
+ [['VIGYAPAN','EST. DELHI'],['DIKHOGE','TABHI TO BIKOGE'],['POSTER','No. 07'],['WALLAH','AGENCY']],
+ [['KAAM','12 PROJECTS'],['WEBSITE','QR ORDERING'],['DEMO','PEHLE DEKHO'],['LIVE','ASLI SITE']],
+ [['SOCIAL','MEDIA'],['GROWTH','STRATEGY'],['WHATSAPP','AUTOMATION'],['SEVA','HAR MAHINA']],
+ [['SAMJHO','PEHLA KADAM'],['BANAO','DESIGN + CODE'],['DIKHAO','PREVIEW FREE'],['BECHO','ENQUIRY AAYE']],
+ [['DAAM','SAAF-SUTHRA'],['CARE','999 / MAHINA'],['OFFER','PEHLA PREVIEW'],['FREE','PASAND AAYE TAB']],
+ [['SAWAAL','POOCHHO'],['JAWAAB','SEEDHA'],['BHAROSA','KAAM BOLEGA'],['NO. 01','DELHI']],
+ [['BAAT','KARO'],['SHURU','AAJ SE'],['DIKHOGE','TABHI BIKOGE'],['VIGYAPAN','WALLAH']]
+];
+var TONES=['rgba(213,166,93,0.10)','rgba(243,78,63,0.09)','rgba(255,171,137,0.08)','rgba(246,234,219,0.06)'];
+var POS=[[-.06,.04,.52,.42,-3,6],[.55,-.02,.55,.46,2.4,4],[.62,.56,.48,.40,-1.8,5],[-.10,.60,.44,.38,2,3]];
+function makeGrain(){grain=document.createElement('canvas');grain.width=grain.height=140;
+  var g=grain.getContext('2d'),im=g.createImageData(140,140);
+  for(var i=0;i<im.data.length;i+=4){var v=14+Math.random()*22;im.data[i]=v+6;im.data[i+1]=v;im.data[i+2]=v-2;im.data[i+3]=255;}
+  g.putImageData(im,0,0);}
+function init(){
+  if(!grain)makeGrain();
+  layers=[];
+  var docH=Math.max(document.documentElement.scrollHeight,innerHeight);
+  var band=Math.max(innerHeight*0.92,620);
+  var bands=Math.ceil(docH/band)+1;
+  for(var b=0;b<bands;b++){
+    var set=SETS[Math.min(b,SETS.length-1)];
+    for(var j=0;j<4;j++){
+      var q=POS[(j+b)%4];
+      layers.push({docY:b*band,fx:q[0],fy:q[1],fw:q[2],fh:q[3],rot:q[4],depth:q[5],
+        word:set[j][0],sub:set[j][1],tone:TONES[(j+b)%4]});
+    }
+  }
+}
+function regMark(x,y){ctx.strokeStyle='rgba(246,234,219,0.28)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x-11,y);ctx.lineTo(x+11,y);ctx.moveTo(x,y-11);ctx.lineTo(x,y+11);ctx.stroke();}
+function tick(k){
+  var tx=pointer.active?(pointer.x/W-.5):0, ty=pointer.active?(pointer.y/H-.5):0;
+  var f=0.06*Math.max(k,0.4);
+  px+=(tx-px)*f; py+=(ty-py)*f;
+  lift+=((pointer.active?1:0)-lift)*0.08*Math.max(k,0.4);
+  ctx.fillStyle='#141013';ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=.5;ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+  var band=Math.max(H*0.92,620);
+  for(var i=0;i<layers.length;i++){var L=layers[i];
+    /* parallax: poster deewar content se dheere sarakti hai */
+    var baseY=L.docY-scrollYv*0.94;
+    var x=L.fx*W-px*L.depth*2, y=baseY+L.fy*band-py*L.depth*2;
+    var w=L.fw*W, h=L.fh*band;
+    if(y+h<-80||y>H+80)continue;
+    ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(L.rot*Math.PI/180);
+    ctx.fillStyle=L.tone;ctx.fillRect(-w/2,-h/2,w,h);
+    ctx.strokeStyle='rgba(246,234,219,0.10)';ctx.strokeRect(-w/2,-h/2,w,h);
+    ctx.fillStyle='rgba(246,234,219,0.075)';
+    ctx.font='850 '+Math.round(w*0.24)+'px system-ui,sans-serif';
+    ctx.fillText(L.word,-w/2+14,h*0.08,w-20);
+    ctx.font='700 11px ui-monospace,Menlo,monospace';ctx.fillStyle='rgba(255,171,137,0.30)';
+    ctx.fillText(L.sub,-w/2+16,h*0.08+26);
+    if(pointer.active&&Math.hypot(pointer.x-(x+w),pointer.y-(y+h))<260){
+      var fl=lift*26;
+      ctx.fillStyle='rgba(246,234,219,0.16)';
+      ctx.beginPath();ctx.moveTo(w/2,h/2-fl);ctx.lineTo(w/2-fl,h/2);ctx.lineTo(w/2-fl,h/2-fl);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(246,234,219,0.25)';ctx.beginPath();ctx.moveTo(w/2,h/2-fl);ctx.lineTo(w/2-fl,h/2);ctx.stroke();}
+    ctx.restore();
+  }
+  regMark(34,H*0.30);regMark(W-34,H*0.72);regMark(W*0.86,54);
+  var settled=Math.abs(tx-px)<0.001&&Math.abs(ty-py)<0.001&&!pointer.active&&lift<0.01;
+  return !settled;
+}
+function resize(){DPR=Math.min(devicePixelRatio||1,innerWidth<700?1.5:1.25);
+  W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);init();tick(0);}
+var rzT=0;
+addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(resize,150);});
+addEventListener('scroll',function(){scrollYv=scrollY;wake();},{passive:true});
+var idleT=0;
+addEventListener('pointermove',function(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;wake();clearTimeout(idleT);idleT=setTimeout(function(){pointer.active=false;wake();},900);},{passive:true});
+addEventListener('pointerdown',function(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;wake();},{passive:true});
+addEventListener('pointerup',function(){setTimeout(function(){pointer.active=false;wake();},500);},{passive:true});
+document.addEventListener('pointerleave',function(){pointer.active=false;wake();});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else wake();});
+function loop(t){if(!running)return;var dt=Math.min(50,t-last||16.7);last=t;
+  var s=performance.now();var cont=tick(dt/16.7);var ft=performance.now()-s;
+  frames++;ftSum+=ft;ftMax=Math.max(ftMax,ft);
+  window.__bgStats={count:layers.length,avgFrameMs:+(ftSum/frames).toFixed(2),maxFrameMs:+ftMax.toFixed(2),frames:frames,running:running};
+  if(cont===false){running=false;window.__bgStats.running=false;return;}
+  raf=requestAnimationFrame(loop);}
+function wake(){if(running||reduced||document.hidden)return;running=true;last=performance.now();raf=requestAnimationFrame(loop);}
+function stop(){running=false;cancelAnimationFrame(raf);}
+resize();
+if(reduced){tick(0);}else wake();
+/* doc height badle (images/sections build) to band dobara */
+setTimeout(function(){init();tick(0);},2600);
 })();
 </script>
 </body>
