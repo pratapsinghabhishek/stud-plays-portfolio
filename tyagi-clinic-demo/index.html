@@ -166,8 +166,14 @@ padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
 body.drawerOpen{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-@media print{body>*{display:none}.modal{position:static;background:none;padding:0}
-.modal .sheet{box-shadow:none;max-height:none}.noPrint{display:none!important}}
+@media print{body{background:#fff}
+.mobileBar,.drawerBack,.app,.toast,.csPop,.csBack{display:none!important}
+.modal{position:static;display:block!important;background:none;padding:0}
+.modal .sheet{box-shadow:none;max-height:none;overflow:visible;max-width:none;
+width:auto;padding:0;border-radius:0;background:#fff}
+.noPrint{display:none!important}
+.receipt{border:0;border-radius:0}
+@page{margin:12mm}}
 
 /* --- custom themed dropdowns (no native select) --- */
 .csel{position:relative}
@@ -234,7 +240,7 @@ body.drawerOpen{overflow:hidden}
   <p>Dr Payal Tyagi — MBBS, DGO (OPD, on call)</p>
   <p style="margin-top:6px">Billing &amp; Patient Ledger</p></div>
  <nav class="nav" id="nav"></nav>
- <div class="foot">Private staff dashboard.<br>Demo — fictional data only.<br>Resets on refresh.</div>
+ <div class="foot">Private staff dashboard.<br>Demo — fictional data only.<br>Resets on refresh.<br>Login, database, backup &amp; medicine inventory come in the live version.</div>
 </aside>
 <main class="main">
  <div class="top"><div><h2 id="pageTitle">Dashboard</h2>
@@ -290,13 +296,13 @@ let patients=[
  {id:"PAT-1040",name:"Anil Verma",age:44,mobile:"98XXXXXX90",credit:200000},
  {id:"PAT-1041",name:"Kavita Singh",age:35,mobile:"95XXXXXX33",credit:0}];
 let bills=[
- {no:"BILL-1043",pat:"PAT-1031",date:today,items:[["First Consultation",1,50000]],disc:0,total:50000,paid:50000,status:"paid"},
+ {no:"BILL-1043",pat:"PAT-1031",date:today,items:[["First Consultation",1,30000]],disc:0,total:30000,paid:30000,status:"paid"},
  {no:"BILL-1044",pat:"PAT-1034",date:today,items:[["Surgery Package",1,2500000],["Medicine",1,45000]],disc:100000,total:2445000,paid:1500000,status:"partial"},
  {no:"BILL-1045",pat:"PAT-1036",date:today,items:[["Dressing",1,30000],["Medicine",1,45000]],disc:0,total:75000,paid:0,status:"due"},
  {no:"BILL-1046",pat:"PAT-1038",date:today,items:[["Repeat Consultation",1,30000]],disc:0,total:30000,paid:30000,status:"paid"},
  {no:"BILL-1047",pat:"PAT-1040",date:today,items:[["Procedure (OPD)",1,450000]],disc:0,total:450000,paid:250000,status:"partial"}];
 let payments=[
- {bill:"BILL-1043",pat:"PAT-1031",amt:50000,mode:"Cash",date:today},
+ {bill:"BILL-1043",pat:"PAT-1031",amt:30000,mode:"Cash",date:today},
  {bill:"BILL-1044",pat:"PAT-1034",amt:1000000,mode:"UPI",date:today},
  {bill:"BILL-1044",pat:"PAT-1034",amt:500000,mode:"Cash",date:today},
  {bill:"BILL-1046",pat:"PAT-1038",amt:30000,mode:"UPI",date:today},
@@ -306,7 +312,7 @@ let advances=[
  {no:"ADV-0211",pat:"PAT-1040",amt:200000,mode:"Cash",date:today,used:0}];
 let log=[
  ["09:12","Reception","Patient PAT-1041 Kavita Singh registered"],
- ["09:40","Cashier","BILL-1043 paid ₹500 Cash"],
+ ["09:40","Cashier","BILL-1043 paid ₹300 Cash"],
  ["10:05","Owner","Concession ₹1,000 approved on BILL-1044"],
  ["10:31","Cashier","Advance ADV-0210 ₹5,000 received (UPI)"]];
 let settings={billType:"Receipt",clinic:"Star Health Care & Lab",
@@ -428,14 +434,16 @@ function go(v){view=v;toggleDrawer(false);document.getElementById("nav").innerHT
  document.getElementById("pageSub").textContent=TITLES[v][1];
  ({dashboard:vDash,newbill:vBill,patients:vPatients,advances:vAdv,dues:vDues,bills:vBills,
    reports:vReports,ratecard:vRates,staff:vStaff,log:vLog,settings:vSettings}[v])();
+ if(v==="settings"&&role!=="owner"){const bb=document.getElementById("sTypeBtn");
+  if(bb){bb.disabled=true;bb.style.opacity=".45";bb.style.cursor="not-allowed"}}
  window.scrollTo(0,0)}
 function setRole(r){role=r;document.querySelectorAll("#roleSeg button").forEach(b=>b.classList.toggle("on",b.dataset.role===r));toast("Viewing as "+(r==="owner"?"Doctor / Owner":r==="cashier"?"Cashier":"Reception")+" — permissions updated");go(view)}
 const canDiscount=()=>role==="owner", canPay=()=>role!=="reception";
-function stats(){const coll=payments.filter(p=>p.date===today).reduce((s,p)=>s+p.amt,0);
+function stats(){const coll=payments.filter(p=>p.date===today&&!p.void).reduce((s,p)=>s+p.amt,0);
  const billed=bills.filter(b=>b.date===today&&b.status!=="cancelled").reduce((s,b)=>s+b.total,0);
  const out=bills.reduce((s,b)=>s+dueOf(b),0);
  const adv=patients.reduce((s,p)=>s+p.credit,0);
- const modes={Cash:0,UPI:0,Card:0};payments.filter(p=>p.date===today).forEach(p=>modes[p.mode]+=p.amt);
+ const modes={Cash:0,UPI:0,Card:0};payments.filter(p=>p.date===today&&!p.void).forEach(p=>modes[p.mode]+=p.amt);
  return{coll,billed,out,adv,modes}}
 function vDash(){const s=stats();const dues=bills.filter(b=>dueOf(b)>0);
  document.getElementById("view").innerHTML=`
@@ -506,10 +514,11 @@ function vBill(){draft={lines:[{rate:"cons1",qty:1}]};
     <input id="bDisc" type="number" min="0" value="0" ${canDiscount()?"":"disabled"} oninput="billCalc()">
     ${canDiscount()?"":'<span class="muted">Owner only</span>'}</div>
    <div><label>Approved by</label><input id="bAppr" placeholder="Doctor\u2019s name" ${canDiscount()?"":"disabled"}></div>
-   <div><label>Cash (₹)</label><input id="bCash" type="number" min="0" value="0" oninput="billCalc()"></div>
-   <div><label>UPI (₹)</label><input id="bUpi" type="number" min="0" value="0" oninput="billCalc()"></div>
+   <div><label>Cash (₹)</label><input id="bCash" type="number" min="0" value="0" ${canPay()?"":"disabled"} oninput="billCalc()"></div>
+   <div><label>UPI (₹)</label><input id="bUpi" type="number" min="0" value="0" ${canPay()?"":"disabled"} oninput="billCalc()"></div>
    <div class="full"><label>Advance to adjust (₹) <span id="bCreditNote" class="muted"></span></label>
-    <input id="bAdv" type="number" min="0" value="0" oninput="billCalc()"></div>
+    <input id="bAdv" type="number" min="0" value="0" ${canPay()?"":"disabled"} oninput="billCalc()">
+    ${canPay()?"":'<span class="muted">Reception cannot accept payments — bill will be created as due for the cashier.</span>'}</div>
    <div class="full"><label>Reason (required for a free / ₹0 bill)</label>
     <input id="bReason" placeholder="e.g. dressing included in package"></div>
   </div>
@@ -530,11 +539,11 @@ function addLine(){draft.lines.push({rate:"dress",qty:1});renderLines()}
 function billMath(){const sub=draft.lines.reduce((s,l)=>s+rates.find(r=>r.id===l.rate).price*l.qty,0);
  const disc=Math.min(sub,Math.round((+document.getElementById("bDisc").value||0)*100));
  const total=sub-disc;
- const cash=Math.round((+document.getElementById("bCash").value||0)*100);
- const upi=Math.round((+document.getElementById("bUpi").value||0)*100);
+ const cash=canPay()?Math.round((+document.getElementById("bCash").value||0)*100):0;
+ const upi=canPay()?Math.round((+document.getElementById("bUpi").value||0)*100):0;
  const pid=csGet("bPat");
  const credit=pid?pat(pid).credit:0;
- const adv=Math.min(credit,total,Math.round((+document.getElementById("bAdv").value||0)*100));
+ const adv=canPay()?Math.min(credit,total,Math.round((+document.getElementById("bAdv").value||0)*100)):0;
  const paid=Math.min(total,cash+upi+adv);
  return{sub,disc,total,cash,upi,adv,credit,paid,due:total-paid,
   excess:Math.max(0,cash+upi+adv-total)}}
@@ -560,16 +569,17 @@ function saveBill(){const m=billMath();let pid=csGet("bPat");
  const no="BILL-"+(++billSeq);
  const items=draft.lines.map(l=>{const r=rates.find(x=>x.id===l.rate);return[r.name,l.qty,r.price]});
  const bill={no,pat:pid,date:today,items,disc:m.disc,total:m.total,paid:m.paid,
+  advUsed:m.adv,excessCredit:m.excess,
   status:m.due===0?"paid":m.paid>0?"partial":"due"};
  bills.unshift(bill);
- if(m.cash>0)payments.push({bill:no,pat:pid,amt:Math.min(m.cash,m.total),mode:"Cash",date:today});
- if(m.upi>0)payments.push({bill:no,pat:pid,amt:Math.min(m.upi,Math.max(0,m.total-m.cash)),mode:"UPI",date:today});
+ if(m.cash>0)payments.push({bill:no,pat:pid,amt:m.cash,mode:"Cash",date:today});
+ if(m.upi>0)payments.push({bill:no,pat:pid,amt:m.upi,mode:"UPI",date:today});
  if(m.adv>0){pat(pid).credit-=m.adv;
   let left=m.adv;advances.filter(a=>a.pat===pid&&a.amt>a.used).forEach(a=>{
    const use=Math.min(left,a.amt-a.used);a.used+=use;left-=use})}
  if(m.excess>0)pat(pid).credit+=m.excess;
- addLog(no+" created "+Rs(m.total)+" ("+pat(pid).name+")"+(m.disc?", discount "+Rs(m.disc):""));
- toast(no+" created — "+(m.due>0?"balance due "+Rs(m.due):"paid in full"));
+ addLog(no+" created "+Rs(m.total)+" ("+pat(pid).name+")"+(m.disc?", discount "+Rs(m.disc):"")+(m.excess>0?", excess "+Rs(m.excess)+" kept as credit":""));
+ toast(no+" created — "+(m.due>0?"balance due "+Rs(m.due):m.excess>0?"paid in full, "+Rs(m.excess)+" excess kept as credit":"paid in full"));
  receiptModal(bill)}
 /* ---- Patients / ledger ---- */
 function vPatients(){document.getElementById("view").innerHTML=`
@@ -587,7 +597,7 @@ function renderPatients(q){q=(q||"").toLowerCase();
   <td class="num"><button class="btn2 btnS" onclick="ledgerModal('${p.id}')">Ledger</button></td></tr>`}).join("")}</table>`
  :`<p class="muted">No patient found.</p>`}
 function ledgerModal(pid){const p=pat(pid);const pb=bills.filter(b=>b.pat===pid);
- const pp=payments.filter(x=>x.pat===pid);const pa=advances.filter(a=>a.pat===pid);
+ const pp=payments.filter(x=>x.pat===pid&&!x.void);const pa=advances.filter(a=>a.pat===pid);
  openSheet(`<h3>${p.name}</h3><p class="muted">${p.id} · age ${p.age} · ${p.mobile} ·
   credit <b>${Rs(p.credit)}</b></p>
  <h3 class="sec" style="margin-top:16px">Bills</h3>
@@ -646,13 +656,15 @@ function collectModal(no){const b=bills.find(x=>x.no===no);
  <div class="mt"><button class="btn3" onclick="doCollect('${no}')">Record Payment</button>
  <button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
 function doCollect(no){const b=bills.find(x=>x.no===no);
- const amt=Math.min(dueOf(b),Math.round((+document.getElementById("cAmt").value||0)*100));
+ if(!canPay()){toast("Reception cannot accept payments");return}
+ const amt=Math.round((+document.getElementById("cAmt").value||0)*100);
  if(amt<=0){toast("Enter an amount");return}
- const mode=csGet("cMode");
- b.paid+=amt;b.status=dueOf(b)===0?"paid":"partial";
+ const mode=csGet("cMode");const excess=Math.max(0,amt-dueOf(b));
+ b.paid+=Math.min(amt,dueOf(b));b.status=dueOf(b)===0?"paid":"partial";
+ if(excess>0){pat(b.pat).credit+=excess;b.excessCredit=(b.excessCredit||0)+excess}
  payments.push({bill:no,pat:b.pat,amt,mode,date:today});
- addLog(no+" — "+Rs(amt)+" collected ("+mode+")");
- closeSheet();toast(Rs(amt)+" received — "+(dueOf(b)?"balance "+Rs(dueOf(b)):"bill paid in full"));go(view)}
+ addLog(no+" — "+Rs(amt)+" collected ("+mode+")"+(excess>0?", excess "+Rs(excess)+" kept as credit":""));
+ closeSheet();toast(Rs(amt)+" received — "+(dueOf(b)?"balance "+Rs(dueOf(b)):excess>0?"bill paid in full, "+Rs(excess)+" excess kept as credit":"bill paid in full"));go(view)}
 /* ---- Bills / receipt ---- */
 function vBills(){document.getElementById("view").innerHTML=`<div class="card">
  <table><tr><th>Bill</th><th>Patient</th><th class="num">Total</th><th class="num">Paid</th><th>Status</th><th></th></tr>
@@ -662,8 +674,32 @@ function vBills(){document.getElementById("view").innerHTML=`<div class="card">
  <td class="num"><button class="btn2 btnS" onclick="receiptModal(bills.find(x=>x.no==='${b.no}'),true)">Receipt</button>
  ${b.status!=="cancelled"?`<button class="btn2 btnS" ${role==="owner"?"":"disabled"} onclick="cancelBill('${b.no}')">Cancel</button>`:""}</td></tr>`).join("")}</table>
  <p class="muted mt">Cancellation is owner-only, with a reason. Cancelled numbers are never reused and bills are never deleted.</p></div>`}
-function cancelBill(no){const b=bills.find(x=>x.no===no);b.status="cancelled";
- addLog(no+" cancelled by owner");toast(no+" cancelled — number will not be reused");go("bills")}
+function cancelBill(no){if(role!=="owner"){toast("Only the owner can cancel a bill");return}
+ const b=bills.find(x=>x.no===no);const coll=payments.filter(x=>x.bill===no&&!x.void)
+  .reduce((s,x)=>s+x.amt,0);
+ openSheet(`<h3>Cancel ${no}?</h3>
+ <p class="muted">${pat(b.pat).name} · bill ${Rs(b.total)} · collected ${Rs(coll)}.
+ Cancelling removes ${Rs(coll)} from collection, restores any advance used, and the
+ bill number will never be reused. The bill stays in records as cancelled.</p>
+ <div class="mt"><label>Reason (required)</label>
+ <input id="cancelReason" placeholder="e.g. wrong service billed"></div>
+ <div class="mt"><button class="btn" style="background:var(--red)"
+ onclick="doCancelBill('${no}')">Yes, cancel this bill</button>
+ <button class="btn2" onclick="closeSheet()">Keep bill</button></div>`)}
+function doCancelBill(no){if(role!=="owner"){toast("Only the owner can cancel a bill");return}
+ const reason=document.getElementById("cancelReason").value.trim();
+ if(!reason){toast("A reason is required to cancel");return}
+ const b=bills.find(x=>x.no===no);
+ const voided=payments.filter(x=>x.bill===no&&!x.void);
+ const coll=voided.reduce((s,x)=>s+x.amt,0);
+ voided.forEach(x=>x.void=true);
+ if(b.advUsed>0){pat(b.pat).credit+=b.advUsed;let left=b.advUsed;
+  advances.filter(a=>a.pat===b.pat&&a.used>0).forEach(a=>{
+   const back=Math.min(left,a.used);a.used-=back;left-=back})}
+ if(b.excessCredit>0)pat(b.pat).credit=Math.max(0,pat(b.pat).credit-b.excessCredit);
+ b.status="cancelled";b.cancelReason=reason;
+ addLog(no+" cancelled by owner — reason: "+reason+" ("+Rs(coll)+" removed from collection)");
+ closeSheet();toast(no+" cancelled — "+Rs(coll)+" removed from collection");go("bills")}
 function amtWords(p){let n=Math.round(p/100);if(!n)return "Zero rupees only";
  const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve",
  "Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
@@ -675,7 +711,7 @@ function amtWords(p){let n=Math.round(p/100);if(!n)return "Zero rupees only";
  if(cr)out+=three(cr)+" Crore ";if(lk)out+=two(lk)+" Lakh ";
  if(th)out+=two(th)+" Thousand ";if(n)out+=three(n);
  return out.trim()+" rupees only"}
-function receiptModal(b,reprint){const pays=payments.filter(x=>x.bill===b.no);
+function receiptModal(b,reprint){const pays=payments.filter(x=>x.bill===b.no&&!x.void);
  const payLine=pays.length?pays.map(x=>x.mode+" "+Rs(x.amt)).join(" · "):"—";openSheet(`
  <div class="noPrint rowFlex" style="margin-bottom:12px"><b>Receipt preview</b>
  <span><button class="btn2 btnS" onclick="document.getElementById('rc').classList.remove('thermal')">A4</button>
@@ -694,7 +730,7 @@ function receiptModal(b,reprint){const pays=payments.filter(x=>x.bill===b.no);
    <div><b>Receipt No:</b> ${b.no}</div><div><b>Date:</b> ${b.date}</div>
    <div><b>Patient:</b> ${pat(b.pat).name}</div><div><b>Patient ID:</b> ${b.pat}</div>
    <div><b>Payment:</b> ${payLine}</div>
-   <div><b>Status:</b> ${b.status==="paid"?"Paid in full":b.status==="partial"?"Part paid":b.status}</div>
+   <div><b>Status:</b> ${b.status==="paid"?"Paid in full":b.status==="partial"?"Part paid":b.status}${b.cancelReason?" — "+escH(b.cancelReason):""}</div>
   </div>
   <table><tr><th>Service</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
   ${b.items.map(i=>`<tr><td>${i[0]}</td><td class="num">${i[1]}</td><td class="num">${Rs(i[2])}</td>
@@ -741,7 +777,7 @@ function vRates(){document.getElementById("view").innerHTML=`<div class="card">
 function vStaff(){const rows=[["Register patients, create bills","Yes","Yes","Yes"],
  ["Accept payments","No","Yes","Yes"],["Discount / concession","No","No","Yes"],
  ["Refund / cancel / write-off","No","No","Yes"],["View reports","No","Yes","Yes"],
- ["Change rate card","No","No","Yes"],["Delete activity log","Nobody","Nobody","Nobody"]];
+ ["Change rate card","No","No","Yes"],["Change settings","No","No","Yes"],["Delete activity log","Nobody","Nobody","Nobody"]];
  document.getElementById("view").innerHTML=`<div class="card"><h3 class="sec">Permission table</h3>
  <table><tr><th>Action</th><th>Reception</th><th>Cashier</th><th>Doctor / Owner</th></tr>
  ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>
@@ -752,21 +788,22 @@ function vLog(){document.getElementById("view").innerHTML=`<div class="card">
  ${log.map(l=>`<li><time>${l[0]}</time> · <b>${l[1]}</b> — ${l[2]}</li>`).join("")}</ul>
  <p class="muted mt">The log cannot be deleted by anyone, including the owner.</p></div>`}
 function vSettings(){document.getElementById("view").innerHTML=`<div class="grid two">
- <div class="card"><h3 class="sec">Billing settings</h3><div class="form">
-  <div class="full"><label>Clinic name</label><input id="sClinic" value="${settings.clinic}"></div>
-  <div class="full"><label>Company</label><input id="sCompany" value="${settings.company}"></div>
-  <div class="full"><label>Address</label><input id="sAddress" value="${settings.address}"></div>
-  <div class="full"><label>Doctor 1</label><input id="sDoc1" value="${settings.doctor1}"></div>
-  <div class="full"><label>Doctor 2</label><input id="sDoc2" value="${settings.doctor2}"></div>
-  <div class="full"><label>Timings</label><input id="sTimings" value="${settings.timings}"></div>
-  <div class="full"><label>Branches</label><input id="sBranch" value="${settings.branch}"></div>
-  <div><label>Phone</label><input id="sPhone" value="${settings.phone}"></div>
-  <div><label>Website</label><input id="sWebsite" value="${settings.website}"></div>
+ <div class="card"><h3 class="sec">Billing settings ${role==="owner"?"":"(owner only — view only)"}</h3><div class="form">
+  <div class="full"><label>Clinic name</label><input id="sClinic" ${role==="owner"?"":"disabled"} value="${settings.clinic}"></div>
+  <div class="full"><label>Company</label><input id="sCompany" ${role==="owner"?"":"disabled"} value="${settings.company}"></div>
+  <div class="full"><label>Address</label><input id="sAddress" ${role==="owner"?"":"disabled"} value="${settings.address}"></div>
+  <div class="full"><label>Doctor 1</label><input id="sDoc1" ${role==="owner"?"":"disabled"} value="${settings.doctor1}"></div>
+  <div class="full"><label>Doctor 2</label><input id="sDoc2" ${role==="owner"?"":"disabled"} value="${settings.doctor2}"></div>
+  <div class="full"><label>Timings</label><input id="sTimings" ${role==="owner"?"":"disabled"} value="${settings.timings}"></div>
+  <div class="full"><label>Branches</label><input id="sBranch" ${role==="owner"?"":"disabled"} value="${settings.branch}"></div>
+  <div><label>Phone</label><input id="sPhone" ${role==="owner"?"":"disabled"} value="${settings.phone}"></div>
+  <div><label>Website</label><input id="sWebsite" ${role==="owner"?"":"disabled"} value="${settings.website}"></div>
   <div><label>Bill type</label>${csel("sType",
    ["Receipt","Bill of Supply","Tax Invoice"].map(t=>({value:t,label:t})),
    settings.billType,{title:"Bill type"})}</div>
-  <div><label>GSTIN (if applicable)</label><input id="sGst" value="${settings.gstin}" placeholder="Confirm with your CA"></div></div>
-  <button class="btn mt" onclick="settings.clinic=document.getElementById('sClinic').value;
+  ${role==="owner"?"":'<div class="full"><span class="muted">Only the Doctor / Owner can change settings.</span></div>'}
+  <div><label>GSTIN (if applicable)</label><input id="sGst" ${role==="owner"?"":"disabled"} value="${settings.gstin}" placeholder="Confirm with your CA"></div></div>
+  <button class="btn mt" ${role==="owner"?"":"disabled"} onclick="if(role!=='owner'){toast('Only the owner can change settings');return}settings.clinic=document.getElementById('sClinic').value;
    settings.company=document.getElementById('sCompany').value;
    settings.address=document.getElementById('sAddress').value;
    settings.doctor1=document.getElementById('sDoc1').value;
